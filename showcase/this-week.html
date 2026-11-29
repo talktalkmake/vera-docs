@@ -959,8 +959,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 /* The week block's three figures, with the advice over Actual */
 .wl-block[data-period="week"] .wl-block-head,.wl-block[data-period="week"] .wl-block-figs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wl-block[data-period="week"] .wl-advice{grid-column:2 / 4}
-/* Another week (issue 3675, amendment 2): three equal blocks, and the week block's two figures in halves, the verdict over Actual */
-.week-lines.wl-other-week .wl-blocks{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* The person page, every week (issue 3675, amendments 2 and 6): three equal blocks; another week's block has two figures in halves, the verdict over Actual */
+.week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-blocks{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wl-block[data-position] .wl-block-head,.wl-block[data-position] .wl-block-figs{grid-template-columns:1fr 1fr}
 .wl-block[data-position] .wl-advice{grid-column:auto}
 
@@ -981,12 +981,12 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:is(:not([data-period="week"]),[data-position]) .wl-block-figs{grid-template-columns:1fr;row-gap:var(--vera-space-xs)}
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:is(:not([data-period="week"]),[data-position]) .wl-fig{flex-direction:row;justify-content:space-between;align-items:baseline}
 }
-/* Another week at full desktop (issue 3675, amendment 2): the compact name column, so the blocks get the room */
+/* The person page at full desktop, every week (issue 3675, amendments 2 and 6): the compact name column, so the blocks get the room */
 @container (min-width:70.01rem){
-  .week-lines.wl-other-week ul:has(> li.wl-line-blocks:not(.wl-line-quick)){grid-template-columns:13.75rem minmax(0,1fr)}
-  .week-lines.wl-other-week li.wl-line-blocks:not(.wl-line-quick) .wl-name-col{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"dot name name" ". id edit"}
-  .week-lines.wl-other-week li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-edit{justify-self:end;align-self:center}
-  .week-lines.wl-other-week li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-id{align-self:center}
+  .week-lines ul:has(> li.wl-line-blocks:not(.wl-line-quick)){grid-template-columns:13.75rem minmax(0,1fr)}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"dot name name" ". id edit"}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-edit{justify-self:end;align-self:center}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-id{align-self:center}
 }
 @container (max-width:48rem){
   .week-lines ul:has(> li.wl-line-blocks:not(.wl-line-quick)){grid-template-columns:minmax(0,1fr)}
