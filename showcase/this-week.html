@@ -205,6 +205,7 @@
   --vera-font-headline: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   --vera-font-button: 'Roboto Condensed', 'Arial Narrow', sans-serif;
   --vera-font-size-3xs: 0.5rem;
+  --vera-font-size-label: 0.625rem;
   --vera-font-size-2xs: 0.7rem;
   --vera-font-size-xs: 0.8rem;
   --vera-font-size-sm: 0.85rem;
@@ -915,6 +916,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .wl-block-head{align-items:center}
 .wl-fig{display:flex;flex-direction:column;gap:var(--vera-space-xs);min-width:0}
 .wl-block-label,.wl-fig-label,.wl-advice{font-size:var(--vera-font-size-3xs);font-weight:var(--vera-font-weight-semibold);line-height:1.2;letter-spacing:0.14em;text-transform:uppercase;white-space:nowrap}
+.wl-block-label,.wl-advice{font-size:var(--vera-font-size-label)}
 .wl-advice{display:inline-flex;align-items:center;gap:2px}
 .wl-advice .nav-icon{width:0.75rem;height:0.75rem}
 .wl-block strong{font-size:var(--vera-font-size-base);font-weight:var(--vera-font-weight-semibold);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -931,7 +933,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .week-lines li.wl-line-blocks + li.wl-line-blocks{margin-top:var(--vera-space-xl)}
 .wl-blocks{display:grid;grid-template-columns:4fr 3fr 3fr;column-gap:var(--vera-space-md);min-width:0}
 .wl-name-col{min-width:0;display:flex;flex-direction:row;align-items:center;gap:var(--vera-space-sm)}
-.wl-name-col .wl-project{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-name-col .wl-project{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip}
+/* A cut name fades over its last 2.5rem; the full name is its title (Tom, 2026-11-29, issue 3675 amendment 3) */
+.wl-name-col .wl-project.is-clipped{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 2.5rem),transparent)}
 .wl-name-col .wl-id{margin-left:0;flex:none}
 
 /* My time: the title line above, then the blocks and the quick log */
@@ -955,6 +959,10 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 /* The week block's three figures, with the advice over Actual */
 .wl-block[data-period="week"] .wl-block-head,.wl-block[data-period="week"] .wl-block-figs{grid-template-columns:repeat(3,minmax(0,1fr))}
 .wl-block[data-period="week"] .wl-advice{grid-column:2 / 4}
+/* Another week (issue 3675, amendment 2): three equal blocks, and the week block's two figures in halves, the verdict over Actual */
+.week-lines.wl-other-week .wl-blocks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wl-block[data-position] .wl-block-head,.wl-block[data-position] .wl-block-figs{grid-template-columns:1fr 1fr}
+.wl-block[data-position] .wl-advice{grid-column:auto}
 
 /* The linked hover (issue 3684, amendment 2): tinted edge to edge, space-sm above and below, nothing moves */
 .week-lines li.wl-line-blocks.is-linked{background:var(--vera-color-warning-50);box-shadow:calc(var(--wl-card-x) * -1 + var(--vera-space-sm)) 0 0 var(--vera-space-sm) var(--vera-color-warning-50),calc(var(--wl-card-x) - var(--vera-space-sm)) 0 0 var(--vera-space-sm) var(--vera-color-warning-50)}
@@ -968,8 +976,17 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 @container (min-width:48.01rem) and (max-width:70rem){
   .week-lines ul:has(> li.wl-line-blocks:not(.wl-line-quick)){grid-template-columns:13.75rem minmax(0,1fr)}
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"dot name name" ". id edit"}
-  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:not([data-period="week"]) .wl-block-figs{grid-template-columns:1fr;row-gap:var(--vera-space-xs)}
-  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:not([data-period="week"]) .wl-fig{flex-direction:row;justify-content:space-between;align-items:baseline}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-edit{justify-self:end;align-self:center}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-id{align-self:center}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:is(:not([data-period="week"]),[data-position]) .wl-block-figs{grid-template-columns:1fr;row-gap:var(--vera-space-xs)}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:is(:not([data-period="week"]),[data-position]) .wl-fig{flex-direction:row;justify-content:space-between;align-items:baseline}
+}
+/* Another week at full desktop (issue 3675, amendment 2): the compact name column, so the blocks get the room */
+@container (min-width:70.01rem){
+  .week-lines.wl-other-week ul:has(> li.wl-line-blocks:not(.wl-line-quick)){grid-template-columns:13.75rem minmax(0,1fr)}
+  .week-lines.wl-other-week li.wl-line-blocks:not(.wl-line-quick) .wl-name-col{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"dot name name" ". id edit"}
+  .week-lines.wl-other-week li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-edit{justify-self:end;align-self:center}
+  .week-lines.wl-other-week li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-id{align-self:center}
 }
 @container (max-width:48rem){
   .week-lines ul:has(> li.wl-line-blocks:not(.wl-line-quick)){grid-template-columns:minmax(0,1fr)}
@@ -1151,7 +1168,9 @@ function mark(id,on){if(!id)return;
 document.addEventListener('mouseover',function(e){mark(idOf(e),true)});
 document.addEventListener('mouseout',function(e){mark(idOf(e),false)});
 document.addEventListener('focusin',function(e){mark(idOf(e),true)});
-document.addEventListener('focusout',function(e){mark(idOf(e),false)});})()</script></main>
+document.addEventListener('focusout',function(e){mark(idOf(e),false)});})()</script><script>(function(){var c=document.getElementById('this-week');if(!c)return;
+function f(){c.querySelectorAll('.wl-project').forEach(function(e){e.classList.toggle('is-clipped',e.scrollWidth>e.clientWidth+1)})}
+f();if(window.ResizeObserver)new ResizeObserver(f).observe(c);})()</script></main>
 <script>
 (function () {
   var t = document.querySelector('.banner-toast')
