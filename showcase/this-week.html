@@ -978,8 +978,11 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"dot name name" ". id edit"}
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-edit{justify-self:end;align-self:center}
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-name-col .wl-id{align-self:center}
-  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:is(:not([data-period="week"]),[data-position]) .wl-block-figs{grid-template-columns:1fr;row-gap:var(--vera-space-xs)}
-  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block:is(:not([data-period="week"]),[data-position]) .wl-fig{flex-direction:row;justify-content:space-between;align-items:baseline}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-block-figs{grid-template-columns:1fr;row-gap:var(--vera-space-xs)}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-fig{flex-direction:row;justify-content:space-between;align-items:baseline}
+  /* The week block's header in halves too, so its name and advice don't run together (issue 3675, amendment 7) */
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-block-head{grid-template-columns:1fr 1fr}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-advice{grid-column:auto}
 }
 /* The person page at full desktop, every week (issue 3675, amendments 2 and 6): the compact name column, so the blocks get the room */
 @container (min-width:70.01rem){
