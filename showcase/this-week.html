@@ -982,7 +982,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-fig{flex-direction:row;justify-content:space-between;align-items:baseline}
   /* The week block's header in halves too, so its name and advice don't run together (issue 3675, amendment 7) */
   .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-block-head{grid-template-columns:1fr 1fr}
-  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-advice{grid-column:auto}
+  .week-lines li.wl-line-blocks:not(.wl-line-quick) .wl-block .wl-advice{grid-column:auto;justify-self:end}
 }
 /* The person page at full desktop, every week (issue 3675, amendments 2 and 6): the compact name column, so the blocks get the room */
 @container (min-width:70.01rem){
@@ -999,10 +999,16 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .wl-block-head,.wl-block-figs,.wl-block[data-period="week"] .wl-block-head,.wl-block[data-period="week"] .wl-block-figs{grid-template-columns:1fr;row-gap:var(--vera-space-xs)}
   .wl-block[data-period="week"] .wl-advice{grid-column:auto}
   .wl-fig{flex-direction:row;justify-content:space-between;align-items:baseline}
+  /* The advice shares the block name's line and ends where the figures end (Tom, 2026-11-30, issue 3739) */
+  .wl-block-head,.wl-block[data-period="week"] .wl-block-head{grid-template-columns:minmax(0,1fr) auto}
+  .wl-advice{justify-self:end}
 }
 @container (max-width:24rem){
   .wl-blocks{column-gap:var(--vera-space-sm)}
   .wl-fig{flex-direction:column;align-items:flex-start}
+  /* Figures stack at the left here, so the advice goes back under the name, at the left */
+  .wl-block-head,.wl-block[data-period="week"] .wl-block-head{grid-template-columns:1fr}
+  .wl-advice{justify-self:start}
 }
 </style><div class="card week-lines" id="this-week">
 <div class="wl-head"><h2>This week</h2><span class="wl-commitment" title="What their allocations ask this week, against their capacity for the week."><strong>36h</strong> committed of 40h available</span></div>
