@@ -248,6 +248,7 @@
 * { box-sizing: border-box; }
 body { font-family: var(--vera-font-sans); font-size: var(--vera-font-size-base); margin: 0; padding: 0; background: var(--vera-color-bg); color: var(--vera-color-text); }
 h1, h2, h3, h4, h5, h6 { font-family: var(--vera-font-sans); }
+h1, h2, h3, h4, h5, h6, strong, b, th { font-weight: var(--vera-font-weight-semibold); }
 main { padding: 1.5rem; max-width: 960px; margin: 0 auto; }
 .bar-marker-ping { position: absolute; left: 50%; top: 50%; border-radius: 50%; border: 2px solid var(--vera-color-accent-orange); background: transparent; opacity: 0; pointer-events: none; animation: barMarkerPing 3s ease-out infinite; }
 /* 3s cycle = a ~2s pulse (your keyframes, mapped into the first two-thirds) + a 1s
@@ -593,7 +594,7 @@ button:hover, .btn-primary:hover, .btn-secondary:hover, .btn-secondary-danger:ho
 button, .new-project-link, .oauth-btn { font-family: var(--vera-font-button); text-transform: uppercase; font-weight: var(--vera-font-weight-normal); letter-spacing: 0.05em; text-indent: 0.05em; }
 .nav-toggle, .modal-close { text-transform: none; letter-spacing: normal; text-indent: 0; }
 .optional-label { font-size: 0.8rem; color: var(--vera-color-text-muted); font-weight: 400; margin-left: 4px; }
-.required-mark { color: var(--vera-color-danger-500); font-weight: 700; margin-left: 2px; }
+.required-mark { color: var(--vera-color-danger-500); font-weight: var(--vera-font-weight-semibold); margin-left: 2px; }
 .new-project-link { font-size: 0.8125rem; padding: 0.375rem 0.75rem; background: var(--vera-color-brand); color: var(--vera-color-on-brand); text-decoration: none; border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-full); white-space: nowrap; display: inline-block; }
 .new-project-link:hover { background: var(--vera-color-brand-hover); border-color: var(--vera-color-brand-hover); text-decoration: none; }
 .cat-btn { font-size: 0.8125rem; padding: 0.375rem 0.75rem; border: none; background: var(--vera-color-surface); color: var(--vera-color-brand); cursor: pointer; text-decoration: none; display: inline-block; }
@@ -617,16 +618,16 @@ button, .new-project-link, .oauth-btn { font-family: var(--vera-font-button); te
 .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); flex-shrink: 0; }
 .nav-link { display: flex; align-items: center; gap: var(--vera-space-sm); padding: 0.7rem 1.25rem; color: var(--vera-color-text-2); text-decoration: none; font-size: 0.9rem; }
 .nav-link:hover { background: var(--vera-color-brand-50); }
-.nav-link[aria-current] { color: var(--vera-color-brand); border-left: 3px solid var(--vera-color-brand); padding-left: calc(1.25rem - 3px); font-weight: 700; }
+.nav-link[aria-current] { color: var(--vera-color-brand); border-left: 3px solid var(--vera-color-brand); padding-left: calc(1.25rem - 3px); font-weight: var(--vera-font-weight-semibold); }
 .nav-divider { height: 1px; background: var(--vera-color-border); margin: 0.5rem 1.25rem; }
-.nav-group-label { padding: 0 1.25rem; margin-bottom: 0.35rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vera-color-text-muted); }
+.nav-group-label { padding: 0 1.25rem; margin-bottom: 0.35rem; font-size: 0.7rem; font-weight: var(--vera-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vera-color-text-muted); }
 .nav-subitem { font-size: 0.85rem; }
 /* Needs you badge (issue 2582): how many items wait on the Needs you All tab.
    _NEEDS_YOU_BADGE_SCRIPT fills it after the page loads; it stays hidden until
    then. At zero the badge hides and the link fades (data-quiet). */
-.nav-badge { margin-left: auto; min-width: 1.6em; padding: 0 0.45em; border-radius: 999px; background: var(--vera-color-danger-600); color: var(--vera-color-on-brand); font-size: var(--vera-font-size-2xs); font-weight: 700; line-height: 1.6; text-align: center; }
+.nav-badge { margin-left: auto; min-width: 1.6em; padding: 0 0.45em; border-radius: 999px; background: var(--vera-color-danger-600); color: var(--vera-color-on-brand); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: 1.6; text-align: center; }
 .nav-badge[hidden] { display: none; }
-.nav-toggle[data-count]::after { content: attr(data-count); position: absolute; top: 50%; right: calc(100% + var(--vera-space-sm)); transform: translateY(-50%); white-space: nowrap; min-width: 1.5em; padding: 0 0.4em; border-radius: 999px; background: var(--vera-color-danger-600); color: var(--vera-color-on-brand); font-size: var(--vera-font-size-2xs); font-weight: 700; line-height: 1.5; text-align: center; }
+.nav-toggle[data-count]::after { content: attr(data-count); position: absolute; top: 50%; right: calc(100% + var(--vera-space-sm)); transform: translateY(-50%); white-space: nowrap; min-width: 1.5em; padding: 0 0.4em; border-radius: 999px; background: var(--vera-color-danger-600); color: var(--vera-color-on-brand); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: 1.5; text-align: center; }
 .nav-link[data-quiet] { opacity: 0.5; }
 /* Contractor-liability marker (issue 2593): beside a contractor's name on a
    liability row. The title explains what a contractor's liability does. */
@@ -963,18 +964,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-body">
 <form id="edit-entry-9007-form">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08">
-  <div class="form-group"><label>Project</label><input type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
-  <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-06-12"></div>
-  <div class="form-group"><label>Task</label><select name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" value="5" required></div>
+  <div class="form-group"><label for="lbl-1">Project</label><input id="lbl-1" type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
+  <div class="form-group"><label for="lbl-2">Date</label><input id="lbl-2" type="date" name="date" value="2026-06-12"></div>
+  <div class="form-group"><label for="lbl-3">Task</label><select id="lbl-3" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
+  <div class="form-group"><label for="lbl-4">Hours</label><input id="lbl-4" type="number" name="hours" step="0.25" min="0.25" value="5" required></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
-  <div class="form-group"><label>Notes <span class="optional-label">(optional)</span></label><input type="text" name="notes" maxlength="500" value="Final asset packaging"></div>
+  <div class="form-group"><label for="lbl-5">Notes <span class="optional-label">(optional)</span></label><input id="lbl-5" type="text" name="notes" maxlength="500" value="Final asset packaging"></div>
 </form>
 <form id="del-entry-9007-form" onsubmit="return confirm('Delete this entry? This cannot be undone.')">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08"></form>
@@ -1006,18 +1007,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-body">
 <form id="edit-entry-9006-form">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08">
-  <div class="form-group"><label>Project</label><input type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
-  <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-06-11"></div>
-  <div class="form-group"><label>Task</label><select name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" value="3" required></div>
+  <div class="form-group"><label for="lbl-6">Project</label><input id="lbl-6" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
+  <div class="form-group"><label for="lbl-7">Date</label><input id="lbl-7" type="date" name="date" value="2026-06-11"></div>
+  <div class="form-group"><label for="lbl-8">Task</label><select id="lbl-8" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
+  <div class="form-group"><label for="lbl-9">Hours</label><input id="lbl-9" type="number" name="hours" step="0.25" min="0.25" value="3" required></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
-  <div class="form-group"><label>Notes <span class="optional-label">(optional)</span></label><input type="text" name="notes" maxlength="500" value="Client feedback revisions"></div>
+  <div class="form-group"><label for="lbl-10">Notes <span class="optional-label">(optional)</span></label><input id="lbl-10" type="text" name="notes" maxlength="500" value="Client feedback revisions"></div>
 </form>
 <form id="del-entry-9006-form" onsubmit="return confirm('Delete this entry? This cannot be undone.')">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08"></form>
@@ -1043,18 +1044,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-body">
 <form id="edit-entry-9005-form">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08">
-  <div class="form-group"><label>Project</label><input type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
-  <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-06-11"></div>
-  <div class="form-group"><label>Task</label><select name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" value="4" required></div>
+  <div class="form-group"><label for="lbl-11">Project</label><input id="lbl-11" type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
+  <div class="form-group"><label for="lbl-12">Date</label><input id="lbl-12" type="date" name="date" value="2026-06-11"></div>
+  <div class="form-group"><label for="lbl-13">Task</label><select id="lbl-13" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
+  <div class="form-group"><label for="lbl-14">Hours</label><input id="lbl-14" type="number" name="hours" step="0.25" min="0.25" value="4" required></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
-  <div class="form-group"><label>Notes <span class="optional-label">(optional)</span></label><input type="text" name="notes" maxlength="500" value="Season color palette"></div>
+  <div class="form-group"><label for="lbl-15">Notes <span class="optional-label">(optional)</span></label><input id="lbl-15" type="text" name="notes" maxlength="500" value="Season color palette"></div>
 </form>
 <form id="del-entry-9005-form" onsubmit="return confirm('Delete this entry? This cannot be undone.')">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08"></form>
@@ -1086,18 +1087,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-body">
 <form id="edit-entry-9004-form">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08">
-  <div class="form-group"><label>Project</label><input type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
-  <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-06-10"></div>
-  <div class="form-group"><label>Task</label><select name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" value="6" required></div>
+  <div class="form-group"><label for="lbl-16">Project</label><input id="lbl-16" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
+  <div class="form-group"><label for="lbl-17">Date</label><input id="lbl-17" type="date" name="date" value="2026-06-10"></div>
+  <div class="form-group"><label for="lbl-18">Task</label><select id="lbl-18" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
+  <div class="form-group"><label for="lbl-19">Hours</label><input id="lbl-19" type="number" name="hours" step="0.25" min="0.25" value="6" required></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
-  <div class="form-group"><label>Notes <span class="optional-label">(optional)</span></label><input type="text" name="notes" maxlength="500" value="Photography style guide draft"></div>
+  <div class="form-group"><label for="lbl-20">Notes <span class="optional-label">(optional)</span></label><input id="lbl-20" type="text" name="notes" maxlength="500" value="Photography style guide draft"></div>
 </form>
 <form id="del-entry-9004-form" onsubmit="return confirm('Delete this entry? This cannot be undone.')">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08"></form>
@@ -1129,18 +1130,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-body">
 <form id="edit-entry-9003-form">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08">
-  <div class="form-group"><label>Project</label><input type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
-  <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-06-09"></div>
-  <div class="form-group"><label>Task</label><select name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" value="2" required></div>
+  <div class="form-group"><label for="lbl-21">Project</label><input id="lbl-21" type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
+  <div class="form-group"><label for="lbl-22">Date</label><input id="lbl-22" type="date" name="date" value="2026-06-09"></div>
+  <div class="form-group"><label for="lbl-23">Task</label><select id="lbl-23" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
+  <div class="form-group"><label for="lbl-24">Hours</label><input id="lbl-24" type="number" name="hours" step="0.25" min="0.25" value="2" required></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
-  <div class="form-group"><label>Notes <span class="optional-label">(optional)</span></label><input type="text" name="notes" maxlength="500" value="Lookbook layout pass"></div>
+  <div class="form-group"><label for="lbl-25">Notes <span class="optional-label">(optional)</span></label><input id="lbl-25" type="text" name="notes" maxlength="500" value="Lookbook layout pass"></div>
 </form>
 <form id="del-entry-9003-form" onsubmit="return confirm('Delete this entry? This cannot be undone.')">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08"></form>
@@ -1166,18 +1167,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-body">
 <form id="edit-entry-9002-form">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08">
-  <div class="form-group"><label>Project</label><input type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
-  <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-06-09"></div>
-  <div class="form-group"><label>Task</label><select name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" value="5" required></div>
+  <div class="form-group"><label for="lbl-26">Project</label><input id="lbl-26" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
+  <div class="form-group"><label for="lbl-27">Date</label><input id="lbl-27" type="date" name="date" value="2026-06-09"></div>
+  <div class="form-group"><label for="lbl-28">Task</label><select id="lbl-28" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
+  <div class="form-group"><label for="lbl-29">Hours</label><input id="lbl-29" type="number" name="hours" step="0.25" min="0.25" value="5" required></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
-  <div class="form-group"><label>Notes <span class="optional-label">(optional)</span></label><input type="text" name="notes" maxlength="500" value="Packaging template review"></div>
+  <div class="form-group"><label for="lbl-30">Notes <span class="optional-label">(optional)</span></label><input id="lbl-30" type="text" name="notes" maxlength="500" value="Packaging template review"></div>
 </form>
 <form id="del-entry-9002-form" onsubmit="return confirm('Delete this entry? This cannot be undone.')">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08"></form>
@@ -1209,18 +1210,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-body">
 <form id="edit-entry-9001-form">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08">
-  <div class="form-group"><label>Project</label><input type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
-  <div class="form-group"><label>Date</label><input type="date" name="date" value="2026-06-08"></div>
-  <div class="form-group"><label>Task</label><select name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" value="6" required></div>
+  <div class="form-group"><label for="lbl-31">Project</label><input id="lbl-31" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
+  <div class="form-group"><label for="lbl-32">Date</label><input id="lbl-32" type="date" name="date" value="2026-06-08"></div>
+  <div class="form-group"><label for="lbl-33">Task</label><select id="lbl-33" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
+  <div class="form-group"><label for="lbl-34">Hours</label><input id="lbl-34" type="number" name="hours" step="0.25" min="0.25" value="6" required></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
-  <div class="form-group"><label>Notes <span class="optional-label">(optional)</span></label><input type="text" name="notes" maxlength="500" value="Logo system exploration"></div>
+  <div class="form-group"><label for="lbl-35">Notes <span class="optional-label">(optional)</span></label><input id="lbl-35" type="text" name="notes" maxlength="500" value="Logo system exploration"></div>
 </form>
 <form id="del-entry-9001-form" onsubmit="return confirm('Delete this entry? This cannot be undone.')">
   <input type="hidden" name="return_to" value="/console/time?week=2026-06-08"></form>
@@ -1331,18 +1332,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
       <button type="button" class="modal-close" aria-label="Close" onclick="document.getElementById('modal-log-time').classList.remove('open')">&times;</button></div>
     <div class="modal-body"><form class="form-stack" data-alloc-links="{&quot;5003&quot;:{&quot;project_id&quot;:&quot;101&quot;,&quot;task_name&quot;:&quot;Design&quot;,&quot;links&quot;:[]},&quot;5005&quot;:{&quot;project_id&quot;:&quot;104&quot;,&quot;task_name&quot;:&quot;Design&quot;,&quot;links&quot;:[]}}">
   <div style="display:flex;gap:1rem;flex-wrap:wrap">
-    <div class="form-group" style="flex:1;min-width:150px"><label>Date</label><input type="date" name="date" value="2026-06-15" max="2026-06-15" required></div>
-    <div class="form-group" style="flex:1;min-width:150px"><label>Hours</label><input type="number" name="hours" step="0.25" min="0.25" required></div>
+    <div class="form-group" style="flex:1;min-width:150px"><label for="lbl-36">Date</label><input id="lbl-36" type="date" name="date" value="2026-06-15" max="2026-06-15" required></div>
+    <div class="form-group" style="flex:1;min-width:150px"><label for="lbl-37">Hours</label><input id="lbl-37" type="number" name="hours" step="0.25" min="0.25" required></div>
   </div>
-  <div class="form-group"><label>Project</label><select id="log-project-select" name="project_id" required><option value="">-- select --</option><option value="">Bellhaven Outdoors — Brand Refresh</option><option value="">Bellhaven Outdoors — Seasonal Lookbook</option><option value="">Kestrel Robotics — Launch Site</option><option value="">Solace Financial — Q3 Content Sprint</option><option disabled>──────── Internal ────────</option><option value="">Northline Studio — Internal Ops</option></select></div>
-  <div class="form-group" id="log-task-group"><label>Task</label><select id="log-task-select" name="task_name" required data-tasks="{&quot;byProject&quot;:{&quot;Bellhaven Outdoors — Brand Refresh&quot;:[&quot;Design&quot;,&quot;Project Management&quot;,&quot;Strategy&quot;],&quot;Solace Financial — Q3 Content Sprint&quot;:[&quot;Design&quot;,&quot;Development&quot;],&quot;Kestrel Robotics — Launch Site&quot;:[&quot;Design&quot;,&quot;Development&quot;,&quot;QA&quot;,&quot;Strategy&quot;],&quot;Bellhaven Outdoors — Seasonal Lookbook&quot;:[&quot;Design&quot;]},&quot;all&quot;:[&quot;Design&quot;,&quot;Development&quot;,&quot;Project Management&quot;,&quot;QA&quot;,&quot;Strategy&quot;],&quot;internal&quot;:[&quot;undefined&quot;],&quot;protected&quot;:[],&quot;notesRequired&quot;:[]}" data-default-task="Design"><option value="">-- select --</option></select></div>
+  <div class="form-group"><label for="log-project-select">Project</label><select id="log-project-select" name="project_id" required><option value="">-- select --</option><option value="">Bellhaven Outdoors — Brand Refresh</option><option value="">Bellhaven Outdoors — Seasonal Lookbook</option><option value="">Kestrel Robotics — Launch Site</option><option value="">Solace Financial — Q3 Content Sprint</option><option disabled>──────── Internal ────────</option><option value="">Northline Studio — Internal Ops</option></select></div>
+  <div class="form-group" id="log-task-group"><label for="log-task-select">Task</label><select id="log-task-select" name="task_name" required data-tasks="{&quot;byProject&quot;:{&quot;Bellhaven Outdoors — Brand Refresh&quot;:[&quot;Design&quot;,&quot;Project Management&quot;,&quot;Strategy&quot;],&quot;Solace Financial — Q3 Content Sprint&quot;:[&quot;Design&quot;,&quot;Development&quot;],&quot;Kestrel Robotics — Launch Site&quot;:[&quot;Design&quot;,&quot;Development&quot;,&quot;QA&quot;,&quot;Strategy&quot;],&quot;Bellhaven Outdoors — Seasonal Lookbook&quot;:[&quot;Design&quot;]},&quot;all&quot;:[&quot;Design&quot;,&quot;Development&quot;,&quot;Project Management&quot;,&quot;QA&quot;,&quot;Strategy&quot;],&quot;internal&quot;:[&quot;undefined&quot;],&quot;protected&quot;:[],&quot;notesRequired&quot;:[]}" data-default-task="Design"><option value="">-- select --</option></select></div>
   
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
-<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
+<div data-links-rows><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></div>
 <button type="button" class="btn-secondary" data-link-add>+ Add link</button>
-<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
+<template data-links-template><div class="task-link-row" style="display:flex;gap:0.5rem;align-items:center;margin-bottom:0.4rem"><input type="url" name="task_link" aria-label="Task link" maxlength="2048" placeholder="https://app.asana.com/…" value="" style="flex:1 1 auto;min-width:0"><button type="button" class="btn-secondary" data-link-remove>Remove</button></div></template>
 </div>
   <div class="form-group"><label for="log-notes-input">Notes <span class="optional-label" id="log-notes-optional">(optional)</span></label><input type="text" id="log-notes-input" name="notes" maxlength="500"></div>
   <div class="form-actions"><button type="submit" class="btn-primary">Log time</button></div>
