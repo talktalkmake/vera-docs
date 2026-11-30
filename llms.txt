@@ -4,7 +4,7 @@
 
 ## What VERA does
 
-- Time tracking, and the reason to do it: every hour feeds the project's numbers. Structured, seconds-fast logging in the console (no rigid weekly grid); an optional Slack shortcut for teams that prefer chat
+- Time tracking, and the reason to do it: every hour feeds the project's numbers. Time recorded against the right project, task and allocation in the console, or brought in from Google Calendar; an optional Slack shortcut for teams that prefer chat
 - Project financials: live project margin, retainer burn, fixed-price percentage-of-completion, and over-budget alerts the day a project starts drifting — not at month-end
 - Capacity & allocations: per-person hour envelopes and a forward-looking capacity heatmap to answer "can we take this project?" with data
 - Reporting: a continuously up-to-date P&L by month, customer, and discipline, with CSV export — the board deck is no longer a Sunday-night project
