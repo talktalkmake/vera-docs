@@ -236,6 +236,71 @@
   --vera-border-width-emphasis: 2px;
   --vera-border-width-accent: 3px;
   --vera-icon-size: 16px;
+  --vera-icon-size-sm: 0.875rem;
+  --vera-icon-size-xs: 0.75rem;
+  --vera-layout-timeline-header-height: 20px;
+  --vera-layout-timeline-rule-height: 1px;
+  --vera-layout-timeline-row-height: 40px;
+  --vera-layout-timeline-cell-height: 32px;
+  --vera-layout-legend-swatch-size: 10px;
+  --vera-layout-pre-session-box-width: 420px;
+  --vera-layout-pre-session-switch-box-width: 520px;
+  --vera-layout-pre-session-signup-width: 34rem;
+  --vera-layout-chart-min-width: 600px;
+  --vera-layout-calendar-duration-field-width: 44px;
+  --vera-layout-week-entries-note-min-width: 14rem;
+  --vera-layout-week-entries-note-max-width: 18rem;
+  --vera-layout-proposals-cell-max-width: 16rem;
+  --vera-layout-day-cell-min-width: 80px;
+  --vera-layout-usage-dot-size: 8px;
+  --vera-layout-visually-hidden-size: 1px;
+  --vera-layout-color-swatch-size: 24px;
+  --vera-layout-form-field-max-width: 480px;
+  --vera-layout-form-textarea-min-height: 60px;
+  --vera-layout-nav-sidebar-width: 200px;
+  --vera-layout-nav-sidebar-width-open: 240px;
+  --vera-layout-nav-divider-height: 1px;
+  --vera-layout-logo-height: 30px;
+  --vera-layout-logo-height-lg: 40px;
+  --vera-layout-popover-width: 288px;
+  --vera-layout-content-max-width: 1400px;
+  --vera-layout-modal-max-width: 520px;
+  --vera-layout-magnitude-bar-width: 60px;
+  --vera-layout-magnitude-bar-width-compact: 36px;
+  --vera-layout-magnitude-tick-height: 8px;
+  --vera-layout-magnitude-tick-min-width: 1px;
+  --vera-layout-tick-rail-height: 5px;
+  --vera-layout-tick-rail-mark-width: 1px;
+  --vera-layout-tick-rail-mark-height: 3px;
+  --vera-layout-tick-rail-mark-height-major: 5px;
+  --vera-layout-press-select-dot-size: 0.5rem;
+  --vera-layout-press-select-menu-min-width: 8rem;
+  --vera-layout-win-burst-width: 0.5rem;
+  --vera-layout-win-burst-height: 0.9rem;
+  --vera-layout-brief-dot-size: 0.55rem;
+  --vera-layout-brief-rows-max-width: 26rem;
+  --vera-layout-count-pill-size: 1.125rem;
+  --vera-layout-finance-bar-height: 0.5rem;
+  --vera-layout-grade-badge-size: 1.5rem;
+  --vera-layout-grade-badge-size-lg: 2.75rem;
+  --vera-layout-swing-bar-width: 64px;
+  --vera-layout-swing-bar-height: 8px;
+  --vera-layout-swing-zero-width: 1px;
+  --vera-layout-swing-zero-height: 14px;
+  --vera-layout-segmentation-bar-height: 1.75rem;
+  --vera-layout-segmentation-part-min-width: 2.5rem;
+  --vera-layout-week-line-log-note-width: 9rem;
+  --vera-layout-week-line-task-select-width: 11rem;
+  --vera-layout-week-line-time-select-width: 6rem;
+  --vera-layout-invoice-paper-max-width: 56rem;
+  --vera-layout-invoice-totals-max-width: 20rem;
+  --vera-layout-inbox-figure-col-width: 6rem;
+  --vera-layout-inbox-action-col-width: 5.5rem;
+  --vera-layout-inbox-figure-col-width-phone: 3.5rem;
+  --vera-layout-inbox-action-col-width-phone: 4.5rem;
+  --vera-layout-checkbox-size: 1rem;
+  --vera-layout-wizard-track-height: 8px;
+  --vera-layout-wizard-field-max-width: 28rem;
   --vera-shadow-card: 0 1px 3px rgba(0,0,0,0.06);
   --vera-shadow-modal: 0 8px 32px rgba(0,0,0,0.2);
   --vera-shadow-toast: 0 2px 12px rgba(0,0,0,0.15);
@@ -330,7 +395,7 @@ ul.task-list li { margin-bottom: 0.2rem; }
 .badge-default   { background: var(--vera-color-neutral-200); color: var(--vera-color-neutral-700); }
 .badge-pending   { background: var(--vera-color-warning-soft); color: var(--vera-color-warning-text); }
 .center-wrap { display: flex; align-items: center; justify-content: center; min-height: 70vh; }
-.box { background: var(--vera-color-surface); border-radius: var(--vera-radius-lg); box-shadow: 0 2px 12px rgba(0,0,0,0.1); padding: 2.5rem 3rem; text-align: center; max-width: 420px; width: 100%; }
+.box { background: var(--vera-color-surface); border-radius: var(--vera-radius-lg); box-shadow: 0 2px 12px rgba(0,0,0,0.1); padding: 2.5rem 3rem; text-align: center; max-width: var(--vera-layout-pre-session-box-width); width: 100%; }
 .box h2 { margin: 0 0 1rem; }
 .box p { color: var(--vera-color-text-2); margin: 0 0 1.5rem; line-height: 1.6; }
 code { background: var(--vera-color-neutral-100); padding: 2px 6px; border-radius: 3px; font-family: var(--vera-font-mono); }
@@ -364,7 +429,7 @@ code { background: var(--vera-color-neutral-100); padding: 2px 6px; border-radiu
 /* Charts that are not zoomable (issue 2777): readable on phones and tablets. */
 @media (max-width: 900px) {
   .chart-phone-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-  .chart-phone-scroll > svg { min-width: 600px; }
+  .chart-phone-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
 }
 .pm-acc { border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); margin-bottom: 0.5rem; background: var(--vera-color-surface); overflow: hidden; }
 .pm-acc > summary { list-style: none; cursor: pointer; padding: 0.75rem 1rem; display: flex; align-items: center; gap: 0.6rem; }
@@ -437,7 +502,7 @@ table.week-entries tr.calendar-event img { vertical-align: middle; }
 table.week-entries .calendar-duration { display: inline-flex; align-items: center; gap: var(--vera-space-sm); white-space: nowrap; }
 table.week-entries .calendar-duration label { display: inline-flex; align-items: center; gap: var(--vera-space-xs); margin: 0; font-weight: var(--vera-font-weight-normal); }
 /* layout/calendar/duration-field-width (Figma); raw until #2570 */
-table.week-entries .calendar-duration input { width: 44px; text-align: right; }
+table.week-entries .calendar-duration input { width: var(--vera-layout-calendar-duration-field-width); text-align: right; }
 table.week-entries tr.calendar-event .notes-cell input { width: 100%; }
 table.week-entries tr.calendar-event select { width: 100%; max-width: 100%; box-sizing: border-box; }
 table.week-entries tr.calendar-event input { max-width: 100%; box-sizing: border-box; }
@@ -461,7 +526,7 @@ html.vera-privacy .pay-table, html.vera-privacy .pay { filter: blur(6px); user-s
   .table-scroll > table.env-table { min-width: max-content; table-layout: auto; }
   .table-scroll table.env-table th, .table-scroll table.env-table td { white-space: nowrap; }
   .table-scroll > table.pm-table { min-width: max-content; table-layout: auto; }
-  .table-scroll table.week-entries td.notes-cell { white-space: normal; overflow-wrap: anywhere; min-width: 14rem; max-width: 18rem; }
+  .table-scroll table.week-entries td.notes-cell { white-space: normal; overflow-wrap: anywhere; min-width: var(--vera-layout-week-entries-note-min-width); max-width: var(--vera-layout-week-entries-note-max-width); }
 }
 /* Wage-refresh proposals table: the Occupation, Current and Proposed columns
    are wide (long occupation titles; five dollar amounts each). Let those cells
@@ -470,7 +535,7 @@ html.vera-privacy .pay-table, html.vera-privacy .pay { filter: blur(6px); user-s
    wrapped in a nowrap span at render time. */
 .table-scroll > table.ladder-proposals { min-width: 0; }
 .table-scroll table.ladder-proposals td.wrap-cell { white-space: normal; }
-.table-scroll table.ladder-proposals td.ladder-cell { white-space: normal; max-width: 16rem; }
+.table-scroll table.ladder-proposals td.ladder-cell { white-space: normal; max-width: var(--vera-layout-proposals-cell-max-width); }
 .pm-detail td:first-child { overflow: hidden; text-overflow: ellipsis; }
 /* Shared chevron treatment (#1852) — one affordance, one style, used by both
    the pm-acc panel accordion and the rate-acc inline accordion. Brand-colored
@@ -492,7 +557,7 @@ html.vera-privacy .pay-table, html.vera-privacy .pay { filter: blur(6px); user-s
 .rate-acc-detail { margin-top: 0.5rem; padding: 0.5rem 0.6rem; border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); background: var(--vera-color-surface-alt); }
 .rate-acc-detail table { width: 100%; }
 .rate-acc-superseded { color: var(--vera-color-text-muted); font-size: 0.75rem; font-style: italic; margin-left: 0.35rem; }
-.day-cell { flex: 1; min-width: 80px; border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-md); padding: 0.5rem; text-align: center; cursor: pointer; box-sizing: border-box; transition: box-shadow .1s, border-color .1s; }
+.day-cell { flex: 1; min-width: var(--vera-layout-day-cell-min-width); border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-md); padding: 0.5rem; text-align: center; cursor: pointer; box-sizing: border-box; transition: box-shadow .1s, border-color .1s; }
 .day-cell:hover { border-color: var(--vera-color-brand); }
 /* Today = a brand ring with no fill (calendar convention); selected = filled.
    When today is also selected, .selected (declared after) wins → filled style. */
@@ -536,11 +601,11 @@ html.vera-privacy .pay-table, html.vera-privacy .pay { filter: blur(6px); user-s
   .day-strip .day-state, .day-strip .day-state-name { margin: 0; }
   .day-strip .day-hours { margin-left: auto; flex: none; }
 }
-.usage-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.usage-dot { display: inline-block; width: var(--vera-layout-usage-dot-size); height: var(--vera-layout-usage-dot-size); border-radius: 50%; margin-right: 6px; vertical-align: middle; }
 .color-swatch-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.35rem; }
 .color-swatch-option { display: inline-flex; }
-.color-swatch-option input { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; margin: -1px; }
-.color-swatch { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; border: 2px solid var(--vera-color-border); box-sizing: border-box; font-size: 0.65rem; color: var(--vera-color-text-muted); background: var(--vera-color-neutral-200); }
+.color-swatch-option input { position: absolute; opacity: 0; width: var(--vera-layout-visually-hidden-size); height: var(--vera-layout-visually-hidden-size); overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; margin: -1px; }
+.color-swatch { display: inline-flex; align-items: center; justify-content: center; width: var(--vera-layout-color-swatch-size); height: var(--vera-layout-color-swatch-size); border-radius: 50%; cursor: pointer; border: 2px solid var(--vera-color-border); box-sizing: border-box; font-size: 0.65rem; color: var(--vera-color-text-muted); background: var(--vera-color-neutral-200); }
 .color-swatch-option input:checked + .color-swatch { border-color: var(--vera-color-text); box-shadow: 0 0 0 2px var(--vera-color-brand); }
 .color-swatch-option input:focus-visible + .color-swatch { outline: 2px solid var(--vera-color-brand); outline-offset: 2px; }
 dd input[type="date"],
@@ -570,8 +635,8 @@ td .save-btn, td .btn-primary, td .btn-secondary, td .btn-secondary-danger, td b
 .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
 .form-group label { font-size: 0.85rem; font-weight: 500; color: #444; }
 .form-group input[type="text"], .form-group input[type="number"], .form-group input[type="date"], .form-group select, .form-group textarea,
-.wl-log input[type="date"], .wl-log select { font-size: 0.9rem; padding: 5px 8px; border: 1px solid #ccc; border-radius: var(--vera-radius-sm); width: 100%; max-width: 480px; }
-.form-group textarea { min-height: 60px; resize: vertical; }
+.wl-log input[type="date"], .wl-log select { font-size: 0.9rem; padding: 5px 8px; border: 1px solid #ccc; border-radius: var(--vera-radius-sm); width: 100%; max-width: var(--vera-layout-form-field-max-width); }
+.form-group textarea { min-height: var(--vera-layout-form-textarea-min-height); resize: vertical; }
 /* Inside the time log card, inputs fill the card width so every field's right edge aligns. */
 .log-card .form-group input, .log-card .form-group select, .log-card .form-group textarea { max-width: none; }
 .form-actions { padding-top: 0.5rem; }
@@ -603,25 +668,25 @@ button, .cat-btn, .new-project-link, .oauth-btn { font-family: var(--vera-font-b
 .cat-btn + .cat-btn { border-left: 1px solid var(--vera-color-brand); }
 .cat-btn.active { background: var(--vera-color-brand); color: var(--vera-color-on-brand); }
 .console-layout { display: flex; min-height: 100vh; }
-.console-sidebar { width: 200px; flex-shrink: 0; background: transparent; border-right: none; display: flex; flex-direction: column; padding: 0 0 1rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.console-sidebar { width: var(--vera-layout-nav-sidebar-width); flex-shrink: 0; background: transparent; border-right: none; display: flex; flex-direction: column; padding: 0 0 1rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 /* padding: space-2xl (32px) on top puts the bottom of the V (22.5px into the 30px box, so at 54.5px) level with the baseline of the first card's tab labels (about 54.9px: the tab text's line box starts at 41px, and the tabs are 14.4px with line-height 1.2); 0.75rem left lines the letters up with the links at 1.25rem (the clear zone insets them 7.5px); 1.25rem below puts the top of the first link level with the top of the first card under the tabs (93.3px: 69px tab bar + 24px margin), leaving 39px under the V, well over the 7.5px brand clear zone (issues 3557, 3559). */
 .nav-brand { padding: var(--vera-space-2xl) 0 1.25rem 0.75rem; color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; }
 /* The logo keeps its color on hover; only the wordmark reveals (issue 3584). */
 /* Clear zone (VERA logo 2026-11-21): the SVG carries half the cap height on every side, so the cap height is half the box height. 30px box → 15px cap height (matches the getvera.site nav). */
 .vera-logo { height: auto; width: auto; display: block; }
 /* The sidebar shows the V alone; hovering the V draws E, R and A open left to right (a curtain), and moving off closes it. The clip keeps the box full size so nothing moves; 69.35% hides everything right of the midpoint between the V and the E. clip-path also limits hit-testing, so only the V starts the reveal, and once open the whole word keeps it open. */
-.nav-brand .vera-logo { height: 30px; clip-path: inset(0 69.35% 0 0); transition: clip-path 70ms linear; }
+.nav-brand .vera-logo { height: var(--vera-layout-logo-height); clip-path: inset(0 69.35% 0 0); transition: clip-path 70ms linear; }
 .nav-brand .vera-logo:hover, .nav-brand:focus-visible .vera-logo { clip-path: inset(0 0 0 0); transition-duration: 120ms; }
 @media (prefers-reduced-motion: reduce) { .nav-brand .vera-logo { transition: none; } }
 .brand-lockup { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
-.brand-lockup .vera-logo { height: 40px; }
+.brand-lockup .vera-logo { height: var(--vera-layout-logo-height-lg); }
 .brand-lockup .brand-lockup-sub { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--vera-color-text-2); }
 .nav-links { display: flex; flex-direction: column; }
 .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); flex-shrink: 0; }
 .nav-link { display: flex; align-items: center; gap: var(--vera-space-sm); padding: 0.7rem 1.25rem; color: var(--vera-color-text-2); text-decoration: none; font-size: 0.9rem; }
 .nav-link:hover { background: var(--vera-color-brand-50); }
 .nav-link[aria-current] { color: var(--vera-color-brand); border-left: 3px solid var(--vera-color-brand); padding-left: calc(1.25rem - 3px); font-weight: var(--vera-font-weight-semibold); }
-.nav-divider { height: 1px; background: var(--vera-color-border); margin: 0.5rem 1.25rem; }
+.nav-divider { height: var(--vera-layout-nav-divider-height); background: var(--vera-color-border); margin: 0.5rem 1.25rem; }
 .nav-group-label { padding: 0 1.25rem; margin-bottom: 0.35rem; font-size: 0.7rem; font-weight: var(--vera-font-weight-semibold); letter-spacing: 0.06em; text-transform: uppercase; color: var(--vera-color-text-muted); }
 .nav-subitem { font-size: 0.85rem; }
 /* Needs you badge (issue 2582): how many items wait on the Needs you All tab.
@@ -666,7 +731,7 @@ span.pair-tag { color: var(--vera-color-text-2); cursor: help; }
 .nav-footer { margin-top: auto; padding: 1.5rem 1.25rem; font-size: 0.9rem; line-height: 1.5; color: var(--vera-color-text-muted); }
 .nav-footer a { color: var(--vera-color-brand); text-decoration: none; }
 /* Switch workspace popover (issue 3554), after the shadcn Base UI popover. 288px = Figma layout/desktop/popover-width and 220px = layout/desktop/popover-list-max-height, raw until the layout tokens ship (#2570); 2px = Figma space/2xs (#2569). */
-.ws-switch-pop { position: fixed; z-index: 50; width: 288px; box-sizing: border-box; display: flex; flex-direction: column; padding: var(--vera-space-sm); background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-lg); box-shadow: var(--vera-shadow-card); text-align: left; opacity: 0; transform: translateY(8px) scale(0.95); transform-origin: bottom left; transition: opacity 100ms ease, transform 100ms ease; }
+.ws-switch-pop { position: fixed; z-index: 50; width: var(--vera-layout-popover-width); box-sizing: border-box; display: flex; flex-direction: column; padding: var(--vera-space-sm); background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-lg); box-shadow: var(--vera-shadow-card); text-align: left; opacity: 0; transform: translateY(8px) scale(0.95); transform-origin: bottom left; transition: opacity 100ms ease, transform 100ms ease; }
 .ws-switch-pop[data-open] { opacity: 1; transform: none; }
 .ws-switch-pop[hidden] { display: none; }
 .ws-switch-title { margin: 0; padding: var(--vera-space-xs) var(--vera-space-sm) 0; font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-medium); color: var(--vera-color-text); }
@@ -686,7 +751,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .nav-trial { margin-bottom: 0.75rem; color: var(--vera-color-text-2); font-size: var(--vera-font-size-sm); }
 .nav-action { margin-bottom: 0.5rem; }
 .nav-status { display: inline-flex; align-items: center; white-space: nowrap; gap: 0.4rem; margin-bottom: 0.75rem; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; text-decoration: none; background: var(--vera-color-neutral-100); color: var(--vera-color-text-muted); }
-.nav-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--vera-color-neutral-400); flex: 0 0 auto; }
+.nav-status-dot { width: var(--vera-layout-usage-dot-size); height: var(--vera-layout-usage-dot-size); border-radius: 50%; background: var(--vera-color-neutral-400); flex: 0 0 auto; }
 .nav-status[data-status="green"] { background: var(--vera-color-success-100); color: var(--vera-color-success-800); }
 .nav-status[data-status="green"] .nav-status-dot { background: var(--vera-color-success-600); }
 .nav-status[data-status="amber"] { background: var(--vera-color-warning-100); color: var(--vera-color-warning-800); }
@@ -695,7 +760,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .nav-status[data-status="red"] .nav-status-dot { background: var(--vera-color-danger-500); }
 .console-content { flex: 1; min-width: 0; background: var(--vera-color-surface); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-lg); box-shadow: var(--vera-shadow-card); margin: 0.75rem 0.75rem 0.75rem 0; }
 /* top padding matches the wordmark's clear-zone gap so page content lines up with the logo */
-.console-content main { padding: 1.25rem 1.5rem 1.5rem; max-width: 1400px; margin: 0; }
+.console-content main { padding: 1.25rem 1.5rem 1.5rem; max-width: var(--vera-layout-content-max-width); margin: 0; }
 .nav-toggle { display: none; }
 @media (max-width: 767px) {
   .console-layout { display: block; }
@@ -706,18 +771,18 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   /* Issue 3451: a card's left and right padding is halved on a phone (space-md). */
   .card { padding-left: var(--vera-space-md); padding-right: var(--vera-space-md); }
   /* A zoomable chart keeps a readable size and scrolls inside its frame. */
-  .chart-zoom-scroll > svg { min-width: 600px; }
+  .chart-zoom-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
   /* An empty table's message stays on screen when the table scrolls sideways. */
   .table-wrap tr[data-sort-skip] > td[colspan], .table-scroll tr[data-sort-skip] > td[colspan] { text-align: left !important; }
   .nav-toggle { display: block; position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1100; font-size: 1.3rem; line-height: 1; background: var(--vera-color-surface); border: 1px solid #ccc; border-radius: var(--vera-radius-sm); padding: 4px 10px; cursor: pointer; }
   /* Issue 3651: while the menu is open, the button stays on screen so it can close it. */
   body:has(.console-sidebar.open) .nav-toggle { position: fixed; }
   .console-sidebar { display: none; }
-  .console-sidebar.open { display: flex; position: fixed; top: 0; left: 0; bottom: 0; width: 240px; z-index: 1050; background: var(--vera-color-bg); box-shadow: 2px 0 12px rgba(0,0,0,0.15); }
+  .console-sidebar.open { display: flex; position: fixed; top: 0; left: 0; bottom: 0; width: var(--vera-layout-nav-sidebar-width-open); z-index: 1050; background: var(--vera-color-bg); box-shadow: 2px 0 12px rgba(0,0,0,0.15); }
 }
 .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1200; align-items:flex-start; justify-content:center; padding:4rem 1rem; overflow-y:auto; }
 .modal-overlay.open { display:flex; }
-.modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:520px; width:100%; box-shadow:var(--vera-shadow-modal); }
+.modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; box-shadow:var(--vera-shadow-modal); }
 .modal-head { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem; border-bottom:1px solid #eee; }
 .modal-head h3 { margin:0; font-size:1rem; font-weight:600; }
 .modal-close { background:none; border:none; font-size:1.6rem; line-height:1; cursor:pointer; color:var(--vera-color-text-muted); padding:0 0.25rem; }
@@ -747,12 +812,12 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
    right-aligned figures. Do not remove it as redundant. */
 .magnitude-cell { display: inline-flex; flex-direction: column; gap: 3px; align-items: flex-end; }
 .magnitude-cell-value { white-space: nowrap; }
-.magnitude-cell-bar { display: flex; gap: 1px; width: 60px; }
-.magnitude-tick { flex: 1 1 0; height: 8px; min-width: 1px; border-radius: 1px; background: var(--vera-color-neutral-200); }
+.magnitude-cell-bar { display: flex; gap: 1px; width: var(--vera-layout-magnitude-bar-width); }
+.magnitude-tick { flex: 1 1 0; height: var(--vera-layout-magnitude-tick-height); min-width: var(--vera-layout-magnitude-tick-min-width); border-radius: 1px; background: var(--vera-color-neutral-200); }
 /* Compact sibling (#2139) — row direction so it stays on one line, for a
    table row that must not grow taller (e.g. /console/envelopes). */
 .magnitude-cell-compact { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; }
-.magnitude-cell-compact .magnitude-cell-bar { width: 36px; }
+.magnitude-cell-compact .magnitude-cell-bar { width: var(--vera-layout-magnitude-bar-width-compact); }
 /* Tick rail (#1885) — the sibling large-bar device to the magnitude cell
    above: a countable scale sitting BESIDE the fill rather than segmenting
    it, since these bars' fills already carry their own color meaning
@@ -761,9 +826,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
    reuses the existing border color at both mark heights, low emphasis by
    design. Full (decile) and reduced (quarter) mark sets are both always
    rendered; the media query below picks one, so no JS is needed. */
-.bar-scale { position: relative; height: 5px; margin-top: 1px; }
-.bar-scale-mark { position: absolute; top: 0; width: 1px; height: 3px; background: var(--vera-color-border); transform: translateX(-50%); }
-.bar-scale-mark-tall { height: 5px; }
+.bar-scale { position: relative; height: var(--vera-layout-tick-rail-height); margin-top: 1px; }
+.bar-scale-mark { position: absolute; top: 0; width: var(--vera-layout-tick-rail-mark-width); height: var(--vera-layout-tick-rail-mark-height); background: var(--vera-color-border); transform: translateX(-50%); }
+.bar-scale-mark-tall { height: var(--vera-layout-tick-rail-mark-height-major); }
 .bar-scale-reduced { display: none; }
 @media (max-width: 767px) {
   /* Phones: ten decile marks on a short bar read as clutter — drop to
@@ -785,33 +850,33 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .atl-fixed { flex: none; width: clamp(150px, 40vw, 250px); border-right: var(--vera-border-width-default) solid var(--vera-color-border); }
 .atl-scroll { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: thin; }
 .atl-cal { display: grid; width: max-content; }
-.atl-lh { height: 20px; box-sizing: border-box; display: flex; align-items: center; padding: 0 var(--vera-space-md); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-muted); }
+.atl-lh { height: var(--vera-layout-timeline-header-height); box-sizing: border-box; display: flex; align-items: center; padding: 0 var(--vera-space-md); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-muted); }
 .atl-lh.atl-lh-split { justify-content: space-between; }
-.atl-rule { height: 1px; background: var(--vera-color-border); }
+.atl-rule { height: var(--vera-layout-timeline-rule-height); background: var(--vera-color-border); }
 .atl-rule.atl-now { background: var(--vera-color-brand); }
-.atl-lab { height: 40px; box-sizing: border-box; display: flex; align-items: center; gap: var(--vera-space-sm); padding: 0 var(--vera-space-md); min-width: 0; }
+.atl-lab { height: var(--vera-layout-timeline-row-height); box-sizing: border-box; display: flex; align-items: center; gap: var(--vera-space-sm); padding: 0 var(--vera-space-md); min-width: 0; }
 .atl-name { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(to right, #000 75%, transparent); mask-image: linear-gradient(to right, #000 75%, transparent); font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-semibold); color: var(--vera-color-brand); text-decoration: none; }
 .atl-total { flex: none; font-size: var(--vera-font-size-xs); font-weight: var(--vera-font-weight-semibold); color: var(--vera-color-text-2); }
-.atl-lab.atl-tot-lab { height: 32px; background: var(--vera-color-surface-alt); }
+.atl-lab.atl-tot-lab { height: var(--vera-layout-timeline-cell-height); background: var(--vera-color-surface-alt); }
 .atl-tot-lab .atl-name { color: var(--vera-color-text); -webkit-mask-image: none; mask-image: none; }
-.atl-mo { height: 20px; box-sizing: border-box; display: flex; align-items: center; gap: var(--vera-space-xs); padding: 0 0 0 var(--vera-space-xs); overflow: hidden; font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-2); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.atl-mo { height: var(--vera-layout-timeline-header-height); box-sizing: border-box; display: flex; align-items: center; gap: var(--vera-space-xs); padding: 0 0 0 var(--vera-space-xs); overflow: hidden; font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-2); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
 .atl-mo + .atl-mo { border-left: var(--vera-border-width-default) solid var(--vera-color-neutral-300); }
-.atl-mt { height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--vera-space-xs); padding: 0 var(--vera-space-xs); overflow: hidden; white-space: nowrap; background: var(--vera-color-surface-alt); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-2); letter-spacing: 0.04em; text-transform: uppercase; }
+.atl-mt { height: var(--vera-layout-timeline-cell-height); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--vera-space-xs); padding: 0 var(--vera-space-xs); overflow: hidden; white-space: nowrap; background: var(--vera-color-surface-alt); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-2); letter-spacing: 0.04em; text-transform: uppercase; }
 .atl-mt + .atl-mt { border-left: var(--vera-border-width-default) solid var(--vera-color-neutral-300); }
 .atl-mt-amount { color: var(--vera-color-text); text-transform: none; letter-spacing: normal; }
 .atl-tot-lab .atl-total { color: var(--vera-color-text); }
-.atl-mo-rule { flex: 1 1 auto; height: 1px; background: var(--vera-color-border); }
-.atl-hc { height: 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-muted); }
+.atl-mo-rule { flex: 1 1 auto; height: var(--vera-layout-timeline-rule-height); background: var(--vera-color-border); }
+.atl-hc { height: var(--vera-layout-timeline-header-height); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-muted); }
 .atl-wn { font-size: var(--vera-font-size-3xs); letter-spacing: 0.14em; }
 .atl-hc.atl-past { color: var(--vera-color-violet-600); }
 .atl-hc.atl-future { color: var(--vera-color-brand); }
 .atl-hc.atl-now { background: var(--vera-color-brand); color: var(--vera-color-on-brand); font-weight: var(--vera-font-weight-semibold); }
 .atl-mstart { border-left: var(--vera-border-width-default) solid var(--vera-color-neutral-300); }
-.atl-slot { height: 40px; box-sizing: border-box; display: flex; align-items: center; padding: var(--vera-space-xs) 0; border-left: var(--vera-border-width-default) solid var(--vera-color-border-soft); }
+.atl-slot { height: var(--vera-layout-timeline-row-height); box-sizing: border-box; display: flex; align-items: center; padding: var(--vera-space-xs) 0; border-left: var(--vera-border-width-default) solid var(--vera-color-border-soft); }
 .atl-slot.atl-mstart { border-left-color: var(--vera-color-neutral-300); }
 .atl-slot.atl-after { border-left: 0; }
 .atl-slot.atl-now { background: var(--vera-color-brand-50); border-left: var(--vera-border-width-emphasis) solid var(--vera-color-brand); border-right: var(--vera-border-width-emphasis) solid var(--vera-color-brand); }
-.atl-wk { flex: 1 1 auto; height: 32px; display: flex; align-items: center; justify-content: center; font-family: var(--vera-font-mono); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text); text-decoration: none; }
+.atl-wk { flex: 1 1 auto; height: var(--vera-layout-timeline-cell-height); display: flex; align-items: center; justify-content: center; font-family: var(--vera-font-mono); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text); text-decoration: none; }
 .atl-wk.l1 { background: var(--vera-color-violet-100); }
 .atl-wk.l2 { background: var(--vera-color-violet-200); }
 .atl-wk.l3 { background: var(--vera-color-violet-400); color: var(--vera-color-on-brand); }
@@ -824,13 +889,13 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .atl-wk.atl-bold { font-weight: var(--vera-font-weight-semibold); }
 .atl-wk.atl-first { border-top-left-radius: var(--vera-radius-md); border-bottom-left-radius: var(--vera-radius-md); }
 .atl-wk.atl-last { border-top-right-radius: var(--vera-radius-md); border-bottom-right-radius: var(--vera-radius-md); }
-.atl-tot { height: 32px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: var(--vera-color-surface-alt); font-family: var(--vera-font-mono); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-2); }
+.atl-tot { height: var(--vera-layout-timeline-cell-height); box-sizing: border-box; display: flex; align-items: center; justify-content: center; background: var(--vera-color-surface-alt); font-family: var(--vera-font-mono); font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-2); }
 .atl-tot.atl-full { color: var(--vera-color-warning-text); font-weight: var(--vera-font-weight-semibold); }
 .atl-tot.atl-overcap { color: var(--vera-color-danger-text); background: var(--vera-color-danger-soft); font-weight: var(--vera-font-weight-semibold); }
 .atl-tot.atl-now { background: var(--vera-color-brand); color: var(--vera-color-on-brand); font-weight: var(--vera-font-weight-semibold); border: var(--vera-border-width-emphasis) solid var(--vera-color-brand); border-top: 0; }
 .atl-body { position: relative; }
 .atl-fixed, .atl-scroll { position: relative; }
-.atl-body.is-linked::before { content: ""; position: absolute; left: 0; right: 0; top: var(--atl-hl-top, 0); height: 40px; background: var(--vera-color-warning-50); pointer-events: none; }
+.atl-body.is-linked::before { content: ""; position: absolute; left: 0; right: 0; top: var(--atl-hl-top, 0); height: var(--vera-layout-timeline-row-height); background: var(--vera-color-warning-50); pointer-events: none; }
 
 
 .inv-pill { display: inline-flex; align-items: center; padding: 0 var(--vera-space-sm); border-radius: var(--vera-radius-pill); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: 1.6; text-transform: uppercase; white-space: nowrap; }
@@ -855,7 +920,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .inplay-seg { display: block; flex-grow: 0; flex-shrink: 0; background: var(--bucket-empty); }
 .inplay-key { display: flex; flex-wrap: wrap; gap: var(--vera-space-xs) var(--vera-space-lg); list-style: none; margin: 0; padding: 0; font-size: var(--vera-font-size-sm); }
 .inplay-key li { display: inline-flex; align-items: center; gap: var(--vera-space-xs); }
-.inplay-sw { width: 10px; height: 10px; border-radius: var(--vera-radius-sm); display: inline-block; background: var(--bucket-empty); }
+.inplay-sw { width: var(--vera-layout-legend-swatch-size); height: var(--vera-layout-legend-swatch-size); border-radius: var(--vera-radius-sm); display: inline-block; background: var(--bucket-empty); }
 
 .aging-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--vera-space-sm); }
 .aging-cell { display: block; text-decoration: none; border: 0; border-radius: var(--vera-radius-md); padding: 0.5rem 0.75rem; background: var(--bucket-fill); color: var(--bucket-text); box-shadow: inset 0 0 0 var(--vera-border-width-default) var(--bucket-border); }
@@ -1063,9 +1128,9 @@ Recorded client-project time cost $183,600 of that pay (utilization 85%)."><div 
   <button type="button" class="eva-sub" data-eva="discipline">By discipline</button>
 </div>
 
-<style>.swing-bar{position:relative;display:inline-block;width:64px;height:8px;vertical-align:middle;margin-right:var(--vera-space-sm)}
-.swing-fill{position:absolute;top:0;height:8px;border-radius:2px}
-.swing-zero{position:absolute;left:32px;top:-3px;width:1px;height:14px;background:var(--vera-color-neutral-500)}</style>
+<style>.swing-bar{position:relative;display:inline-block;width:var(--vera-layout-swing-bar-width);height:var(--vera-layout-swing-bar-height);vertical-align:middle;margin-right:var(--vera-space-sm)}
+.swing-fill{position:absolute;top:0;height:var(--vera-layout-swing-bar-height);border-radius:2px}
+.swing-zero{position:absolute;left:32px;top:-3px;width:var(--vera-layout-swing-zero-width);height:var(--vera-layout-swing-zero-height);background:var(--vera-color-neutral-500)}</style>
 <div id="eva-panel-project"><div class="table-scroll"><table>
 <thead><tr>
 <th data-sort-key="label" class="sortable">Project <span class="sort-caret"></span></th>
