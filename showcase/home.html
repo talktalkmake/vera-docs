@@ -311,6 +311,8 @@ dd { margin: 0; font-size: 0.9rem; }
 :where(a):visited { color: var(--vera-color-brand); }
 :where(a):hover { text-decoration: underline; }
 .back { font-size: 0.85rem; color: var(--vera-color-brand); text-decoration: none; }
+/* class="muted" is used across the console for notes and hints (issue 3778); it was never defined, so they rendered at full contrast. Color only: size and margins stay with each use. */
+.muted { color: var(--vera-color-text-muted); }
 .back:hover { text-decoration: underline; }
 ul.task-list { margin: 0; padding: 0 0 0 1.2rem; font-size: 0.9rem; }
 ul.task-list li { margin-bottom: 0.2rem; }
@@ -591,7 +593,7 @@ button:hover, .btn-primary:hover, .btn-secondary:hover, .btn-secondary-danger:ho
    letter-spacing so the trailing space after the last letter is balanced by an
    equal lead-in, keeping the label centered. Icon-only buttons reset below so
    the glyphs stay centered. */
-button, .new-project-link, .oauth-btn { font-family: var(--vera-font-button); text-transform: uppercase; font-weight: var(--vera-font-weight-normal); letter-spacing: 0.05em; text-indent: 0.05em; }
+button, .cat-btn, .new-project-link, .oauth-btn { font-family: var(--vera-font-button); text-transform: uppercase; font-weight: var(--vera-font-weight-normal); letter-spacing: 0.05em; text-indent: 0.05em; }
 .nav-toggle, .modal-close { text-transform: none; letter-spacing: normal; text-indent: 0; }
 .optional-label { font-size: 0.8rem; color: var(--vera-color-text-muted); font-weight: 400; margin-left: 4px; }
 .required-mark { color: var(--vera-color-danger-500); font-weight: var(--vera-font-weight-semibold); margin-left: 2px; }
@@ -1104,13 +1106,14 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group" id="np-kind-group" style="display:none">
     <style>.segmented-group{border:0;margin:0;padding:0;min-width:0}
 .segmented-group legend{font-weight:500;margin:0 0 0.35rem;padding:0}
-.segmented{display:inline-flex;border:1px solid var(--vera-color-border);border-radius:var(--vera-radius-full);overflow:hidden}
+.segmented{display:inline-flex;border:1px solid var(--vera-color-brand);border-radius:var(--vera-radius-sm);overflow:hidden}
 .segmented label{position:relative;cursor:pointer;margin:0}
 .segmented input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.segmented span{display:block;padding:0.35rem 0.95rem;font-size:var(--vera-font-size-sm);color:var(--vera-color-brand);background:var(--vera-color-surface)}
-.segmented input:checked+span{background:var(--vera-color-brand);color:var(--vera-color-on-brand)}
+.segmented span.cat-btn{display:block}
+.segmented label+label span.cat-btn{border-left:1px solid var(--vera-color-brand)}
+.segmented input:checked+span.cat-btn{background:var(--vera-color-brand);color:var(--vera-color-on-brand)}
 .segmented input:focus-visible+span{outline:2px solid var(--vera-color-brand);outline-offset:-2px}
-.segmented-hint{font-size:var(--vera-font-size-sm);color:var(--vera-color-text-muted);margin:0.35rem 0 0}</style><fieldset class="segmented-group"><legend>Kind</legend><div class="segmented"><label><input type="radio" name="evergreen" value="true" checked><span>Evergreen</span></label><label><input type="radio" name="evergreen" value="false"><span>Measured</span></label></div><p class="segmented-hint">Evergreen runs indefinitely, with no deadline or hours budget (Admin, say). Measured has a deadline and optionally an hours budget (an internal tool build, say), and can carry a vendor or contractor on a fixed price.</p></fieldset>
+.segmented-hint{font-size:var(--vera-font-size-sm);color:var(--vera-color-text-muted);margin:0.35rem 0 0}</style><fieldset class="segmented-group"><legend>Kind</legend><div class="segmented"><label><input type="radio" name="evergreen" value="true" checked><span class="cat-btn">Evergreen</span></label><label><input type="radio" name="evergreen" value="false"><span class="cat-btn">Measured</span></label></div><p class="segmented-hint">Evergreen runs indefinitely, with no deadline or hours budget (Admin, say). Measured has a deadline and optionally an hours budget (an internal tool build, say), and can carry a vendor or contractor on a fixed price.</p></fieldset>
   </div>
   <div class="form-group" id="np-hours-group">
     <label for="np-hours"><span id="np-hours-label-text">Hours budget</span><span class="required-mark" id="np-hours-req" aria-hidden="true">*</span></label>
