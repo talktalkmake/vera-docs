@@ -1455,13 +1455,36 @@ function runScripts(region){
     o.parentNode.replaceChild(s, o);
   }
 }
+  // Issue 3815: a tab the pointer rests on starts loading; the click uses it.
+  var warm = {}, warmTimer = null;
+  function fetchPage(href){
+    return fetch(href, { cache: 'no-store', headers: { 'Accept': 'text/html' } }).then(function(r){ return r.text(); });
+  }
+  function takeWarm(href){
+    var w = warm[href]; delete warm[href];
+    return (w && Date.now() - w.at < 10000) ? w.p : null; // 10 s at most: never show stale numbers
+  }
+  document.addEventListener('mouseover', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-inplace]') : null;
+    if (!a || a.getAttribute('aria-current') === 'page') return;
+    var href = a.getAttribute('href');
+    if (!href || warm[href]) return;
+    clearTimeout(warmTimer);
+    warmTimer = setTimeout(function(){
+      var p = fetchPage(href); p.catch(function(){ delete warm[href]; });
+      warm[href] = { p: p, at: Date.now() };
+    }, 150);
+  });
+  document.addEventListener('mouseout', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-inplace]') : null;
+    if (a) clearTimeout(warmTimer);
+  });
   function swapTo(href, id, push){
     var region = document.getElementById(id);
     if (!region) { window.location = href; return; }
     var mine = ++seq;
     region.style.opacity = '0.5';
-    fetch(href, { cache: 'no-store', headers: { 'Accept': 'text/html' } })
-      .then(function(r){ return r.text(); })
+    (takeWarm(href) || fetchPage(href))
       .then(function(html){
         if (mine !== seq) return; // a newer click superseded this one
         var doc = new DOMParser().parseFromString(html, 'text/html');
@@ -1497,6 +1520,7 @@ function runScripts(region){
   });
 })();
 </script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"selector_matches":".console-sidebar a.nav-link"},{"href_matches":"/console/*"},{"not":{"href_matches":"/console/logout*"}},{"not":{"href_matches":"/console/switch*"}},{"not":{"href_matches":"/console/view-as*"}},{"not":{"href_matches":"/console/privacy*"}},{"not":{"href_matches":"*.csv*"}}]},"eagerness":"moderate"}]}</script>
 <script>
 (function () {
   var t = document.querySelector('.banner-toast')
