@@ -399,6 +399,8 @@ ul.task-list li { margin-bottom: 0.2rem; }
 #proj-table td.col-member::before { content: ''; position: absolute; left: var(--vera-space-md); top: 0; bottom: 0; border-left: var(--vera-layout-subway-line-width) dotted var(--vera-color-text-muted); }
 #proj-table tr.client-member.is-last td.col-member::before { bottom: 50%; }
 #proj-table td.col-member::after { content: ''; position: absolute; left: calc(var(--vera-space-md) - var(--vera-layout-subway-station-size) / 2); top: calc(50% - var(--vera-layout-subway-station-size) / 2); width: var(--vera-layout-subway-station-size); height: var(--vera-layout-subway-station-size); box-sizing: border-box; border-radius: 50%; border: var(--vera-layout-subway-line-width) solid var(--vera-color-text-muted); background: var(--vera-color-surface); }
+#proj-table tr.client-group > td:first-child { position: relative; }
+#proj-table tr.client-group > td:first-child::before { content: ''; position: absolute; left: var(--vera-space-md); top: calc(50% + 0.5lh + var(--vera-space-xs)); bottom: 0; border-left: var(--vera-layout-subway-line-width) dotted var(--vera-color-text-muted); }
 .client-group-count { color: var(--vera-color-text-muted); }
 .pm-you { display: inline-block; margin-left: 0.4rem; padding: 1px 7px; border-radius: var(--vera-radius-pill); background: var(--vera-color-brand); color: var(--vera-color-on-brand); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; }
 .ler-pill, .plan-accuracy-pill { display: inline-block; padding: 1px 8px; border-radius: var(--vera-radius-pill); font-size: 0.8125rem; font-weight: 600; }
@@ -448,22 +450,23 @@ code { background: var(--vera-color-neutral-100); padding: 2px 6px; border-radiu
 .pm-group > .pm-acc + .pm-acc { border-top: 1px solid var(--vera-color-border); }
 .pm-acc > summary { list-style: none; cursor: pointer; padding: var(--vera-space-sm) var(--vera-space-md); }
 .pm-acc > summary::-webkit-details-marker { display: none; }
-.pm-acc > summary:hover { background: var(--vera-color-surface-alt); }
-.pm-acc[open] > summary { border-bottom: 1px solid var(--vera-color-border); }
+.pm-acc > summary:hover { background: none; } /* Figma: hovering changes no background; a total swaps for its label */
+.pm-acc > summary { border-bottom: 1px solid transparent; } /* the same height open and closed */
+.pm-acc[open] > summary { border-bottom-color: var(--vera-color-border); }
 .pm-acc .pm-detail { padding: 0 var(--vera-space-md) var(--vera-space-sm); }
 .pm-league > .pm-detail { padding: var(--vera-space-sm) var(--vera-space-md) var(--vera-space-md); } /* league card only: .pm-group is a .pm-panel too */
 .pm-acc .pm-col-r, .pm-panel .pm-col-r { text-align: right; }
 .pm-head { width: 100%; table-layout: fixed; border-collapse: collapse; }
-table.pm-rows { border-top: 0; border-radius: 0; } /* one line under the header, not two; side borders keep the columns aligned with the league table */
+table.pm-rows { border: 0; border-radius: 0; } /* the card draws the only outer border; a section's last row has none */
 .pm-head td { border: 0; padding-top: 0; padding-bottom: 0; }
-.pm-acc[open] .pm-head-totals, .pm-acc:not([open]) .pm-head-labels { display: none; }
 .pm-label { font-size: var(--vera-font-size-2xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--vera-color-text-muted); font-weight: 600; }
 .pm-more { margin-left: var(--vera-space-sm); vertical-align: middle; }
 .pm-acc[open] .pm-more { display: none; }
 /* Closed: hovering a total shows its column name in its place. */
 .pm-head-totals td[data-label] { position: relative; }
-.pm-head-totals td[data-label]:hover > * { visibility: hidden; }
-.pm-head-totals td[data-label]:hover::after { content: attr(data-label); position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; font-size: var(--vera-font-size-2xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--vera-color-text-muted); }
+/* Open, every total shows its column name; closed, the hovered one does. The cell is hidden whole (bare text too), only its label shows. */
+.pm-acc[open] .pm-head-totals td[data-label], .pm-acc:not([open]) .pm-head-totals td[data-label]:hover { visibility: hidden; }
+.pm-acc[open] .pm-head-totals td[data-label]::after, .pm-acc:not([open]) .pm-head-totals td[data-label]:hover::after { content: attr(data-label); visibility: visible; position: absolute; inset: 0; box-sizing: border-box; padding: inherit; display: flex; align-items: center; justify-content: flex-end; font-size: var(--vera-font-size-2xs); text-transform: uppercase; letter-spacing: 0.05em; color: var(--vera-color-text-muted); font-weight: var(--vera-font-weight-semibold); }
 /* The subway: a dotted line on the table's left edge, a station at each project. */
 table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visible; } /* the station sits half outside the table */
 .pm-rows tbody td:first-child { position: relative; padding-left: var(--vera-space-md); }
