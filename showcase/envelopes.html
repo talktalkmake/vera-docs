@@ -453,6 +453,8 @@ code { background: var(--vera-color-neutral-100); padding: 2px 6px; border-radiu
 .pm-acc > summary:hover { background: none; } /* Figma: hovering changes no background; a total swaps for its label */
 .pm-acc > summary { border-bottom: 1px solid transparent; } /* the same height open and closed */
 .pm-acc[open] > summary { border-bottom-color: var(--vera-color-border); }
+.pm-acc > summary { position: relative; }
+.pm-acc[open] > summary::before { content: ''; position: absolute; left: var(--vera-space-md); top: calc(50% + 0.5lh + var(--vera-space-xs)); bottom: 0; border-left: var(--vera-layout-subway-line-width) dotted var(--vera-color-text-muted); } /* the subway starts in the open header, space-xs under the name (as #3898 on the Projects table) */
 .pm-acc .pm-detail { padding: 0 var(--vera-space-md) var(--vera-space-sm); }
 .pm-league > .pm-detail { padding: var(--vera-space-sm) var(--vera-space-md) var(--vera-space-md); } /* league card only: .pm-group is a .pm-panel too */
 .pm-acc .pm-col-r, .pm-panel .pm-col-r { text-align: right; }
