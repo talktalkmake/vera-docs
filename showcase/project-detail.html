@@ -393,6 +393,13 @@ ul.task-list li { margin-bottom: 0.2rem; }
 .cell-clip { display: inline-block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .cell-clip-project { max-width: 32ch; }
 .cell-clip-client { max-width: 24ch; }
+.proj-id { color: var(--vera-color-text-muted); }
+#proj-table .col-client { font-weight: var(--vera-font-weight-semibold); }
+#proj-table td.col-member { font-weight: var(--vera-font-weight-normal); position: relative; padding-left: calc(var(--vera-space-md) * 2); }
+#proj-table td.col-member::before { content: ''; position: absolute; left: var(--vera-space-md); top: 0; bottom: 0; border-left: var(--vera-layout-subway-line-width) dotted var(--vera-color-text-muted); }
+#proj-table tr.client-member.is-last td.col-member::before { bottom: 50%; }
+#proj-table td.col-member::after { content: ''; position: absolute; left: calc(var(--vera-space-md) - var(--vera-layout-subway-station-size) / 2); top: calc(50% - var(--vera-layout-subway-station-size) / 2); width: var(--vera-layout-subway-station-size); height: var(--vera-layout-subway-station-size); box-sizing: border-box; border-radius: 50%; border: var(--vera-layout-subway-line-width) solid var(--vera-color-text-muted); background: var(--vera-color-surface); }
+.client-group-count { color: var(--vera-color-text-muted); }
 .pm-you { display: inline-block; margin-left: 0.4rem; padding: 1px 7px; border-radius: var(--vera-radius-pill); background: var(--vera-color-brand); color: var(--vera-color-on-brand); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; }
 .ler-pill, .plan-accuracy-pill { display: inline-block; padding: 1px 8px; border-radius: var(--vera-radius-pill); font-size: 0.8125rem; font-weight: 600; }
 .badge-active    { background: var(--vera-color-success-soft); color: var(--vera-color-success-text); }
@@ -1455,6 +1462,46 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
           var idx = sortColumnIndex(this)
           activeDir = (activeKey === key) ? -activeDir : 1
           activeKey = key
+          if (table.hasAttribute('data-grouped')) {
+            var rowsNow = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr'))
+            var gUnits = []
+            for (var g = 0; g < rowsNow.length; g++) {
+              var gr = rowsNow[g]
+              if (gr.classList.contains('client-group')) {
+                var gu = { head: gr, members: [], pos: gUnits.length, skip: false }
+                while (g + 1 < rowsNow.length && rowsNow[g + 1].classList.contains('client-member') && rowsNow[g + 1].getAttribute('data-group') === gr.getAttribute('data-group')) { gu.members.push(rowsNow[++g]) }
+                gUnits.push(gu)
+              } else {
+                gUnits.push({ head: gr, members: [], pos: gUnits.length, skip: gr.hasAttribute('data-sort-skip') })
+              }
+            }
+            var gSortable = []
+            for (var m = 0; m < gUnits.length; m++) {
+              var un = gUnits[m]
+              if (un.skip) continue
+              if (un.members.length) {
+                un.members.sort(function (a, b) { return sortCompare(sortRowValue(a, key, idx), sortRowValue(b, key, idx), activeDir) })
+                var hv = un.head.getAttribute('data-' + key)
+                un.value = (hv !== null && hv !== '') ? hv : sortRowValue(un.members[0], key, idx)
+              } else {
+                un.value = sortRowValue(un.head, key, idx)
+              }
+              gSortable.push(un)
+            }
+            gSortable.sort(function (a, b) { return sortCompare(a.value, b.value, activeDir) || (a.pos - b.pos) })
+            var gi = 0
+            for (var q = 0; q < gUnits.length; q++) {
+              var slot = gUnits[q].skip ? gUnits[q] : gSortable[gi++]
+              tbody.appendChild(slot.head)
+              for (var w = 0; w < slot.members.length; w++) tbody.appendChild(slot.members[w])
+            }
+            for (var k2 = 0; k2 < headers.length; k2++) {
+              var c2 = headers[k2].querySelector('.sort-caret')
+              c2.textContent = (headers[k2] === this) ? (activeDir === 1 ? '▲' : '▼') : ''
+            }
+            table.dispatchEvent(new Event('vera:sorted'))
+            return
+          }
           var allRows = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr'))
           var sortRows = Array.prototype.slice.call(tbody.querySelectorAll(':scope > tr:not([data-sort-skip])'))
           sortRows.sort(function (a, b) {
