@@ -279,7 +279,7 @@
   --vera-layout-win-burst-height: 0.9rem;
   --vera-layout-brief-dot-size: 0.55rem;
   --vera-layout-brief-rows-max-width: 26rem;
-  --vera-layout-count-pill-size: 1.125rem;
+  --vera-layout-count-pill-size: 1.1875rem;
   --vera-layout-finance-bar-height: 0.5rem;
   --vera-layout-grade-badge-size: 1.5rem;
   --vera-layout-grade-badge-size-lg: 2.75rem;
@@ -1008,10 +1008,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .card-tab[aria-selected="true"] .count-pill { color:var(--vera-color-brand); border-color:var(--vera-color-brand); }
 .count-pill { display:inline-flex; align-items:center; line-height:1; }
 .count-pill-text { font-weight:var(--vera-font-weight-semibold); font-size:var(--vera-font-size-xs); }
-/* Issue 3652: the same space on all four sides. The figure is trimmed to its
-   cap height (text-box), the box is 18px tall and centers it, and a one-digit
-   count is a circle (min-width = height). */
-.count-pill-pill { box-sizing:border-box; justify-content:center; height:var(--vera-layout-count-pill-size); min-width:var(--vera-layout-count-pill-size); padding:0 var(--vera-space-xs); font-weight:600; font-size:var(--vera-font-size-xs); font-variant-numeric:tabular-nums; text-box:trim-both cap alphabetic; border:var(--vera-border-width-default) solid currentColor; border-radius:var(--vera-radius-full); background:var(--vera-color-surface); }
+/* Issue 3652, then this issue: the same space on all four sides. The number is a block trimmed to its cap height (text-box only trims block containers, not the flex pill), and the pill hugs it; a one-digit count stays a circle (min-width = layout.count-pill.size). */
+.count-pill-pill { box-sizing:border-box; justify-content:center; min-width:var(--vera-layout-count-pill-size); padding:var(--vera-space-xs); font-weight:600; font-size:var(--vera-font-size-xs); font-variant-numeric:tabular-nums; border:var(--vera-border-width-default) solid currentColor; border-radius:var(--vera-radius-full); background:var(--vera-color-surface); }
+.count-pill-n { display:block; line-height:1; text-box:trim-both cap alphabetic; }
 .count-pill.tone-danger { color:var(--vera-color-danger-600); }
 .count-pill.tone-success { color:var(--vera-color-success-600); }
 .count-pill.tone-brand { color:var(--vera-color-brand); }
