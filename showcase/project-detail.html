@@ -831,7 +831,16 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .console-sidebar { view-transition-name: console-nav; }
+  ::view-transition-group(*.feed-row) { animation-duration: 300ms; }
+  ::view-transition-new(*.feed-row):only-child { animation: vera-feed-in 300ms ease-out both; }
+  ::view-transition-old(*.feed-row):only-child { animation: vera-feed-out 200ms ease-in both; }
+  .feed-new > td, li.feed-new { animation: vera-feed-highlight 1.6s ease-out; }
 }
+/* Rows that show what changed (issue 3916): a new row slides in from just above
+   and glows warning-50 (every highlight's color), a removed row fades out. */
+@keyframes vera-feed-in { from { opacity: 0; transform: translateY(-0.25rem); } }
+@keyframes vera-feed-out { to { opacity: 0; } }
+@keyframes vera-feed-highlight { from { background-color: var(--vera-color-warning-50); } }
 .nav-toggle { display: none; }
 @media (max-width: 767px) {
   .console-layout { display: block; }
@@ -1213,28 +1222,28 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 <div id="allocations"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem"><h2 style="margin:0">4 Allocations</h2><button type="button" class="btn-primary" onclick="document.getElementById('modal-alloc-new').classList.add('open')">+ Add allocation</button></div>
 <div class="table-scroll"><table class="env-table" data-active-allocations><colgroup><col style="width:8%"><col style="width:35%"><col style="width:28%"><col style="width:15%"><col style="width:14%"></colgroup>
 <thead><tr><th>ID</th><th>Person</th><th>Hours</th><th>Window</th><th>Actions</th></tr></thead>
-<tbody><tr>
+<tbody><tr data-feed-row="alloc-5002">
 <td>5002</td>
 <td>Elena Cho</td>
 <td data-sort-value="58"><span class="magnitude-cell-compact" title="58% used"><span class="magnitude-cell-value">210h / 360h · 150h left</span><span class="magnitude-cell-bar" aria-hidden="true"><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span></span></span></td>
 <td data-sort-value="2026-03-02">Mar 2 → Sep 30</td>
 <td><a class="btn-secondary" href="#">Edit</a></td>
 </tr>
-<tr>
+<tr data-feed-row="alloc-5001">
 <td>5001</td>
 <td>Jordan Wells</td>
 <td data-sort-value="45"><span class="magnitude-cell-compact" title="45% used"><span class="magnitude-cell-value">54h / 120h · 66h left</span><span class="magnitude-cell-bar" aria-hidden="true"><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span></span></span></td>
 <td data-sort-value="2026-03-02">Mar 2 → Sep 30</td>
 <td><a class="btn-secondary" href="#">Edit</a></td>
 </tr>
-<tr>
+<tr data-feed-row="alloc-5003">
 <td>5003</td>
 <td>Marcus Ade</td>
 <td data-sort-value="40"><span class="magnitude-cell-compact" title="40% used"><span class="magnitude-cell-value">80h / 200h · 120h left</span><span class="magnitude-cell-bar" aria-hidden="true"><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span></span></span></td>
 <td data-sort-value="2026-03-02">Mar 2 → Sep 30</td>
 <td><a class="btn-secondary" href="#">Edit</a></td>
 </tr>
-<tr>
+<tr data-feed-row="alloc-5004">
 <td>5004</td>
 <td>Ruth Okafor</td>
 <td data-sort-value="33"><span class="magnitude-cell-compact" title="33% used"><span class="magnitude-cell-value">40h / 120h · 80h left</span><span class="magnitude-cell-bar" aria-hidden="true"><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-success-600)"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span><span class="magnitude-tick"></span></span></span></td>
@@ -1607,7 +1616,19 @@ function runScripts(region){
       var doc = new DOMParser().parseFromString(html, 'text/html')
       var newMain = doc.querySelector('main')
       var curMain = document.querySelector('main')
-      if (newMain && curMain) { curMain.replaceWith(newMain); runScripts(newMain); dismissBannerSoon() }
+      if (newMain && curMain) {
+        // Issue 3916: the same page transition as a navigation, in place, so the
+        // allocation rows fade in, fade out and slide (window.veraFeedRows is the
+        // shell's _FEED_ROWS_SCRIPT). Without support, or under reduced motion, it swaps as before.
+        var oldKeys = window.veraFeedRows ? window.veraFeedRows.keys() : null
+        var swapMain = function () {
+          curMain.replaceWith(newMain); runScripts(newMain); dismissBannerSoon()
+          if (window.veraFeedRows) window.veraFeedRows.refresh(oldKeys)
+        }
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (document.startViewTransition && !still) document.startViewTransition(swapMain)
+        else swapMain()
+      }
       else { window.location.reload() } // safety fallback if parse fails
     } catch (err) {
       if (btn) btn.disabled = false
@@ -1717,6 +1738,7 @@ function runScripts(region){
         if (!next) { window.location = href; return; } // parse miss → real nav
         clearTimeout(ghostTimer); region.innerHTML = next.innerHTML; region.style.minHeight = '';
         runScripts(region);
+        if (window.veraFeedRows) window.veraFeedRows.refresh(null);
         region.style.opacity = '';
         if (push) history.pushState({ inplace: id }, '', href);
       })
@@ -1761,6 +1783,52 @@ function runScripts(region){
   window.addEventListener('pagehide', function () {
     try { sessionStorage.setItem(KEY, JSON.stringify({ path: location.pathname, y: window.scrollY, at: Date.now() })) } catch (_) {}
   })
+})()
+</script>
+<script>
+(function () {
+  var MAX = 150, KEY = 'vera-feed-rows', WINDOW_MS = 10000, MOST_NEW = 3
+  var keys = null
+  function name() {
+    var rows = document.querySelectorAll('[data-feed-row]')
+    keys = []
+    if (rows.length > MAX) { keys = null; return }
+    var seen = {}
+    for (var i = 0; i < rows.length; i++) {
+      var k = rows[i].getAttribute('data-feed-row') || ''
+      var m = /^[a-z]+-[0-9]+/.exec(k)
+      if (!m || m[0] !== k || seen[k]) continue
+      seen[k] = 1
+      rows[i].style.viewTransitionName = 'feed-' + k
+      rows[i].style.setProperty('view-transition-class', 'feed-row')
+      keys.push(k)
+    }
+  }
+  function markNew(oldKeys) {
+    if (!keys || !oldKeys) return
+    var old = {}, overlap = false, fresh = []
+    for (var i = 0; i < oldKeys.length; i++) old[oldKeys[i]] = 1
+    for (var j = 0; j < keys.length; j++) { if (old[keys[j]]) overlap = true; else fresh.push(keys[j]) }
+    if (!fresh.length || fresh.length > MOST_NEW || (oldKeys.length && !overlap)) return
+    for (var n = 0; n < fresh.length; n++) {
+      var el = document.querySelector('[data-feed-row="' + fresh[n] + '"]')
+      if (el) el.classList.add('feed-new')
+    }
+  }
+  name()
+  try {
+    var raw = sessionStorage.getItem(KEY)
+    sessionStorage.removeItem(KEY)
+    var rec = raw ? JSON.parse(raw) : null
+    if (rec && rec.path === location.pathname && Date.now() - rec.at < WINDOW_MS && /[?&]saved=/.test(location.search)) markNew(rec.keys)
+  } catch (_) {}
+  window.addEventListener('pagehide', function () {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ path: location.pathname, keys: keys, at: Date.now() })) } catch (_) {}
+  })
+  window.veraFeedRows = {
+    keys: function () { return keys ? keys.slice() : null },
+    refresh: function (oldKeys) { name(); markNew(oldKeys) },
+  }
 })()
 </script>
 <script>
