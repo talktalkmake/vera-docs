@@ -437,6 +437,9 @@ code { background: var(--vera-color-neutral-100); padding: 2px 6px; border-radiu
 @keyframes vera-toast-in  { from { opacity: 0; transform: translate(-50%, var(--toast-slide)); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes vera-toast-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, var(--toast-slide)); } }
 @media (prefers-reduced-motion: reduce) { .banner-toast { --toast-slide: 0px; } }
+.banner-toast-sticky { display: flex; align-items: flex-start; gap: var(--vera-space-sm); width: max-content; max-width: min(40rem, 90vw); }
+.banner-toast-sticky .banner-close { flex: none; background: none; border: 0; padding: 0 0.15rem; font: inherit; font-size: 1.1rem; line-height: 1; color: inherit; cursor: pointer; }
+.banner-toast-sticky .banner-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 /* A table that fits on a desktop but may be wider than a phone or a tablet beside
    the sidebar (issue 2775): it scrolls inside its own box there, and keeps its
@@ -1366,7 +1369,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <div class="modal-head"><h3>Add allocation</h3>
       <button type="button" class="modal-close" aria-label="Close" onclick="document.getElementById('modal-alloc-new').classList.remove('open')">&times;</button></div>
     <div class="modal-body"><form class="form-stack">
-  <div class="form-group"><label for="alloc-new-person">Person</label><select id="alloc-new-person" name="user_id"><option value="3">Elena Cho</option><option value="2">Jordan Wells</option><option value="4">Marcus Ade</option><option value="1">Priya Natarajan</option><option value="5">Ruth Okafor</option></select></div>
+  <div class="form-group"><label for="alloc-new-person">Person</label><select id="alloc-new-person" name="user_id"><option value="3" disabled>Elena Cho (has an allocation)</option><option value="2" disabled>Jordan Wells (has an allocation)</option><option value="4" disabled>Marcus Ade (has an allocation)</option><option value="1" selected>Priya Natarajan</option><option value="5" disabled>Ruth Okafor (has an allocation)</option></select></div>
   <div class="form-group"><label for="lbl-8">Hours</label><input id="lbl-8" type="number" inputmode="decimal" name="allocated_hours" step="0.01" min="0.01" required></div>
   <div class="form-actions"><button type="submit" class="btn-primary">Add allocation</button></div>
 </form>
@@ -1571,7 +1574,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   // page load. A success banner is the only kind this ever finds: error/warn are
   // never .banner-toast (#1884).
   function dismissBannerSoon() {
-    var b = document.querySelector('main .banner-toast')
+    var b = document.querySelector('main .banner-toast:not(.banner-toast-sticky)')
     if (!b) return
     setTimeout(function () {
       if (!b || !b.parentNode) return
@@ -1603,6 +1606,7 @@ function runScripts(region){
     if (!form || String(form.method).toLowerCase() !== 'post') return
     if (form.dataset && form.dataset.fullNav) return // full-page navigation (e.g. delete)
     e.preventDefault()
+    var oldErr = document.querySelector('.banner-toast-sticky'); if (oldErr) oldErr.remove()
     var btn = form.querySelector('button[type="submit"], button:not([type])')
     if (btn) btn.disabled = true
     try {
@@ -1633,15 +1637,26 @@ function runScripts(region){
     } catch (err) {
       if (btn) btn.disabled = false
       // last-resort fallback so a save is never silently lost. This is an
-      // error — inline and persistent, never a toast (#1884): a network
+      // error — floating and sticky (issue 3919, #1884): a network
       // failure that faded away before it was read would defeat the entire
       // point of surfacing it.
       var c = document.querySelector('main')
       if (c) {
+        var old2 = document.querySelectorAll('.banner-toast-sticky')
+        for (var i = 0; i < old2.length; i++) old2[i].remove()
         var e2 = document.createElement('div')
-        e2.className = 'banner banner-error'
+        e2.className = 'banner banner-error banner-toast banner-toast-sticky'
         e2.setAttribute('role', 'alert')
-        e2.textContent = 'Network error — please retry.'
+        var m2 = document.createElement('span')
+        m2.textContent = 'Network error — please retry.'
+        var x2 = document.createElement('button')
+        x2.type = 'button'
+        x2.className = 'banner-close'
+        x2.setAttribute('aria-label', 'Dismiss')
+        x2.textContent = '×'
+        x2.onclick = function () { e2.remove() }
+        e2.appendChild(m2)
+        e2.appendChild(x2)
         c.insertBefore(e2, c.firstChild)
       }
     }
@@ -1861,7 +1876,7 @@ function runScripts(region){
 </script>
 <script>
 (function () {
-  var t = document.querySelector('.banner-toast')
+  var t = document.querySelector('.banner-toast:not(.banner-toast-sticky)')
   if (!t) return
   setTimeout(function () {
     if (!t || !t.parentNode) return

@@ -437,6 +437,9 @@ code { background: var(--vera-color-neutral-100); padding: 2px 6px; border-radiu
 @keyframes vera-toast-in  { from { opacity: 0; transform: translate(-50%, var(--toast-slide)); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes vera-toast-out { from { opacity: 1; transform: translate(-50%, 0); } to { opacity: 0; transform: translate(-50%, var(--toast-slide)); } }
 @media (prefers-reduced-motion: reduce) { .banner-toast { --toast-slide: 0px; } }
+.banner-toast-sticky { display: flex; align-items: flex-start; gap: var(--vera-space-sm); width: max-content; max-width: min(40rem, 90vw); }
+.banner-toast-sticky .banner-close { flex: none; background: none; border: 0; padding: 0 0.15rem; font: inherit; font-size: 1.1rem; line-height: 1; color: inherit; cursor: pointer; }
+.banner-toast-sticky .banner-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 /* A table that fits on a desktop but may be wider than a phone or a tablet beside
    the sidebar (issue 2775): it scrolls inside its own box there, and keeps its
@@ -1333,7 +1336,7 @@ function f(){c.querySelectorAll('.wl-project').forEach(function(e){e.classList.t
 f();if(window.ResizeObserver)new ResizeObserver(f).observe(c);})()</script></main>
 <script>
 (function () {
-  var t = document.querySelector('.banner-toast')
+  var t = document.querySelector('.banner-toast:not(.banner-toast-sticky)')
   if (!t) return
   setTimeout(function () {
     if (!t || !t.parentNode) return
