@@ -690,6 +690,20 @@ td .save-btn, td .btn-primary, td .btn-secondary, td .btn-secondary-danger, td b
 .check-pill { display:inline-flex; align-items:center; justify-content:center; width:var(--vera-layout-check-pill-width); border-radius:var(--vera-radius-full); font-size:var(--vera-font-size-2xs); line-height:1.6; font-weight:600; }
 .check-pill-yes { background:var(--vera-color-success-100); color:var(--vera-color-success-800); }
 .check-pill-no { background:var(--vera-color-danger-100); color:var(--vera-color-danger-800); }
+.skeleton { background: var(--vera-color-surface-alt); border-radius: var(--vera-radius-md); animation: vera-skeleton-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.skeleton-title { height: var(--vera-font-size-2xl); }
+.skeleton-pill { height: var(--vera-font-size-xl); border-radius: var(--vera-radius-pill); }
+.skeleton-line { height: var(--vera-font-size-sm); }
+.skeleton-row { display: flex; gap: var(--vera-space-sm); }
+.skeleton-card { border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-lg); padding: var(--vera-space-lg); display: flex; flex-direction: column; gap: var(--vera-space-md); }
+.page-skeleton { display: flex; flex-direction: column; gap: var(--vera-space-lg); padding: 1.25rem 1.5rem 1.5rem; }
+.page-skeleton[hidden] { display: none; }
+.region-skeleton { padding: var(--vera-space-lg) 0 0; }
+.region-skeleton > .skeleton-title { display: none; }
+.console-content.is-loading > main { display: none; }
+.is-ghosted { display: none !important; }
+@keyframes vera-skeleton-pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 th .ladder-head { padding: 0; margin: 0; border: none; background: none; font: inherit; color: var(--vera-color-brand); cursor: pointer; text-align: left; text-transform: inherit; letter-spacing: inherit; }
 th .ladder-head:hover { text-decoration: underline; }
 .btn-secondary-danger { font-size: 0.8125rem; padding: 0.375rem 0.75rem; border: 1px solid var(--vera-color-danger); border-radius: var(--vera-radius-full); background: var(--vera-color-surface); color: var(--vera-color-danger); cursor: pointer; }
@@ -811,6 +825,13 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .console-content { flex: 1; min-width: 0; background: var(--vera-color-surface); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-lg); box-shadow: var(--vera-shadow-card); margin: 0.75rem 0.75rem 0.75rem 0; }
 /* top padding matches the wordmark's clear-zone gap so page content lines up with the logo */
 .console-content main { padding: 1.25rem 1.5rem 1.5rem; max-width: var(--vera-layout-content-max-width); margin: 0; }
+/* Page transitions (issue 3910, tracker #3909): every same-site navigation, a
+   save included, fades the content across while the sidebar holds still. Off
+   under reduced motion; browsers without view transitions navigate as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .console-sidebar { view-transition-name: console-nav; }
+}
 .nav-toggle { display: none; }
 @media (max-width: 767px) {
   .console-layout { display: block; }
