@@ -1636,6 +1636,29 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   }
   proj.addEventListener('change', function(){ refill(); updateAllocationGroups(); });
   task.addEventListener('change', updateAllocationGroups);
+  var dateInput = proj.form && proj.form.querySelector('input[name="date"]');
+  function within(d, w) {
+    if (w === '') return false;
+    var pairs = w.split('|');
+    for (var i = 0; i < pairs.length; i++) {
+      var ft = pairs[i].split('~');
+      if ((!ft[0] || ft[0] <= d) && (!ft[1] || ft[1] >= d)) return true;
+    }
+    return false;
+  }
+  function followDate() {
+    if (!dateInput || !dateInput.value) return;
+    var d = dateInput.value, reset = false;
+    var opts = proj.querySelectorAll('option[data-windows]');
+    for (var i = 0; i < opts.length; i++) {
+      var o = opts[i], ok = within(d, o.getAttribute('data-windows'));
+      o.disabled = !ok;
+      o.textContent = o.getAttribute('data-label') + (ok ? '' : ' — not on this date');
+      if (!ok && o.selected) reset = true;
+    }
+    if (reset) { proj.value = ''; proj.dispatchEvent(new Event('change')); }
+  }
+  if (dateInput) dateInput.addEventListener('change', followDate);
 })();
 </script></main><div class="page-skeleton" hidden aria-hidden="true">
 <div class="skeleton skeleton-title" style="width:40%"></div>
