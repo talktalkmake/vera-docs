@@ -1235,7 +1235,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 }
 .btn-secondary.btn-potential, .btn-secondary.btn-potential:visited { background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-accent-orange); color: var(--vera-color-warning-800); }
 .btn-secondary.btn-potential:hover, .btn-secondary.btn-potential:focus-visible { background: var(--vera-color-warning-50); border-color: var(--vera-color-accent-orange); color: var(--vera-color-warning-800); }
-.btn-potential .potential-dot { margin-left: var(--vera-space-xs); }
+.btn-secondary.btn-potential { display: inline-flex; align-items: center; }
+.btn-potential .potential-dot { margin-left: var(--vera-space-sm); }
 .potential-dot { position: relative; display: inline-block; flex-shrink: 0; width: var(--vera-layout-glow-dot-rest); height: var(--vera-layout-glow-dot-rest); border-radius: var(--vera-radius-full); background: var(--vera-color-potential); vertical-align: middle; margin-left: calc(var(--vera-space-xs) - var(--vera-space-sm)); }
 .potential-dot::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: var(--vera-radius-full); border: var(--vera-border-width-emphasis) solid var(--vera-color-potential); background: transparent; opacity: 0; pointer-events: none; animation: vera-potential-ping var(--vera-layout-glow-ping-duration) ease-out infinite; }
 @media (prefers-reduced-motion: reduce) {
