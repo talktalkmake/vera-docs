@@ -552,6 +552,7 @@ summary {
   --vera-layout-glow-ping-end: 28px;
   --vera-layout-glow-dot-rest: 6px;
   --vera-layout-glow-duration: 3000ms;
+  --vera-layout-glow-ping-duration: 1500ms;
   --vera-opacity-potential-peak: 0.6;
   --vera-motion-ease-breath: cubic-bezier(0.22, 1, 0.36, 1);
   --vera-shadow-card: 0 1px 3px rgba(0,0,0,0.06);
@@ -1241,11 +1242,11 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   66.7% { width: var(--vera-layout-glow-ping-end); height: var(--vera-layout-glow-ping-end); margin: calc(var(--vera-layout-glow-ping-end) / -2) 0 0 calc(var(--vera-layout-glow-ping-end) / -2); opacity: 0; }
   100% { width: var(--vera-layout-glow-ping-end); height: var(--vera-layout-glow-ping-end); margin: calc(var(--vera-layout-glow-ping-end) / -2) 0 0 calc(var(--vera-layout-glow-ping-end) / -2); opacity: 0; }
 }
-.btn-secondary.btn-potential, .btn-secondary.btn-potential:hover, .btn-secondary.btn-potential:focus-visible { border-color: transparent; }
+.btn-secondary.btn-potential, .btn-secondary.btn-potential:hover, .btn-secondary.btn-potential:focus-visible, .btn-secondary.btn-potential:visited { border-color: transparent; background: var(--vera-color-accent-orange); color: var(--vera-color-text); }
 .btn-potential { box-shadow: 0 0 var(--vera-layout-glow-fade-rest) var(--vera-color-potential-glow); animation: vera-potential-fade var(--vera-layout-glow-duration) infinite; animation-timing-function: var(--vera-motion-ease-breath); }
 .btn-potential:hover, .btn-potential:focus-visible { animation: none; box-shadow: 0 0 var(--vera-layout-glow-fade-peak) var(--vera-color-potential-glow); }
 .potential-dot { position: relative; display: inline-block; flex-shrink: 0; width: var(--vera-layout-glow-dot-rest); height: var(--vera-layout-glow-dot-rest); border-radius: var(--vera-radius-full); background: var(--vera-color-potential); vertical-align: middle; margin-left: calc(var(--vera-space-xs) - var(--vera-space-sm)); }
-.potential-dot::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: var(--vera-radius-full); border: var(--vera-border-width-emphasis) solid var(--vera-color-potential); background: transparent; opacity: 0; pointer-events: none; animation: vera-potential-ping var(--vera-layout-glow-duration) ease-out infinite; }
+.potential-dot::after { content: ''; position: absolute; left: 50%; top: 50%; border-radius: var(--vera-radius-full); border: var(--vera-border-width-emphasis) solid var(--vera-color-potential); background: transparent; opacity: 0; pointer-events: none; animation: vera-potential-ping var(--vera-layout-glow-ping-duration) ease-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .btn-potential { animation: none; }
   .potential-dot::after { animation: none; opacity: 0; }
