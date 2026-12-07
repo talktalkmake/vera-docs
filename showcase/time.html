@@ -1967,11 +1967,19 @@ function runScripts(region){
         var doc = new DOMParser().parseFromString(html, 'text/html');
         var next = doc.getElementById(id);
         if (!next) { window.location = href; return; } // parse miss → real nav
-        clearTimeout(ghostTimer); region.innerHTML = next.innerHTML; region.style.minHeight = '';
-        runScripts(region);
-        if (window.veraFeedRows) window.veraFeedRows.refresh(null);
-        region.style.opacity = '';
-        if (push) history.pushState({ inplace: id }, '', href);
+        clearTimeout(ghostTimer);
+        // Issue 3971: the same fade as moving to another page (issue 3910), in place, the
+        // way the project page's save does it (issue 3916). Off under reduced motion.
+        var apply = function(){
+          region.innerHTML = next.innerHTML; region.style.minHeight = '';
+          runScripts(region);
+          if (window.veraFeedRows) window.veraFeedRows.refresh(null);
+          region.style.opacity = '';
+          if (push) history.pushState({ inplace: id }, '', href);
+        };
+        var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (document.startViewTransition && !still) document.startViewTransition(apply);
+        else apply();
       })
       .catch(function(){ if (mine === seq) window.location = href; });
   }
