@@ -974,7 +974,8 @@ button, .cat-btn, .new-project-link, .oauth-btn { font-family: var(--vera-font-b
 .cat-btn + .cat-btn { border-left: 1px solid var(--vera-color-brand); }
 .cat-btn.active { background: var(--vera-color-brand); color: var(--vera-color-on-brand); }
 .console-layout { display: flex; min-height: 100vh; }
-.console-sidebar { width: var(--vera-layout-nav-sidebar-width); flex-shrink: 0; background: transparent; border-right: none; display: flex; flex-direction: column; padding: 0 0 1rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+/* z-index 2: the sidebar is a stacking context (sticky, and view-transition-name since issue 3910), so it must sit above the content for its Switch workspace popover to draw over positioned content such as charts (issue 3983). */
+.console-sidebar { width: var(--vera-layout-nav-sidebar-width); flex-shrink: 0; background: transparent; border-right: none; display: flex; flex-direction: column; padding: 0 0 1rem; position: sticky; top: 0; z-index: 2; height: 100vh; overflow-y: auto; }
 /* padding: space-2xl (32px) on top puts the bottom of the V (22.5px into the 30px box, so at 54.5px) level with the baseline of the first card's tab labels (about 54.9px: the tab text's line box starts at 41px, and the tabs are 14.4px with line-height 1.2); 0.75rem left lines the letters up with the links at 1.25rem (the clear zone insets them 7.5px); 1.25rem below puts the top of the first link level with the top of the first card under the tabs (93.3px: 69px tab bar + 24px margin), leaving 39px under the V, well over the 7.5px brand clear zone (issues 3557, 3559). */
 .nav-brand { padding: var(--vera-space-2xl) 0 1.25rem 0.75rem; color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; }
 /* The logo keeps its color on hover; only the wordmark reveals (issue 3584). */
