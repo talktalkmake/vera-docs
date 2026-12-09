@@ -1467,7 +1467,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     <button type="button" class="cat-btn active" data-category="client">Client</button>
     <button type="button" class="cat-btn" data-category="internal">Internal</button>
   </div>
-  <button type="button" class="new-project-link" onclick="document.getElementById('modal-new-project').classList.add('open')">+ New project</button>
+  <button type="button" class="new-project-link" onclick="var m=document.getElementById('modal-new-project');if(!m)return;for(var r=m.parentElement;r;r=r.parentElement){if(r.style&&r.style.viewTransitionName)r.style.viewTransitionName=''}m.classList.add('open')">+ New project</button>
 </div>
 <style>#proj-table[data-view="internal"] .col-client,#proj-table[data-view="internal"] .col-type,#proj-table[data-view="internal"] .col-ler,#proj-table[data-view="internal"] .col-grade{display:none}#proj-table[data-view="client"] .col-kind{display:none}</style>
 <div class="table-scroll"><table id="proj-table" data-grouped="1" data-view="client">
