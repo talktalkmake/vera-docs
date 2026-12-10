@@ -1233,11 +1233,13 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .alloc-person-pill { display:inline-block; padding:calc(var(--vera-space-xs) / 2) var(--vera-space-sm); border-radius:var(--vera-radius-full); color:var(--vera-color-on-brand); font-size:var(--vera-font-size-xs); font-weight:var(--vera-font-weight-semibold); }
 .alloc-tab-panel[hidden] { display:none; }
 .alloc-plan-summary { display:flex; flex-wrap:wrap; align-items:stretch; gap:var(--vera-space-lg) var(--vera-space-xl); margin:0 0 var(--vera-space-lg); }
-.alloc-plan-group { display:flex; align-items:center; gap:var(--vera-space-lg); }
+.alloc-plan-group { display:flex; align-items:flex-end; gap:var(--vera-space-lg); }
 .alloc-plan-group + .alloc-plan-group { padding-left:var(--vera-space-xl); border-left:1px solid var(--vera-color-border-soft); }
 .alloc-plan-group-head { font-size:var(--vera-font-size-sm); font-weight:var(--vera-font-weight-semibold); color:var(--vera-color-text-2); }
 .alloc-plan-stat-label { display:block; font-size:var(--vera-font-size-xs); font-variant:small-caps; color:var(--vera-color-text-2); }
 .alloc-plan-stat-value { display:block; font-weight:var(--vera-font-weight-semibold); }
+.alloc-plan-target { margin-left:var(--vera-space-sm); }
+.alloc-plan-target .ler-pill { margin-left:var(--vera-space-sm); font-variant:normal; }
 .alloc-plan-rows { margin-top:var(--vera-space-lg); }
 .alloc-plan-row { display:flex; align-items:flex-start; gap:var(--vera-space-lg); padding:var(--vera-space-md) 0; border-top:1px solid var(--vera-color-border-soft); }
 .alloc-plan-who { flex:0 0 var(--vera-layout-alloc-plan-who-width); }
@@ -1252,7 +1254,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .alloc-plan-actions { display:flex; align-items:center; gap:var(--vera-space-md); margin-left:auto; }
 .alloc-plan-actions[hidden] { display:none; }
 .alloc-plan-actions form { margin:0; }
-.alloc-plan-delta { margin-left:var(--vera-space-sm); font-weight:var(--vera-font-weight-semibold); color:var(--vera-color-warning-text); }
+.alloc-plan-delta { margin-left:var(--vera-space-sm); font-weight:var(--vera-font-weight-semibold); }
+.alloc-plan-delta.up { color:var(--vera-color-danger-text); }
+.alloc-plan-delta.down { color:var(--vera-color-success-text); }
 .alloc-plan-delta:empty { display:none; }
 .alloc-plan-bar-label { position:relative; min-height:1.5em; }
 .alloc-plan-chg { position:absolute; top:0; white-space:nowrap; font-weight:var(--vera-font-weight-semibold); font-size:var(--vera-font-size-sm); }
