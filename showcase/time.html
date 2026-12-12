@@ -1174,6 +1174,12 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .bar-scale-full { display: none; }
   .bar-scale-reduced { display: block; }
 }
+/* Three figures in a row (issue 4259): a small uppercase label, a big value and a muted sub; they stack on a phone. */
+.stat-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vera-space-md); }
+.stat-trio-label { font-size: var(--vera-font-size-2xs); text-transform: uppercase; color: var(--vera-color-text-muted); }
+.stat-trio-value { font-size: var(--vera-font-size-lg); font-weight: var(--vera-font-weight-semibold); }
+.stat-trio-sub { font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-muted); }
+@media (max-width: 767px) { .stat-trio { grid-template-columns: 1fr; } }
 
 .atl { background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-lg); padding: var(--vera-space-lg) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--vera-space-md); min-width: 0; margin-bottom: 1.25rem; }
 .atl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--vera-space-xs) var(--vera-space-xl); padding: 0 var(--vera-space-lg); }
@@ -1377,6 +1383,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <h1 style="font-size:1rem;font-weight:600;margin:0">My Time</h1>
   <button type="button" class="btn-primary" onclick="var m=document.getElementById('modal-log-time');if(!m)return;for(var r=m.parentElement;r;r=r.parentElement){if(r.style&&r.style.viewTransitionName)r.style.viewTransitionName=''}m.classList.add('open')">+ Log time</button>
 </div>
+
 
 
 <div class="card" style="margin-top:2.5rem">
