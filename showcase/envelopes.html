@@ -751,6 +751,7 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
    as week-entries above; task names wrap instead of stretching the table. */
 .table-scroll > table.task-table { min-width: 100%; table-layout: fixed; }
 .table-scroll table.task-table th, .table-scroll table.task-table td { white-space: normal; overflow-wrap: anywhere; }
+.table-scroll table.task-table td:first-child { overflow-wrap: normal; white-space: nowrap; }
 /* Project Envelopes card (issue 2503): the envelopes table and the time-outside-envelopes table share one <colgroup>, so their
    columns line up. Same pattern as task-table above. */
 .table-scroll > table.env-table { min-width: 100%; table-layout: fixed; }
@@ -759,6 +760,10 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
 /* An ID never breaks inside its number (issue 3368); a pair tag after it may
    still wrap to its own line. */
 .table-scroll table.env-table td:first-child { overflow-wrap: normal; }
+/* Liabilities (issue 4275): project, vendor and description wrap so the
+   figures and actions stay on screen at desktop width. */
+.table-scroll > table.liab-table { min-width: 100%; }
+.table-scroll table.liab-table td:nth-child(2), .table-scroll table.liab-table td:nth-child(3), .table-scroll table.liab-table td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
 /* Project Managers detail tables (issue 2825): fixed columns so the Project
    column can't push Profit off the screen; long names fade (.cell-name-fade). */
 .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: var(--vera-layout-pm-table-min-width); }
@@ -822,6 +827,8 @@ html.vera-privacy .pay-table, html.vera-privacy .pay { filter: blur(6px); user-s
   .table-scroll table.task-table th, .table-scroll table.task-table td { white-space: nowrap; }
   .table-scroll > table.env-table { min-width: max-content; table-layout: auto; }
   .table-scroll table.env-table th, .table-scroll table.env-table td { white-space: nowrap; }
+  .table-scroll > table.liab-table { min-width: max-content; }
+  .table-scroll table.liab-table td { white-space: nowrap; }
   .table-scroll table.week-entries td.notes-cell { white-space: normal; overflow-wrap: anywhere; min-width: var(--vera-layout-week-entries-note-min-width); max-width: var(--vera-layout-week-entries-note-max-width); }
 }
 /* Wage-refresh proposals table: the Occupation, Current and Proposed columns
@@ -929,7 +936,7 @@ td .save-btn, td .btn-primary, td .btn-secondary, td .btn-secondary-danger, td b
 }
 .form-group { display: flex; flex-direction: column; gap: 0.3125rem; }
 .form-group label { font-size: 0.875rem; font-weight: 500; color: #444; }
-.form-group input[type="text"], .form-group input[type="number"], .form-group input[type="date"], .form-group select, .form-group textarea,
+.form-group input[type="text"], .form-group input[type="email"], .form-group input[type="number"], .form-group input[type="date"], .form-group select, .form-group textarea,
 .wl-log input[type="date"], .wl-log select { font-size: 0.875rem; padding: 5px 8px; border: 1px solid #ccc; border-radius: var(--vera-radius-sm); width: 100%; max-width: var(--vera-layout-form-field-max-width); }
 .form-group textarea { min-height: var(--vera-layout-form-textarea-min-height); resize: vertical; }
 /* Inside the time log card, inputs fill the card width so every field's right edge aligns. */
@@ -941,6 +948,9 @@ td .save-btn, td .btn-primary, td .btn-secondary, td .btn-secondary-danger, td b
 .btn-primary:hover { background: var(--vera-color-brand-hover); border-color: var(--vera-color-brand-hover); }
 .btn-secondary { font-size: 0.8125rem; padding: 0.375rem 0.75rem; border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-full); background: var(--vera-color-surface); color: var(--vera-color-brand); cursor: pointer; }
 .btn-secondary:hover { border-color: var(--vera-color-brand); }
+/* File input (issue 4286): the browser's own button, styled like .btn-secondary, with the button font, capitals and tracking every button has. */
+input[type="file"]::file-selector-button { font: inherit; font-family: var(--vera-font-button); text-transform: uppercase; letter-spacing: 0.05em; border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-full); background: var(--vera-color-surface); color: var(--vera-color-brand); padding: var(--vera-space-xs) var(--vera-space-md); margin-right: var(--vera-space-sm); cursor: pointer; }
+input[type="file"]::file-selector-button:hover { border-color: var(--vera-color-brand); }
 /* Small button (issue 3892): a size modifier on .btn-primary / .btn-secondary. */
 .btn-sm { font-size: var(--vera-font-size-2xs); padding: var(--vera-layout-button-small-padding-y) var(--vera-layout-button-small-padding-x); text-box: trim-both cap alphabetic; }
 .check-pill { display:inline-flex; align-items:center; justify-content:center; width:var(--vera-layout-check-pill-width); border-radius:var(--vera-radius-full); font-size:var(--vera-font-size-2xs); line-height:1.6; font-weight:600; }
@@ -972,7 +982,7 @@ button:hover, .btn-primary:hover, .btn-secondary:hover, .btn-secondary-danger:ho
    letter-spacing so the trailing space after the last letter is balanced by an
    equal lead-in, keeping the label centered. Icon-only buttons reset below so
    the glyphs stay centered. */
-button, .cat-btn, .new-project-link, .oauth-btn { font-family: var(--vera-font-button); text-transform: uppercase; font-weight: var(--vera-font-weight-normal); letter-spacing: 0.05em; text-indent: 0.05em; }
+button, .cat-btn, .new-project-link, .oauth-btn, a.btn-primary, a.btn-secondary, a.save-btn { font-family: var(--vera-font-button); text-transform: uppercase; font-weight: var(--vera-font-weight-normal); letter-spacing: 0.05em; text-indent: 0.05em; }
 .nav-toggle, .modal-close { text-transform: none; letter-spacing: normal; text-indent: 0; }
 .optional-label { font-size: 0.8125rem; color: var(--vera-color-text-muted); font-weight: 400; margin-left: 4px; }
 .required-mark { color: var(--vera-color-danger-500); font-weight: var(--vera-font-weight-semibold); margin-left: 2px; }
@@ -1016,7 +1026,7 @@ button, .cat-btn, .new-project-link, .oauth-btn { font-family: var(--vera-font-b
 /* An inline-block is a break point of its own (issue 3775): the tag sits beside
    the ID when the column has room and drops under it when it hasn't, never
    over the next column. */
-.pair-tag { display: inline-block; margin-left: 0.1em; font-size: var(--vera-font-size-sm); white-space: nowrap; }
+.pair-tag { display: inline-block; margin-left: var(--vera-space-xs); font-size: var(--vera-font-size-sm); white-space: nowrap; }
 span.pair-tag { color: var(--vera-color-text-2); cursor: help; }
 .liab-marker { display: inline-block; margin-left: 0.375rem; padding: 0 0.45em; border: 1px solid var(--vera-color-border); border-radius: 999px; font-size: var(--vera-font-size-2xs); font-weight: 600; line-height: 1.6; color: var(--vera-color-text-2); white-space: nowrap; cursor: help; }
 /* Sidebar My-projects pill + name fade (issue #2093). .nav-link is already
