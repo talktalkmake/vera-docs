@@ -534,6 +534,7 @@ summary {
   --vera-layout-swing-bar-height: 8px;
   --vera-layout-swing-zero-width: 1px;
   --vera-layout-swing-zero-height: 14px;
+  --vera-layout-eva-delta-width: 5.5rem;
   --vera-layout-segmentation-bar-height: 1.75rem;
   --vera-layout-segmentation-part-min-width: 2.5rem;
   --vera-layout-week-line-log-note-width: 9rem;
@@ -764,6 +765,10 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
    figures and actions stay on screen at desktop width. */
 .table-scroll > table.liab-table { min-width: 100%; }
 .table-scroll table.liab-table td:nth-child(2), .table-scroll table.liab-table td:nth-child(3), .table-scroll table.liab-table td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
+/* The LER tree (issue 4628): row names wrap so both figures stay on a phone's screen. */
+.table-scroll > table.ler-tree { min-width: 0; width: 100%; }
+.table-scroll table.ler-tree th, .table-scroll table.ler-tree td:first-child { white-space: normal; }
+.table-scroll table.ler-tree td.ler-sub { padding-left: var(--vera-space-xl); }
 /* Project Managers detail tables (issue 2825): fixed columns so the Project
    column can't push Profit off the screen; long names fade (.cell-name-fade). */
 .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: var(--vera-layout-pm-table-min-width); }
@@ -1554,7 +1559,8 @@ Recorded client-project time cost $183,600 of that pay (utilization 85%)."><div 
 
 <style>.swing-bar{position:relative;display:inline-block;width:var(--vera-layout-swing-bar-width);height:var(--vera-layout-swing-bar-height);vertical-align:middle;margin-right:var(--vera-space-sm)}
 .swing-fill{position:absolute;top:0;height:var(--vera-layout-swing-bar-height);border-radius:2px}
-.swing-zero{position:absolute;left:32px;top:-3px;width:var(--vera-layout-swing-zero-width);height:var(--vera-layout-swing-zero-height);background:var(--vera-color-neutral-500)}</style>
+.swing-zero{position:absolute;left:32px;top:-3px;width:var(--vera-layout-swing-zero-width);height:var(--vera-layout-swing-zero-height);background:var(--vera-color-neutral-500)}
+.eva-delta{display:inline-block;width:var(--vera-layout-eva-delta-width);text-align:right;white-space:nowrap}</style>
 <div id="eva-panel-project"><div class="table-scroll"><table>
 <thead><tr>
 <th data-sort-key="label" class="sortable">Project <span class="sort-caret"></span></th>
@@ -1564,28 +1570,28 @@ Recorded client-project time cost $183,600 of that pay (utilization 85%)."><div 
 <th data-sort-key="used" class="sortable" style="text-align:right">Of allocated <span class="sort-caret"></span></th>
 </tr></thead>
 <tbody><tr>
-<td>Bellhaven Outdoors — Brand Refresh</td>
+<td data-sort-value="Bellhaven Outdoors — Brand Refresh">Bellhaven Outdoors — Brand Refresh</td>
 <td data-sort-value="800" style="text-align:right">800h</td>
 <td data-sort-value="384" style="text-align:right">384h</td>
 <td style="text-align:right;color:var(--vera-color-success-800)">−416h</td>
 <td style="text-align:right">48%</td>
 </tr>
 <tr>
-<td>Solace Financial — Q3 Content Sprint</td>
+<td data-sort-value="Solace Financial — Q3 Content Sprint">Solace Financial — Q3 Content Sprint</td>
 <td data-sort-value="220" style="text-align:right">220h</td>
 <td data-sort-value="235" style="text-align:right">235h</td>
 <td style="text-align:right;color:var(--vera-color-danger-700)">+15h</td>
 <td style="text-align:right">107%</td>
 </tr>
 <tr>
-<td>Kestrel Robotics — Launch Site</td>
+<td data-sort-value="Kestrel Robotics — Launch Site">Kestrel Robotics — Launch Site</td>
 <td data-sort-value="500" style="text-align:right">500h</td>
 <td data-sort-value="300" style="text-align:right">300h</td>
 <td style="text-align:right;color:var(--vera-color-success-800)">−200h</td>
 <td style="text-align:right">60%</td>
 </tr>
 <tr>
-<td>Bellhaven Outdoors — Seasonal Lookbook</td>
+<td data-sort-value="Bellhaven Outdoors — Seasonal Lookbook">Bellhaven Outdoors — Seasonal Lookbook</td>
 <td data-sort-value="140" style="text-align:right">140h</td>
 <td data-sort-value="132" style="text-align:right">132h</td>
 <td style="text-align:right;color:var(--vera-color-success-800)">−8h</td>
@@ -1728,7 +1734,7 @@ Recorded client-project time cost $183,600 of that pay (utilization 85%)."><div 
 <td style="text-align:right">1</td>
 </tr></tbody>
 </table></div>
-<p style="color:#888;font-size:0.8125rem;margin-top:1rem">Clients ranked by margin (highest first). Only clients with project activity shown. Vendor liability cost included. Pro Bono and Internal projects are excluded from LER (no revenue by design); their cost is still included in Cost and Profit.</p></div>
+<p style="color:#888;font-size:0.8125rem;margin-top:1rem">Clients ranked by margin (highest first). Only clients with project activity shown. Vendor liability cost included. Pro Bono and Internal projects are excluded from LER (no revenue by design); their cost is still included in Cost and Margin.</p></div>
 <div id="seg-panel-discipline" style="display:none"><div class="table-scroll"><table>
 <thead><tr>
 			<th>Discipline</th>
@@ -2478,6 +2484,25 @@ function runScripts(region){
       row.addEventListener('blur', stop)
     })(rows[i])
   }
+})()
+</script>
+<script>
+(function () {
+  if (window.__veraSubmitOnce) return
+  window.__veraSubmitOnce = true
+  function release(f) { delete f.dataset.sending; f.querySelectorAll('[data-sent]').forEach(function (b) { b.disabled = false; b.removeAttribute('data-sent') }) }
+  document.addEventListener('submit', function (e) {
+    var f = e.target
+    if (!f || (f.getAttribute('method') || '').toUpperCase() !== 'POST' || f.target === '_blank') return
+    if (f.dataset.sending) { e.preventDefault(); e.stopImmediatePropagation(); return }
+    f.dataset.sending = '1'
+    setTimeout(function () {
+      if (e.defaultPrevented) { release(f); return }
+      f.querySelectorAll('button[type="submit"], button:not([type]), input[type="submit"]').forEach(function (b) { if (!b.disabled) { b.disabled = true; b.setAttribute('data-sent', '') } })
+      setTimeout(function () { release(f) }, 10000)
+    }, 0)
+  }, true)
+  window.addEventListener('pageshow', function () { document.querySelectorAll('form[data-sending]').forEach(release) })
 })()
 </script>
 <script>

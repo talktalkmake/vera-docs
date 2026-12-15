@@ -534,6 +534,7 @@ summary {
   --vera-layout-swing-bar-height: 8px;
   --vera-layout-swing-zero-width: 1px;
   --vera-layout-swing-zero-height: 14px;
+  --vera-layout-eva-delta-width: 5.5rem;
   --vera-layout-segmentation-bar-height: 1.75rem;
   --vera-layout-segmentation-part-min-width: 2.5rem;
   --vera-layout-week-line-log-note-width: 9rem;
@@ -764,6 +765,10 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
    figures and actions stay on screen at desktop width. */
 .table-scroll > table.liab-table { min-width: 100%; }
 .table-scroll table.liab-table td:nth-child(2), .table-scroll table.liab-table td:nth-child(3), .table-scroll table.liab-table td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
+/* The LER tree (issue 4628): row names wrap so both figures stay on a phone's screen. */
+.table-scroll > table.ler-tree { min-width: 0; width: 100%; }
+.table-scroll table.ler-tree th, .table-scroll table.ler-tree td:first-child { white-space: normal; }
+.table-scroll table.ler-tree td.ler-sub { padding-left: var(--vera-space-xl); }
 /* Project Managers detail tables (issue 2825): fixed columns so the Project
    column can't push Profit off the screen; long names fade (.cell-name-fade). */
 .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: var(--vera-layout-pm-table-min-width); }

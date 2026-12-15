@@ -534,6 +534,7 @@ summary {
   --vera-layout-swing-bar-height: 8px;
   --vera-layout-swing-zero-width: 1px;
   --vera-layout-swing-zero-height: 14px;
+  --vera-layout-eva-delta-width: 5.5rem;
   --vera-layout-segmentation-bar-height: 1.75rem;
   --vera-layout-segmentation-part-min-width: 2.5rem;
   --vera-layout-week-line-log-note-width: 9rem;
@@ -764,6 +765,10 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
    figures and actions stay on screen at desktop width. */
 .table-scroll > table.liab-table { min-width: 100%; }
 .table-scroll table.liab-table td:nth-child(2), .table-scroll table.liab-table td:nth-child(3), .table-scroll table.liab-table td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
+/* The LER tree (issue 4628): row names wrap so both figures stay on a phone's screen. */
+.table-scroll > table.ler-tree { min-width: 0; width: 100%; }
+.table-scroll table.ler-tree th, .table-scroll table.ler-tree td:first-child { white-space: normal; }
+.table-scroll table.ler-tree td.ler-sub { padding-left: var(--vera-space-xl); }
 /* Project Managers detail tables (issue 2825): fixed columns so the Project
    column can't push Profit off the screen; long names fade (.cell-name-fade). */
 .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: var(--vera-layout-pm-table-min-width); }
@@ -1478,8 +1483,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 <td></td>
 <td style="text-align:right">$70,000</td>
 <td style="text-align:right">$103,500</td>
-<td style="text-align:right">-$33,500</td>
+<td style="text-align:right">-$6,000</td>
 </tr></tbody></table></div>
+<p class="muted" style="margin:var(--vera-space-sm) 0 0;font-size:var(--vera-font-size-sm)">The total delta covers only projects with a billing schedule.</p>
 <script>
 (function () {
   var sortCompare = function _sortCompareValues(av, bv, activeDir) {
@@ -1897,6 +1903,25 @@ function runScripts(region){
       row.addEventListener('blur', stop)
     })(rows[i])
   }
+})()
+</script>
+<script>
+(function () {
+  if (window.__veraSubmitOnce) return
+  window.__veraSubmitOnce = true
+  function release(f) { delete f.dataset.sending; f.querySelectorAll('[data-sent]').forEach(function (b) { b.disabled = false; b.removeAttribute('data-sent') }) }
+  document.addEventListener('submit', function (e) {
+    var f = e.target
+    if (!f || (f.getAttribute('method') || '').toUpperCase() !== 'POST' || f.target === '_blank') return
+    if (f.dataset.sending) { e.preventDefault(); e.stopImmediatePropagation(); return }
+    f.dataset.sending = '1'
+    setTimeout(function () {
+      if (e.defaultPrevented) { release(f); return }
+      f.querySelectorAll('button[type="submit"], button:not([type]), input[type="submit"]').forEach(function (b) { if (!b.disabled) { b.disabled = true; b.setAttribute('data-sent', '') } })
+      setTimeout(function () { release(f) }, 10000)
+    }, 0)
+  }, true)
+  window.addEventListener('pageshow', function () { document.querySelectorAll('form[data-sending]').forEach(release) })
 })()
 </script>
 <script>
