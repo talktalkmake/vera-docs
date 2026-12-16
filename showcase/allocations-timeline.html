@@ -748,6 +748,8 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
    shared <colgroup> keeps columns aligned across the stacked per-day tables. */
 .table-scroll > table.week-entries { min-width: 100%; table-layout: fixed; }
 .table-scroll table.week-entries th, .table-scroll table.week-entries td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.table-scroll table.week-entries tr[id] td:first-child { overflow-wrap: normal; white-space: nowrap; }
+.table-scroll table.week-entries th { overflow-wrap: normal; }
 /* Task tables (/console/tasks, issue #2463): the two tables share one <colgroup> so every column lines up down the page. Same pattern
    as week-entries above; task names wrap instead of stretching the table. */
 .table-scroll > table.task-table { min-width: 100%; table-layout: fixed; }
@@ -764,7 +766,8 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
 /* Liabilities (issue 4275): project, vendor and description wrap so the
    figures and actions stay on screen at desktop width. */
 .table-scroll > table.liab-table { min-width: 100%; }
-.table-scroll table.liab-table td:nth-child(2), .table-scroll table.liab-table td:nth-child(3), .table-scroll table.liab-table td:nth-child(4) { white-space: normal; overflow-wrap: anywhere; }
+.table-scroll table.liab-table td:nth-child(2), .table-scroll table.liab-table td:nth-child(3), .table-scroll table.liab-table td:nth-child(4) { white-space: normal; overflow-wrap: break-word; }
+.table-scroll table.liab-table th, .table-scroll table.liab-table td { padding-left: var(--vera-space-sm); padding-right: var(--vera-space-sm); }
 /* The LER tree (issue 4628): row names wrap so both figures stay on a phone's screen. */
 .table-scroll > table.ler-tree { min-width: 0; width: 100%; }
 .table-scroll table.ler-tree th, .table-scroll table.ler-tree td:first-child { white-space: normal; }
