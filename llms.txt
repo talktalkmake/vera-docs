@@ -16,7 +16,7 @@
 - Labor Efficiency Ratio (LER) — dollars of revenue per dollar of labor cost; VERA's central profitability metric
 - Revenue recognition — T&M bills hours × rate; Fixed Price recognizes (internal hours + vendor implied hours) ÷ hours budget × gross profit; Pro Bono and Internal recognize $0
 - Permission model — Owners and Admins see everything including dollar figures; Managers see percentages and their assigned projects; team members (Users) see only their own time. Financial figures are gated at the data layer, never just hidden in the UI
-- Pricing — by agency revenue, not per seat; everyone on the team is included
+- Pricing — by the agency's annual gross profit (revenue less what it pays outside parties to deliver the work, before its own team's pay), not per seat; everyone on the team is included
 
 ## Who builds it
 
