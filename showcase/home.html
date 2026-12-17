@@ -1176,6 +1176,10 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
    table row that must not grow taller (e.g. /console/envelopes). */
 .magnitude-cell-compact { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; }
 .magnitude-cell-compact .magnitude-cell-bar { width: var(--vera-layout-magnitude-bar-width-compact); }
+/* Plain bar (issue 4777): a track with a fill as wide as its share. The Financials card's hours and money bars and the
+   prepaid Balance card's "N% used" bar are this one class, so the card needs no style block of its own. */
+.fin-bar { display: flex; height: var(--vera-layout-finance-bar-height); background: var(--vera-color-surface-alt); border-radius: var(--vera-radius-sm); overflow: hidden; }
+.fin-bar > div { height: 100%; }
 /* Tick rail (#1885) — the sibling large-bar device to the magnitude cell
    above: a countable scale sitting BESIDE the fill rather than segmenting
    it, since these bars' fills already carry their own color meaning
@@ -1822,7 +1826,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 	function norm(v) {
 		var s = String(v).trim()
 		if (s === '—' || s === '–' || s === '-') return ''
-		return s.replace(/[$,%]/g, '').replace(/\s+/g, '')
+		// A figure shown with a true minus sign (issue 4696) sorts as a negative number.
+		return s.replace(/\u2212/g, '-').replace(/[$,%]/g, '').replace(/\s+/g, '')
 	}
 	function hasInternalHyphen(s) {
 		return s.indexOf('-', 1) !== -1
