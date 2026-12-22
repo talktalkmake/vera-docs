@@ -20,7 +20,7 @@
 
 ## Who builds it
 
-VERA is built by Tom Hart of [Hart Ops](https://hartops.com), a profit advisor with 20 years operating marketing and creative agencies. Every rule in the product comes from a decision he had to make in the COO seat. An optional "VERA + Operating Partner" tier adds monthly operating sessions grounded in the agency's real VERA data.
+VERA is built by Tom Hart of [Hart Ops](https://hartops.com), a profit advisor with 20 years operating marketing and creative agencies. Every rule in the product comes from a decision he had to make in the COO seat. An optional "VERA + Monthly Advisory" tier adds monthly operating sessions grounded in the agency's real VERA data.
 
 ## Key links
 
