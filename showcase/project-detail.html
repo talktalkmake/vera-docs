@@ -585,6 +585,7 @@ table { width: 100%; border-collapse: collapse; background: var(--vera-color-sur
 th { background: var(--vera-color-surface-alt); text-align: left; padding: 0.625rem 1rem; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--vera-color-text-2); border-bottom: 1px solid var(--vera-color-border); }
 th.sortable { cursor: pointer; user-select: none; }
 th.sortable:hover { color: var(--vera-color-text); }
+th.sortable:focus-visible { outline: 2px solid var(--vera-color-brand); outline-offset: -2px; }
 .sort-caret { font-size: 0.6875rem; }
 .chart-zoom-frame { position: relative; }
 .chart-zoom-controls { display: flex; gap: 0.375rem; justify-content: flex-end; margin-bottom: 0.375rem; }
@@ -836,7 +837,7 @@ tr.table-add-row input, tr.table-add-row select { width: 100%; box-sizing: borde
    that masking is on. Form controls and tables of individual pay blur whole. */
 .privacy-blur { filter: blur(5px); user-select: none; }
 html.vera-privacy input:not([type=hidden]), html.vera-privacy select, html.vera-privacy textarea { filter: blur(4px); }
-html.vera-privacy .pay-table, html.vera-privacy .pay { filter: blur(6px); user-select: none; }
+html.vera-privacy .pay-table, html.vera-privacy .pay, html.vera-privacy .person-name { filter: blur(6px); user-select: none; }
 @media (max-width: 767px) {
   /* Phones: fixed % columns would crush — fall back to the #1608 scroll
      pattern, but cap the notes column so one long note stays readable. */
@@ -1396,6 +1397,17 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .aging-pill { display: inline-flex; align-items: center; padding: 0 var(--vera-space-sm); border-radius: var(--vera-radius-pill); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: 1.6; text-transform: uppercase; white-space: nowrap; background: var(--bucket-fill); color: var(--bucket-text); box-shadow: inset 0 0 0 var(--vera-border-width-default) var(--bucket-border); }
 .days-late { margin-left: var(--vera-space-xs); }
 
+/* Printing (issue 5387): a Letter page fits the whole page, with its colors. */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .console-sidebar, .nav-toggle, .hub-tabs, button, .btn-primary, .btn-secondary, .btn-secondary-danger, .save-btn, .new-project-link, .banner-toast { display: none !important; }
+  .console-layout { display: block; }
+  .console-content { margin: 0; border: 0; box-shadow: none; }
+  .table-scroll, .table-wrap, table { overflow: visible; }
+  table, th, td { font-size: calc(var(--vera-font-size-3xs) + 1px); }
+  th, td { padding: calc(var(--vera-space-xs) - 1px) var(--vera-space-xs); white-space: normal !important; }
+  svg { max-width: 100%; min-width: 0 !important; }
+}
 
 </style>
 <script data-showcase-canceller>
@@ -1496,7 +1508,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 </div><div class="fin-section fin-cost">
 <h3 class="section-head" style="margin:0 0 0.75rem">Cost breakdown</h3>
 <div class="table-wrap"><table class="pay-table">
-<thead><tr><th data-sort-key="person" class="sortable">Person <span class="sort-caret"></span></th><th data-sort-key="type" class="sortable">Type <span class="sort-caret"></span></th><th data-sort-key="hours" class="sortable">Hours <span class="sort-caret"></span></th><th data-sort-key="rate" class="sortable">Effective rate <span class="sort-caret"></span></th><th data-sort-key="cost" class="sortable">Cost <span class="sort-caret"></span></th></tr></thead>
+<thead><tr><th data-sort-key="person" class="sortable" tabindex="0" aria-sort="none">Person <span class="sort-caret"></span></th><th data-sort-key="type" class="sortable" tabindex="0" aria-sort="none">Type <span class="sort-caret"></span></th><th data-sort-key="hours" class="sortable" tabindex="0" aria-sort="none">Hours <span class="sort-caret"></span></th><th data-sort-key="rate" class="sortable" tabindex="0" aria-sort="none">Effective rate <span class="sort-caret"></span></th><th data-sort-key="cost" class="sortable" tabindex="0" aria-sort="none">Cost <span class="sort-caret"></span></th></tr></thead>
 <tbody><tr>
 <td>Elena Cho</td>
 <td>Full-time</td>
@@ -1636,7 +1648,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 <details class="outside-envelopes">
 <summary class="btn-secondary"><span class="outside-show">Show 1 row</span><span class="outside-hide">Hide rows</span></summary>
 <table>
-<thead><tr><th data-sort-key="id" class="sortable">ID <span class="sort-caret"></span></th><th data-sort-key="person" class="sortable">Person <span class="sort-caret"></span></th><th data-sort-key="allocated" class="sortable">Allocated <span class="sort-caret"></span></th><th>Actions</th></tr></thead>
+<thead><tr><th data-sort-key="id" class="sortable" tabindex="0" aria-sort="none">ID <span class="sort-caret"></span></th><th data-sort-key="person" class="sortable" tabindex="0" aria-sort="none">Person <span class="sort-caret"></span></th><th data-sort-key="allocated" class="sortable" tabindex="0" aria-sort="none">Allocated <span class="sort-caret"></span></th><th>Actions</th></tr></thead>
 <tbody><tr>
 <td>4999</td>
 <td>Devon Marsh</td>
@@ -1647,7 +1659,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 </details>
 </div></div>
 <div id="liabilities"><div class="card"><h2>Liabilities</h2><div class="table-wrap"><table>
-<thead><tr><th data-sort-key="id" class="sortable">ID <span class="sort-caret"></span></th><th data-sort-key="vendor" class="sortable">Paid to <span class="sort-caret"></span></th><th data-sort-key="description" class="sortable">Description <span class="sort-caret"></span></th><th data-sort-key="amount" class="sortable">Agreed amount <span class="sort-caret"></span></th><th data-sort-key="hours" class="sortable">Agreed hours <span class="sort-caret"></span></th><th data-sort-key="accrues" class="sortable">Accrues <span class="sort-caret"></span></th><th data-sort-key="status" class="sortable">Status <span class="sort-caret"></span></th><th>Actions</th></tr></thead>
+<thead><tr><th data-sort-key="id" class="sortable" tabindex="0" aria-sort="none">ID <span class="sort-caret"></span></th><th data-sort-key="vendor" class="sortable" tabindex="0" aria-sort="none">Paid to <span class="sort-caret"></span></th><th data-sort-key="description" class="sortable" tabindex="0" aria-sort="none">Description <span class="sort-caret"></span></th><th data-sort-key="amount" class="sortable" tabindex="0" aria-sort="none">Agreed amount <span class="sort-caret"></span></th><th data-sort-key="hours" class="sortable" tabindex="0" aria-sort="none">Agreed hours <span class="sort-caret"></span></th><th data-sort-key="accrues" class="sortable" tabindex="0" aria-sort="none">Accrues <span class="sort-caret"></span></th><th data-sort-key="status" class="sortable" tabindex="0" aria-sort="none">Status <span class="sort-caret"></span></th><th>Actions</th></tr></thead>
 <tbody>
 <tr id="liability-301">
 <td>301</td>
@@ -1665,7 +1677,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="modal-box">
     <div class="modal-head"><h3>Edit project</h3>
       <button type="button" class="modal-close" aria-label="Close" onclick="document.getElementById('modal-config').classList.remove('open')">&times;</button></div>
-    <div class="modal-body"><form class="form-stack">
+    <div class="modal-body"><form class="form-stack" data-send-changed>
 
 <div class="form-group"><label for="lbl-1">Project name</label><input id="lbl-1" type="text" name="new_name" value="Bellhaven Outdoors — Brand Refresh" maxlength="60" required></div>
 <div class="form-group"><label for="lbl-2">Status</label><select id="lbl-2" name="status"><option value="active" selected>Active</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
@@ -1734,6 +1746,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 </form>
 <h3 class="section-head">Enabled tasks</h3>
 <form>
+<input type="hidden" name="was_sent" value="1"><input type="hidden" name="was_task_id" value="1"><input type="hidden" name="was_task_id" value="2"><input type="hidden" name="was_task_id" value="3">
 <label style="display:block;margin-bottom:0.3125rem;font-size:0.875rem"><input type="checkbox" name="task_id" value="2" checked> Design</label><label style="display:block;margin-bottom:0.3125rem;font-size:0.875rem"><input type="checkbox" name="task_id" value="4"> Development</label><label style="display:block;margin-bottom:0.3125rem;font-size:0.875rem"><input type="checkbox" name="task_id" value="3" checked> Project Management</label><label style="display:block;margin-bottom:0.3125rem;font-size:0.875rem"><input type="checkbox" name="task_id" value="5"> QA</label><label style="display:block;margin-bottom:0.3125rem;font-size:0.875rem"><input type="checkbox" name="task_id" value="1" checked> Strategy</label>
 <div style="margin-top:0.75rem"><button type="submit" class="save-btn">Save tasks</button></div>
 </form></div>
@@ -1766,14 +1779,14 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="modal-box">
     <div class="modal-head"><h3>Edit liability</h3>
       <button type="button" class="modal-close" aria-label="Close" onclick="document.getElementById('modal-liab-edit-301').classList.remove('open')">&times;</button></div>
-    <div class="modal-body"><form class="form-stack">
+    <div class="modal-body"><form class="form-stack" data-send-changed>
   <input type="hidden" name="liability_id" value="301">
   <div class="form-group"><label for="lbl-9">Paid to</label><input id="lbl-9" type="text" value="Anchor Type Foundry" disabled style="color:var(--vera-color-text-muted)"></div>
   <div class="form-group"><label for="lbl-10">Description</label><input id="lbl-10" type="text" name="description" maxlength="200" value="Custom typeface production and licensing" required></div>
   <div class="form-group"><label for="lbl-11">Agreed amount (USD)</label><input id="lbl-11" type="number" name="agreed_amount" step="0.01" min="0.01" value="9000" required></div>
   <div class="form-group"><label for="lbl-12">Agreed hours</label><input id="lbl-12" type="number" name="agreed_hours" step="0.01" min="0.01" value="45" required></div>
-  <div class="form-group"><label for="lbl-13">Accrues from</label><input id="lbl-13" type="date" name="accrual_start" value=""></div>
-  <div class="form-group"><label for="lbl-14">Accrues until</label><input id="lbl-14" type="date" name="accrual_end" value=""></div>
+  <div class="form-group"><label for="lbl-13">Accrues from</label><input id="lbl-13" type="date" name="accrual_start" value="" data-send-with="accrual_end"></div>
+  <div class="form-group"><label for="lbl-14">Accrues until</label><input id="lbl-14" type="date" name="accrual_end" value="" data-send-with="accrual_start"></div>
   <p class="muted" style="margin:0;font-size:var(--vera-font-size-sm)">Leave both empty to accrue from the day it was added to the deadline.</p>
   <div class="form-actions"><button type="submit" class="btn-primary">Save</button></div>
 </form></div>
@@ -1873,6 +1886,11 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
         }
       }
       for (var i = 0; i < headers.length; i++) {
+        headers[i].addEventListener('keydown', function (e) {
+          if (e.target !== this || (e.key !== 'Enter' && e.key !== ' ')) return
+          e.preventDefault()
+          this.click()
+        })
         headers[i].addEventListener('click', function () {
           var key = this.getAttribute('data-sort-key')
           var idx = sortColumnIndex(this)
@@ -1914,6 +1932,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
             for (var k2 = 0; k2 < headers.length; k2++) {
               var c2 = headers[k2].querySelector('.sort-caret')
               c2.textContent = (headers[k2] === this) ? (activeDir === 1 ? '▲' : '▼') : ''
+              headers[k2].setAttribute('aria-sort', headers[k2] === this ? (activeDir === 1 ? 'ascending' : 'descending') : 'none')
             }
             table.dispatchEvent(new Event('vera:sorted'))
             return
@@ -1933,6 +1952,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
           for (var k = 0; k < headers.length; k++) {
             var c = headers[k].querySelector('.sort-caret')
             c.textContent = (headers[k] === this) ? (activeDir === 1 ? '▲' : '▼') : ''
+            headers[k].setAttribute('aria-sort', headers[k] === this ? (activeDir === 1 ? 'ascending' : 'descending') : 'none')
           }
         })
       }
@@ -1959,6 +1979,49 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
     }, 4000)
   }
   dismissBannerSoon() // handle a banner present on initial load
+  // A sticky error at the bottom of the page, with a close button.
+  function stickyError(message) {
+    var c = document.querySelector('main')
+    if (!c) return
+    var old2 = document.querySelectorAll('.banner-toast-sticky')
+    for (var i = 0; i < old2.length; i++) old2[i].remove()
+    var e2 = document.createElement('div')
+    e2.className = 'banner banner-error banner-toast banner-toast-sticky'
+    e2.setAttribute('role', 'alert')
+    var m2 = document.createElement('span')
+    m2.appendChild(message)
+    var x2 = document.createElement('button')
+    x2.type = 'button'
+    x2.className = 'banner-close'
+    x2.setAttribute('aria-label', 'Dismiss')
+    x2.textContent = '×'
+    x2.onclick = function () { e2.remove() }
+    e2.appendChild(m2)
+    e2.appendChild(x2)
+    c.insertBefore(e2, c.firstChild)
+  }
+  // Signed out mid-save (issue 5370): nothing was saved. An open dialog covers the
+  // page's banners, so the message then sits in the dialog, above its button.
+  function signedOut(form, btn) {
+    var message = document.createDocumentFragment()
+    var link = document.createElement('a')
+    link.href = '/console/login'
+    link.target = '_blank'
+    link.rel = 'noopener'
+    link.textContent = 'Sign in in a new tab'
+    message.append("You've been signed out, so this wasn't saved. ", link, ', then save again.')
+    if (!form.closest('.modal-overlay.open')) { stickyError(message); return }
+    var box = document.createElement('div')
+    box.className = 'banner banner-error banner-signed-out'
+    box.setAttribute('role', 'alert')
+    var words = document.createElement('span')
+    words.appendChild(message)
+    box.appendChild(words)
+    var row = btn && (btn.closest('.form-actions, .modal-actions-split') || btn)
+    if (row && form.contains(row)) row.parentNode.insertBefore(box, row)
+    else form.appendChild(box)
+    box.scrollIntoView({ block: 'nearest' })
+  }
   // A <main> parsed by DOMParser keeps its <script> tags inert, so the swap
   // below must re-run them itself or the chart tabs, sortable tables and
   // pill filters stop responding until a reload (issue #2336). Every script
@@ -1982,7 +2045,8 @@ function runScripts(region){
     if (!form || String(form.method).toLowerCase() !== 'post') return
     if (form.dataset && form.dataset.fullNav) return // full-page navigation (e.g. delete)
     e.preventDefault()
-    var oldErr = document.querySelector('.banner-toast-sticky'); if (oldErr) oldErr.remove()
+    var oldErr = document.querySelectorAll('.banner-toast-sticky, .banner-signed-out')
+    for (var o = 0; o < oldErr.length; o++) oldErr[o].remove()
     var btn = form.querySelector('button[type="submit"], button:not([type])')
     if (btn) btn.disabled = true
     try {
@@ -1992,6 +2056,11 @@ function runScripts(region){
         body: new URLSearchParams(new FormData(form)).toString(),
         redirect: 'follow',
       })
+      if (veraSignedOut(res)) {
+        if (btn) btn.disabled = false
+        signedOut(form, btn)
+        return
+      }
       var html = await res.text()
       var doc = new DOMParser().parseFromString(html, 'text/html')
       var newMain = doc.querySelector('main')
@@ -2016,25 +2085,7 @@ function runScripts(region){
       // error — floating and sticky (issue 3919, #1884): a network
       // failure that faded away before it was read would defeat the entire
       // point of surfacing it.
-      var c = document.querySelector('main')
-      if (c) {
-        var old2 = document.querySelectorAll('.banner-toast-sticky')
-        for (var i = 0; i < old2.length; i++) old2[i].remove()
-        var e2 = document.createElement('div')
-        e2.className = 'banner banner-error banner-toast banner-toast-sticky'
-        e2.setAttribute('role', 'alert')
-        var m2 = document.createElement('span')
-        m2.textContent = 'Network error — please retry.'
-        var x2 = document.createElement('button')
-        x2.type = 'button'
-        x2.className = 'banner-close'
-        x2.setAttribute('aria-label', 'Dismiss')
-        x2.textContent = '×'
-        x2.onclick = function () { e2.remove() }
-        e2.appendChild(m2)
-        e2.appendChild(x2)
-        c.insertBefore(e2, c.firstChild)
-      }
+      stickyError(document.createTextNode('Network error — please retry.'))
     }
   })
 })()
@@ -2045,11 +2096,18 @@ function runScripts(region){
 <div class="skeleton-card"><div class="skeleton skeleton-line" style="width:100%"></div><div class="skeleton skeleton-line" style="width:84%"></div><div class="skeleton skeleton-line" style="width:64%"></div></div>
 </div></div>
 </div>
+<div class="visually-hidden" id="inplace-status" role="status"></div>
 <script>
+// An expired sign-in answers a fetch with a redirect to the sign-in page (issue 5370).
+function veraSignedOut(res) { return res.redirected && new URL(res.url).pathname === '/console/login' }
 var _modalPressTarget=null;
+var _modalReturn=null;
+function _modalFields(o){ return Array.prototype.filter.call(o.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]'),function(x){ return !x.disabled&&x.type!=='hidden'&&x.tabIndex>=0&&x.offsetParent!==null; }); }
+if(typeof MutationObserver==='function') new MutationObserver(function(ms){ ms.forEach(function(m){ var o=m.target; if(!o.classList||!o.classList.contains('modal-overlay')) return; var was=(' '+(m.oldValue||'')+' ').indexOf(' open ')>=0, is=o.classList.contains('open'); if(was===is) return; if(is){ Array.prototype.forEach.call(o.querySelectorAll('form'),function(f){ if(!f._veraRows) f._veraRows=Array.prototype.map.call(f.querySelectorAll('[data-links-rows]'),function(r){ return [r,r.innerHTML]; }); }); if(!o.contains(document.activeElement)){ var a=document.activeElement; if(!(a&&a.closest&&a.closest('.modal-overlay'))) _modalReturn=a; var f=_modalFields(o), t=f.filter(function(x){ return ['INPUT','SELECT','TEXTAREA'].indexOf(x.tagName)>=0; })[0]||f[0]; if(t) t.focus(); } } else { _modalForget(o); if(_modalReturn&&document.contains(_modalReturn)&&!document.querySelector('.modal-overlay.open')){ _modalReturn.focus(); _modalReturn=null; } } }); }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+function _modalForget(o){ Array.prototype.forEach.call(o.querySelectorAll('form'),function(f){ if(f.dataset.sending||f.querySelector('button[type="submit"][disabled]')) return; (f._veraRows||[]).forEach(function(r){ r[0].innerHTML=r[1]; }); f.reset(); Array.prototype.forEach.call(f.elements,function(x){ if(x.tagName==='SELECT'||x.type==='checkbox'||x.type==='radio'||x.type==='date') x.dispatchEvent(new Event('change',{bubbles:true})); else if(x.type==='number') x.dispatchEvent(new Event('input',{bubbles:true})); }); }); }
 document.addEventListener('mousedown',function(e){ _modalPressTarget=e.target; });
 document.addEventListener('click',function(e){ var t=e.target, p=_modalPressTarget; _modalPressTarget=null; if(t&&t.classList&&t.classList.contains('modal-overlay')&&p===t) t.classList.remove('open'); });
-document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var o=document.querySelectorAll('.modal-overlay.open'); for(var i=0;i<o.length;i++) o[i].classList.remove('open'); } });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var o=document.querySelectorAll('.modal-overlay.open'); for(var i=0;i<o.length;i++) o[i].classList.remove('open'); } else if(e.key==='Tab'){ var os=document.querySelectorAll('.modal-overlay.open'), m=os[os.length-1]; if(!m) return; var f=_modalFields(m); if(!f.length) return; var j=f.indexOf(document.activeElement); if(j<0||(!e.shiftKey&&j===f.length-1)||(e.shiftKey&&j===0)){ e.preventDefault(); f[e.shiftKey?f.length-1:0].focus(); } } });
 // In-place link navigation: progressively enhance nav links marked
 // [data-inplace] that live inside an id'd [data-inplace-region]. Fetch the
 // target page, swap that region's innerHTML, update the URL — no full reload.
@@ -2115,9 +2173,17 @@ function runScripts(region){
     var a = e.target && e.target.closest ? e.target.closest('a[data-inplace]') : null;
     if (a) clearTimeout(warmTimer);
   });
+  // Issue 5388: the link used, or else the region (Back and Forward use none).
+  function refocus(region, href){
+    var links = region.querySelectorAll('a[href]'), to = null;
+    for (var i = 0; href && !to && i < links.length; i++) if (links[i].getAttribute('href') === href) to = links[i];
+    if (!to) { region.setAttribute('tabindex', '-1'); to = region; }
+    to.focus({ preventScroll: true });
+  }
   function swapTo(href, id, push, from){
     var region = document.getElementById(id);
     if (!region) { window.location = href; return; }
+    var hadFocus = region.contains(document.activeElement), used = from ? from.getAttribute('href') : null;
     var mine = ++seq;
     var bar = from && from.classList && from.classList.contains('hub-tab') ? from.closest('nav.hub-tabs') : null;
     var ghostTimer = null;
@@ -2146,6 +2212,9 @@ function runScripts(region){
         // Issue 3971: the same fade as moving to another page (issue 3910), in place, the
         // way the project page's save does it (issue 3916). Off under reduced motion.
         var apply = function(){
+          // Not moved if the reader has gone elsewhere meanwhile (issue 5388).
+          var now = document.activeElement;
+          var moveFocus = hadFocus && (!now || now === document.body || region.contains(now));
           region.innerHTML = next.innerHTML; region.style.minHeight = '';
           runScripts(region);
           // Issue 5058: the page's title is the open tab's; the hidden main heading (issue 5055) follows it.
@@ -2156,6 +2225,9 @@ function runScripts(region){
           region.style.opacity = '';
           if (push) history.pushState({ inplace: id }, '', href);
           syncNavDots(doc);
+          if (moveFocus) refocus(region, used);
+          var status = document.getElementById('inplace-status');
+          if (status) status.textContent = document.title;
         };
         var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (document.startViewTransition && !still) document.startViewTransition(apply);
@@ -2326,6 +2398,39 @@ function runScripts(region){
       row.addEventListener('blur', stop)
     })(rows[i])
   }
+})()
+</script>
+<script>
+(function () {
+  if (window.__veraSendChanged) return
+  window.__veraSendChanged = true
+  function changed(c) {
+    if (c.type === 'checkbox' || c.type === 'radio') return c.checked !== c.defaultChecked
+    if (c.options) {
+      var opts = Array.prototype.slice.call(c.options)
+      if (!opts.some(function (o) { return o.defaultSelected })) return c.selectedIndex > 0
+      return opts.some(function (o) { return o.selected !== o.defaultSelected })
+    }
+    return c.value !== c.defaultValue
+  }
+  document.addEventListener('submit', function (e) {
+    var f = e.target
+    if (!f || !f.hasAttribute || !f.hasAttribute('data-send-changed')) return
+    var skip = ['submit', 'button', 'reset', 'fieldset']
+    var controls = Array.prototype.filter.call(f.elements, function (c) { return c.name && !c.disabled && skip.indexOf(c.type) === -1 })
+    var shown = {}, names = {}
+    controls.forEach(function (c) { if (c.type !== 'hidden') { shown[c.name] = true; if (changed(c)) names[c.name] = true } })
+    f.querySelectorAll('[data-removed-name]').forEach(function (el) { names[el.getAttribute('data-removed-name')] = true })
+    if (!Object.keys(names).length) { e.preventDefault(); e.stopImmediatePropagation(); window.location.reload(); return }
+    controls.forEach(function (c) { var w = c.getAttribute('data-send-with'); if (w && names[w]) names[c.name] = true })
+    // A name is sent or left out whole, so a hidden field sharing a repeated
+    // name (the task links) goes with the others.
+    var off = controls.filter(function (c) { return shown[c.name] && !names[c.name] && c.type !== 'checkbox' })
+    off.forEach(function (c) { c.disabled = true })
+    // The browser has read the form by the time this runs.
+    setTimeout(function () { off.forEach(function (c) { c.disabled = false }) }, 0)
+  }, true)
+  window.addEventListener('pageshow', function (e) { if (e.persisted && document.querySelector('form[data-send-changed]')) window.location.reload() })
 })()
 </script>
 <script>

@@ -6,7 +6,7 @@
 
 - Time tracking, and the reason to do it: every hour feeds the project's numbers. Time recorded against the right project, task and allocation in the console, or brought in from Google Calendar
 - Project financials: live project margin, retainer burn, fixed-price percentage-of-completion, and over-budget alerts the day a project starts drifting — not at month-end
-- Capacity & allocations: per-person hour envelopes and a forward-looking capacity heatmap to answer "can we take this project?" with data
+- Capacity & allocations: per-person allocations of hours and a forward-looking capacity heatmap to answer "can we take this project?" with data
 - Reporting: a continuously up-to-date P&L by month, customer, and discipline, with CSV export — the board deck is no longer a Sunday-night project
 - Proposals: price a job against a target LER, check it against the team's capacity, and download a client-facing estimate
 - Vendor liabilities: fixed-fee vendor commitments accrue cost and revenue on the same clock, so margin is correct from the first hour
@@ -15,7 +15,7 @@
 
 - Labor Efficiency Ratio (LER) — dollars of revenue per dollar of labor cost; VERA's central profitability metric
 - Revenue recognition — T&M bills hours × rate; Fixed Price recognizes (internal hours + vendor implied hours) ÷ hours budget × gross profit; Pro Bono and Internal recognize $0
-- Permission model — Owners and Admins see everything including dollar figures; Managers see percentages and their assigned projects; team members (Users) see only their own time. Financial figures are gated at the data layer, never just hidden in the UI
+- Permission model — Owners and Admins see everything including dollar figures; Managers see every project by percentages and ratios, not dollar figures; a manager can be given finance access; team members (Users) see only their own time. Financial figures are gated at the data layer, never just hidden in the UI
 - Pricing — by the agency's annual gross profit (revenue less what it pays outside parties to deliver the work, before its own team's pay), not per seat; everyone on the team is included
 
 ## Who builds it
