@@ -696,6 +696,16 @@ ul.task-list li { margin-bottom: 0.1875rem; }
 .acc-table .acc-toggle { display: inline-flex; align-items: center; gap: var(--vera-space-xs); margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; color: var(--vera-color-brand); cursor: pointer; text-align: left; text-transform: none; letter-spacing: normal; text-indent: 0; }
 .acc-table .acc-toggle:focus-visible { outline: var(--vera-border-width-emphasis) solid var(--vera-color-brand); outline-offset: var(--vera-space-2xs); }
 .acc-table .acc-toggle[aria-expanded="true"] .rate-acc-chevron { transform: rotate(90deg); }
+.lev-area { container-type: inline-size; position: relative; --lev-label: 6rem; margin-left: var(--lev-label); min-width: calc(var(--lev-cols) * (1.75rem + var(--vera-space-sm))); }
+.lev-row, .lev-shape { --lev-size: clamp(1.75rem, calc(100cqw / var(--lev-cols) - var(--vera-space-sm)), 6rem); }
+.lev-rows { position: relative; display: flex; flex-direction: column; gap: var(--vera-space-sm); }
+.lev-row { position: relative; display: flex; justify-content: center; align-items: center; gap: var(--vera-space-sm); height: max(var(--lev-size), 2.75rem); }
+.lev-label { position: absolute; right: 100%; width: var(--lev-label); font-size: var(--vera-font-size-xs); color: var(--vera-color-text-muted); }
+.lev-label strong { display: block; font-size: var(--vera-font-size-sm); color: var(--vera-color-text); }
+.lev-square { position: relative; flex: none; width: var(--lev-size); height: var(--lev-size); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--vera-radius-sm); font-size: var(--vera-font-size-xs); font-weight: var(--vera-font-weight-semibold); }
+.lev-shape { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); width: calc(var(--lev-ideal) * var(--lev-size) + (var(--lev-ideal) - 1) * var(--vera-space-sm)); overflow: visible; }
+.lev-shape polygon, .lev-key polygon { fill: var(--vera-color-brand-50); stroke: var(--vera-color-brand-200); }
+.lev-key { width: 1em; height: 1em; margin-right: var(--vera-space-xs); vertical-align: middle; overflow: visible; }
 /* Recorded hours (issue 5666): Person keeps its width when week rows open under a person, so the figures never move. */
 #recorded-table th:first-child { width: 24%; }
 #recorded-table th:nth-child(2) { width: 0; white-space: nowrap; }
@@ -806,14 +816,13 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
 .table-scroll table.task-table td:first-child { overflow-wrap: normal; white-space: nowrap; }
 /* A button's label never splits (issue 3773). */
 .table-scroll table.week-entries button, .table-scroll table.task-table button { white-space: nowrap; }
-/* Project Envelopes card (issue 2503): the envelopes table and the time-outside-envelopes table share one <colgroup>, so their
-   columns line up. Same pattern as task-table above. */
+/* Project Allocations card (issues 2503 and 5682): fixed columns from one <colgroup>, the same pattern as task-table above. */
 .table-scroll > table.env-table { min-width: 100%; table-layout: fixed; }
 .table-scroll table.env-table th, .table-scroll table.env-table td { white-space: normal; overflow-wrap: anywhere; }
 .table-scroll table.env-table th { white-space: nowrap; overflow-wrap: normal; }
 /* An ID never breaks inside its number (issue 3368); a pair tag after it may
    still wrap to its own line. */
-.table-scroll table.env-table td:first-child { overflow-wrap: normal; }
+.table-scroll table.env-table td:nth-child(2) { overflow-wrap: normal; }
 /* Liabilities (issue 4275): project, vendor and description wrap so the
    figures and actions stay on screen at desktop width. */
 .table-scroll > table.liab-table { min-width: 100%; }
@@ -853,15 +862,13 @@ table.pm-table { table-layout: fixed; }
 table.env-table .row-actions { flex-wrap: wrap; }
 @media (max-width: 899px) { .row-actions { flex-wrap: wrap; } }
 tr.outside-envelope-row td { color: var(--vera-color-text-muted); }
+tr.outside-envelope-row .acc-toggle, tr.outside-envelope-row .acc-toggle span { color: var(--vera-color-text-muted); }
 details.outside-envelopes > summary { list-style: none; display: inline-block; margin: 0 0 0.5rem; }
 details.outside-envelopes > summary::-webkit-details-marker { display: none; }
 details.outside-envelopes > summary .outside-hide { display: none; }
 details.outside-envelopes[open] > summary .outside-show { display: none; }
 details.outside-envelopes[open] > summary .outside-hide { display: inline; }
 /* The entries in a row of time outside envelopes (issue 3198). */
-details.outside-entries > summary { cursor: pointer; }
-details.outside-entries > ul { list-style: none; margin: 0.375rem 0 0; padding: 0; max-height: 16rem; overflow-y: auto; }
-details.outside-entries > ul > li { padding: 0.125rem 0; }
 /* The entry a link points at, on a person's time page (issue 3198). */
 table.week-entries tr[id] { scroll-margin-top: 5rem; }
 table.week-entries tr:target td { background: var(--vera-color-brand-50); }
