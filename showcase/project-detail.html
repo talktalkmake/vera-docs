@@ -491,6 +491,8 @@ summary {
   --vera-layout-calendar-duration-field-width: 44px;
   --vera-layout-week-entries-note-min-width: 14rem;
   --vera-layout-week-entries-note-max-width: 18rem;
+  --vera-layout-entry-table-min-width: 60rem;
+  --vera-layout-task-table-min-width: 56rem;
   --vera-layout-proposals-cell-max-width: 16rem;
   --vera-layout-day-cell-min-width: 80px;
   --vera-layout-usage-dot-size: 8px;
@@ -749,16 +751,18 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
    two .table-scroll rules above: the Notes column is free text and must WRAP,
    not stretch the table into a horizontal scroller. table-layout:fixed + the
    shared <colgroup> keeps columns aligned across the stacked per-day tables. */
-.table-scroll > table.week-entries { min-width: 100%; table-layout: fixed; }
-.table-scroll table.week-entries th, .table-scroll table.week-entries td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+.table-scroll > table.week-entries { min-width: max(100%, var(--vera-layout-entry-table-min-width)); table-layout: fixed; }
+.table-scroll table.week-entries th, .table-scroll table.week-entries td { white-space: normal; overflow-wrap: break-word; vertical-align: top; }
 .table-scroll table.week-entries tr[id] td:first-child { overflow-wrap: normal; white-space: nowrap; }
 .table-scroll table.week-entries th { overflow-wrap: normal; }
 /* Task tables (/console/tasks, issue #2463): the two tables share one <colgroup> so every column lines up down the page. Same pattern
    as week-entries above; task names wrap instead of stretching the table. */
-.table-scroll > table.task-table { min-width: 100%; table-layout: fixed; }
-.table-scroll table.task-table th, .table-scroll table.task-table td { white-space: normal; overflow-wrap: anywhere; }
+.table-scroll > table.task-table { min-width: max(100%, var(--vera-layout-task-table-min-width)); table-layout: fixed; }
+.table-scroll table.task-table th, .table-scroll table.task-table td { white-space: normal; overflow-wrap: break-word; }
 .table-scroll table.task-table th { overflow-wrap: normal; }
 .table-scroll table.task-table td:first-child { overflow-wrap: normal; white-space: nowrap; }
+/* A button's label never splits (issue 3773). */
+.table-scroll table.week-entries button, .table-scroll table.task-table button { white-space: nowrap; }
 /* Project Envelopes card (issue 2503): the envelopes table and the time-outside-envelopes table share one <colgroup>, so their
    columns line up. Same pattern as task-table above. */
 .table-scroll > table.env-table { min-width: 100%; table-layout: fixed; }
