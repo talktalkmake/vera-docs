@@ -550,6 +550,7 @@ summary {
   --vera-layout-swing-zero-width: 1px;
   --vera-layout-swing-zero-height: 14px;
   --vera-layout-eva-delta-width: 5.5rem;
+  --vera-layout-eva-table-name-min-width: 9rem;
   --vera-layout-segmentation-bar-height: 1.75rem;
   --vera-layout-segmentation-part-min-width: 2.5rem;
   --vera-layout-week-line-log-note-width: 9rem;
@@ -644,7 +645,8 @@ th.sortable:focus-visible { outline: 2px solid var(--vera-color-brand); outline-
 .chart-zoom-scroll[data-panning="1"]  { cursor: grabbing; }
 /* No chart ever shows a scrollbar (issue 2908): panning is by drag,
    trackpad or shift+wheel. At rest on a desktop screen the box cannot
-   scroll at all; phones keep sideways scrolling (issue 2775). */
+   scroll at all; phones and tablets keep sideways scrolling (issues 2775 and 5742,
+   the latter in the 900px query below). */
 .chart-zoom-scroll { scrollbar-width: none; }
 .chart-zoom-scroll::-webkit-scrollbar { display: none; }
 @media (min-width: 768px) {
@@ -696,13 +698,15 @@ ul.task-list li { margin-bottom: 0.1875rem; }
 .acc-table .acc-toggle { display: inline-flex; align-items: center; gap: var(--vera-space-xs); margin: 0; padding: 0; border: 0; background: none; font: inherit; line-height: inherit; color: var(--vera-color-brand); cursor: pointer; text-align: left; text-transform: none; letter-spacing: normal; text-indent: 0; }
 .acc-table .acc-toggle:focus-visible { outline: var(--vera-border-width-emphasis) solid var(--vera-color-brand); outline-offset: var(--vera-space-2xs); }
 .acc-table .acc-toggle[aria-expanded="true"] .rate-acc-chevron { transform: rotate(90deg); }
-.lev-area { container-type: inline-size; position: relative; --lev-label: 6rem; margin-left: var(--lev-label); min-width: calc(var(--lev-cols) * (1.75rem + var(--vera-space-sm))); }
-.lev-row, .lev-shape { --lev-size: clamp(1.75rem, calc(100cqw / var(--lev-cols) - var(--vera-space-sm)), 6rem); }
+.lev-area { container-type: inline-size; position: relative; --lev-label: 6rem; margin-left: var(--lev-label); min-width: calc(var(--lev-cols) * (2.25rem + var(--vera-space-sm))); }
+.lev-row, .lev-shape { --lev-size: clamp(2.25rem, calc(100cqw / var(--lev-cols) - var(--vera-space-sm)), 6rem); }
 .lev-rows { position: relative; display: flex; flex-direction: column; gap: var(--vera-space-sm); }
 .lev-row { position: relative; display: flex; justify-content: center; align-items: center; gap: var(--vera-space-sm); height: max(var(--lev-size), 2.75rem); }
 .lev-label { position: absolute; right: 100%; width: var(--lev-label); font-size: var(--vera-font-size-xs); color: var(--vera-color-text-muted); }
 .lev-label strong { display: block; font-size: var(--vera-font-size-sm); color: var(--vera-color-text); }
 .lev-square { position: relative; flex: none; width: var(--lev-size); height: var(--lev-size); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: var(--vera-radius-sm); font-size: var(--vera-font-size-xs); font-weight: var(--vera-font-weight-semibold); }
+a.lev-square, a.lev-square:hover { text-decoration: none; }
+.lev-square:focus-visible { outline: var(--vera-border-width-emphasis) solid var(--vera-color-brand); outline-offset: var(--vera-space-2xs); }
 .lev-shape { position: absolute; top: 0; left: 50%; height: 100%; transform: translateX(-50%); width: calc(var(--lev-ideal) * var(--lev-size) + (var(--lev-ideal) - 1) * var(--vera-space-sm)); overflow: visible; }
 .lev-shape polygon, .lev-key polygon { fill: var(--vera-color-brand-50); stroke: var(--vera-color-brand-200); }
 .lev-key { width: 1em; height: 1em; margin-right: var(--vera-space-xs); vertical-align: middle; overflow: visible; }
@@ -759,10 +763,13 @@ code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs)
 .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 /* Issue 5059: on a phone the proposals list keeps Name (with its prospect and type beneath), Value, deadline and Status; its phone rules are in a 767px block below. */
 .pl-sub { display: none; }
-/* Charts that are not zoomable (issue 2777): readable on phones and tablets. */
+/* Charts, zoomable or not (issues 2777 and 5742): readable on phones and tablets, scrolling inside their own box. */
 @media (max-width: 900px) {
   .chart-phone-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
   .chart-phone-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
+  .chart-zoom-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
+  /* Up to 900px the chart at rest is wider than its box, so it must scroll (issue 5742). */
+  .chart-zoom-scroll[data-zoom-level="1"] { overflow: auto; }
 }
 .pm-panel { border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); margin-bottom: var(--vera-space-sm); background: var(--vera-color-surface); overflow: hidden; }
 .pm-group > .pm-acc + .pm-acc { border-top: 1px solid var(--vera-color-border); }
@@ -831,6 +838,13 @@ table.eva-table col:nth-child(1) { width: 42%; }
 table.eva-table col:nth-child(2) { width: 38%; }
 table.eva-table col:nth-child(3) { width: 20%; }
 table.eva-table td:first-child { overflow-wrap: anywhere; }
+/* Issue 5739: on a tablet and narrower the columns size to their content, so
+   the hours sit beside the name. Desktop keeps the fixed columns above. */
+@media (max-width: 900px) {
+  .table-scroll > table.eva-table { table-layout: auto; min-width: 100%; }
+  table.eva-table col:nth-child(n) { width: auto; }
+  .table-scroll table.eva-table td:first-child { white-space: normal; overflow-wrap: break-word; min-width: var(--vera-layout-eva-table-name-min-width); }
+}
 /* Liabilities (issue 4275): project, vendor and description wrap so the
    figures and actions stay on screen at desktop width. */
 .table-scroll > table.liab-table { min-width: 100%; }
@@ -906,7 +920,7 @@ tr.table-add-row input, tr.table-add-row select { width: 100%; box-sizing: borde
    that masking is on. Form controls and tables of individual pay blur whole. */
 .privacy-blur { filter: blur(5px); user-select: none; }
 html.vera-privacy input:not([type=hidden]), html.vera-privacy select, html.vera-privacy textarea { filter: blur(4px); }
-html.vera-privacy .pay-table, html.vera-privacy .pay, html.vera-privacy .person-name { filter: blur(6px); user-select: none; }
+html.vera-privacy .pay-table, html.vera-privacy .pay, html.vera-privacy .person-name, html.vera-privacy .identity { filter: blur(6px); user-select: none; }
 @media (max-width: 767px) {
   /* Phones: fixed % columns would crush — fall back to the #1608 scroll
      pattern, but cap the notes column so one long note stays readable. */
@@ -1214,8 +1228,6 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .console-content main { padding: var(--vera-space-lg) var(--vera-layout-page-padding-x-phone) 1.5rem; }
   /* Issue 3451: a card's left and right padding is halved on a phone. */
   .card { padding-left: var(--vera-layout-card-padding-x-phone); padding-right: var(--vera-layout-card-padding-x-phone); }
-  /* A zoomable chart keeps a readable size and scrolls inside its frame. */
-  .chart-zoom-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
   /* An empty table's message stays on screen when the table scrolls sideways. */
   .table-wrap tr[data-sort-skip] > td[colspan], .table-scroll tr[data-sort-skip] > td[colspan] { text-align: left !important; }
   .nav-toggle { display: block; position: absolute; top: 0.5rem; right: 0.5rem; z-index: 1100; font-size: var(--vera-font-size-xl); line-height: var(--vera-line-height-none); background: var(--vera-color-surface); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-sm); padding: 4px 10px; cursor: pointer; }
@@ -1352,6 +1364,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .atl-tot.atl-now { background: var(--vera-color-brand); color: var(--vera-color-on-brand); font-weight: var(--vera-font-weight-semibold); border: var(--vera-border-width-emphasis) solid var(--vera-color-brand); border-top: 0; }
 .atl-body { position: relative; }
 .atl-fixed, .atl-scroll { position: relative; }
+@media (max-width: 767px) { .atl-tot-more { display: none; } }
 .atl-body.is-linked::before { content: ""; position: absolute; left: 0; right: 0; top: var(--atl-hl-top, 0); height: var(--vera-layout-timeline-row-height); background: var(--vera-color-warning-50); pointer-events: none; }
 
 .alloc-person-pill { display:inline-block; padding:calc(var(--vera-space-xs) / 2) var(--vera-space-sm); border-radius:var(--vera-radius-full); color:var(--vera-color-on-brand); font-size:var(--vera-font-size-xs); font-weight:var(--vera-font-weight-semibold); }
@@ -1579,7 +1592,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group"><label for="lbl-1">Project</label><input id="lbl-1" type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
   <div class="form-group"><label for="lbl-2">Date</label><input id="lbl-2" type="date" name="date" value="2026-06-12"></div>
   <div class="form-group"><label for="lbl-3">Task</label><select id="lbl-3" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label for="lbl-4">Hours</label><input id="lbl-4" type="number" name="hours" step="0.01" min="0.01" value="5" required></div>
+  <div class="form-group"><label for="lbl-4">Hours</label><input id="lbl-4" type="number" name="hours" step="0.01" min="0.01" value="5" required><input type="hidden" name="hours_was" value="5"></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
@@ -1622,7 +1635,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group"><label for="lbl-6">Project</label><input id="lbl-6" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
   <div class="form-group"><label for="lbl-7">Date</label><input id="lbl-7" type="date" name="date" value="2026-06-11"></div>
   <div class="form-group"><label for="lbl-8">Task</label><select id="lbl-8" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label for="lbl-9">Hours</label><input id="lbl-9" type="number" name="hours" step="0.01" min="0.01" value="3" required></div>
+  <div class="form-group"><label for="lbl-9">Hours</label><input id="lbl-9" type="number" name="hours" step="0.01" min="0.01" value="3" required><input type="hidden" name="hours_was" value="3"></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
@@ -1659,7 +1672,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group"><label for="lbl-11">Project</label><input id="lbl-11" type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
   <div class="form-group"><label for="lbl-12">Date</label><input id="lbl-12" type="date" name="date" value="2026-06-11"></div>
   <div class="form-group"><label for="lbl-13">Task</label><select id="lbl-13" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label for="lbl-14">Hours</label><input id="lbl-14" type="number" name="hours" step="0.01" min="0.01" value="4" required></div>
+  <div class="form-group"><label for="lbl-14">Hours</label><input id="lbl-14" type="number" name="hours" step="0.01" min="0.01" value="4" required><input type="hidden" name="hours_was" value="4"></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
@@ -1702,7 +1715,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group"><label for="lbl-16">Project</label><input id="lbl-16" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
   <div class="form-group"><label for="lbl-17">Date</label><input id="lbl-17" type="date" name="date" value="2026-06-10"></div>
   <div class="form-group"><label for="lbl-18">Task</label><select id="lbl-18" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label for="lbl-19">Hours</label><input id="lbl-19" type="number" name="hours" step="0.01" min="0.01" value="6" required></div>
+  <div class="form-group"><label for="lbl-19">Hours</label><input id="lbl-19" type="number" name="hours" step="0.01" min="0.01" value="6" required><input type="hidden" name="hours_was" value="6"></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
@@ -1745,7 +1758,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group"><label for="lbl-21">Project</label><input id="lbl-21" type="text" value="Bellhaven Outdoors — Seasonal Lookbook" disabled></div>
   <div class="form-group"><label for="lbl-22">Date</label><input id="lbl-22" type="date" name="date" value="2026-06-09"></div>
   <div class="form-group"><label for="lbl-23">Task</label><select id="lbl-23" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label for="lbl-24">Hours</label><input id="lbl-24" type="number" name="hours" step="0.01" min="0.01" value="2" required></div>
+  <div class="form-group"><label for="lbl-24">Hours</label><input id="lbl-24" type="number" name="hours" step="0.01" min="0.01" value="2" required><input type="hidden" name="hours_was" value="2"></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
@@ -1782,7 +1795,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group"><label for="lbl-26">Project</label><input id="lbl-26" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
   <div class="form-group"><label for="lbl-27">Date</label><input id="lbl-27" type="date" name="date" value="2026-06-09"></div>
   <div class="form-group"><label for="lbl-28">Task</label><select id="lbl-28" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label for="lbl-29">Hours</label><input id="lbl-29" type="number" name="hours" step="0.01" min="0.01" value="5" required></div>
+  <div class="form-group"><label for="lbl-29">Hours</label><input id="lbl-29" type="number" name="hours" step="0.01" min="0.01" value="5" required><input type="hidden" name="hours_was" value="5"></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
@@ -1825,7 +1838,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <div class="form-group"><label for="lbl-31">Project</label><input id="lbl-31" type="text" value="Bellhaven Outdoors — Brand Refresh" disabled></div>
   <div class="form-group"><label for="lbl-32">Date</label><input id="lbl-32" type="date" name="date" value="2026-06-08"></div>
   <div class="form-group"><label for="lbl-33">Task</label><select id="lbl-33" name="task_name"><option value="Design" selected>Design</option><option value="Development">Development</option><option value="Project Management">Project Management</option><option value="QA">QA</option><option value="Strategy">Strategy</option></select></div>
-  <div class="form-group"><label for="lbl-34">Hours</label><input id="lbl-34" type="number" name="hours" step="0.01" min="0.01" value="6" required></div>
+  <div class="form-group"><label for="lbl-34">Hours</label><input id="lbl-34" type="number" name="hours" step="0.01" min="0.01" value="6" required><input type="hidden" name="hours_was" value="6"></div>
   <div class="form-group task-links-editor" data-links-editor>
 <label>Task links <span class="optional-label">(optional)</span></label>
 <input type="hidden" name="task_link" value="">
