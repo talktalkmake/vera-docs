@@ -770,7 +770,23 @@ code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs)
   .chart-zoom-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
   /* Up to 900px the chart at rest is wider than its box, so it must scroll (issue 5742). */
   .chart-zoom-scroll[data-zoom-level="1"] { overflow: auto; }
+  /* The Portfolio squares keep 46px a column instead (issue 5761). */
+  .chart-zoom-scroll > svg.portfolio-grid { min-width: var(--portfolio-min-width); }
 }
+/* Portfolio squares (issue 5761): the tooltip over the chart and the touch panel under it. */
+.portfolio-square:focus:not(:focus-visible) { outline: none; }
+.portfolio-square:focus-visible { outline: 2px solid var(--vera-color-brand); outline-offset: -2px; }
+.portfolio-tip { position: absolute; z-index: 20; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; pointer-events: none; background: var(--vera-color-surface); color: var(--vera-color-text); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); box-shadow: var(--vera-shadow-toast); padding: var(--vera-space-xs) var(--vera-space-sm); font-size: var(--vera-font-size-xs); line-height: var(--vera-line-height-relaxed); }
+.portfolio-tip[hidden] { display: none; }
+.portfolio-tip[data-pinned] { pointer-events: auto; }
+.portfolio-panel { margin-top: var(--vera-space-sm); font-size: var(--vera-font-size-xs); line-height: var(--vera-line-height-relaxed); }
+.portfolio-heading { font-weight: var(--vera-font-weight-semibold); }
+.portfolio-tip p, .portfolio-panel p { margin: 0 0 var(--vera-space-xs); }
+.portfolio-tip .portfolio-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.portfolio-list table { border: none; border-radius: 0; background: transparent; overflow: visible; }
+.portfolio-list th, .portfolio-list td { background: transparent; padding: var(--vera-space-xs) var(--vera-space-xs) var(--vera-space-xs) 0; font-size: var(--vera-font-size-xs); }
+.portfolio-list .portfolio-num { text-align: right; white-space: nowrap; }
+.portfolio-dot { display: inline-block; width: 0.6em; height: 0.6em; border-radius: 50%; margin-right: var(--vera-space-xs); }
 .pm-panel { border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); margin-bottom: var(--vera-space-sm); background: var(--vera-color-surface); overflow: hidden; }
 .pm-group > .pm-acc + .pm-acc { border-top: 1px solid var(--vera-color-border); }
 .pm-acc > summary { list-style: none; cursor: pointer; padding: var(--vera-space-sm) var(--vera-space-md); }
