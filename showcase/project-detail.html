@@ -421,6 +421,8 @@ summary {
   --vera-color-danger-900: hsla(var(--vera-color-danger-900-hsl), 1);
   --vera-color-danger-950-hsl: 0, 75%, 15%;
   --vera-color-danger-950: hsla(var(--vera-color-danger-950-hsl), 1);
+  --vera-color-plum-hsl: 309, 77%, 40%;
+  --vera-color-plum: hsla(var(--vera-color-plum-hsl), 1);
   --vera-color-accent-green-hsl: 110, 100%, 59%;
   --vera-color-accent-green: hsla(var(--vera-color-accent-green-hsl), 1);
   --vera-color-accent-lime-hsl: 62, 86%, 63%;
@@ -658,6 +660,13 @@ td a { color: var(--vera-color-brand); text-decoration: none; }
 td a:hover { text-decoration: underline; }
 .card { background: var(--vera-color-surface); border-radius: var(--vera-radius-md); border: 1px solid var(--vera-color-border); padding: var(--vera-layout-card-padding-y) var(--vera-layout-card-padding-x); margin-bottom: 1.25rem; }
 .card h2 { margin: 0 0 1rem; font-size: var(--vera-font-size-md); font-weight: var(--vera-font-weight-semibold); color: var(--vera-color-text); }
+/* A card's title and its controls share one row (issue 5769); on a phone the controls wrap below. */
+.card-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); margin-bottom: var(--vera-space-md); }
+.card-head-row > h2, .card-head-row > h3 { margin: 0; border-top: 0; padding-top: 0; }
+.card-head-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vera-space-md); max-width: 100%; min-width: 0; }
+.card-head-controls .chart-zoom-controls { margin-bottom: 0; }
+.burn-period > .card-head-row { margin-top: var(--vera-space-lg); border-top: var(--vera-border-width-default) solid var(--vera-color-border-soft); padding-top: var(--vera-space-lg); }
+.pchart-panel .burn-period > .card-head-row, .card > .burn-period:first-child > .card-head-row { margin-top: 0; border-top: 0; padding-top: 0; }
 .page-heading { font-size: var(--vera-font-size-md); font-weight: var(--vera-font-weight-semibold); color: var(--vera-color-text); margin-bottom: var(--vera-space-md); }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.375rem 1.5rem; margin: 0; }
 .dl-split { grid-template-columns: max-content 1fr; }
@@ -1044,6 +1053,10 @@ td .save-btn, td .btn-primary, td .btn-secondary, td .btn-secondary-danger, td b
 .card > .section-head:first-child, .card > .settings-section:first-child > .section-head:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
 /* People → Time off: a bare section (no .card around it) sits between cards, and .settings-section has no bottom margin, so the table touched the card below it (issue 4936). */
 .time-off-section { margin-bottom: var(--vera-space-xl); }
+/* The sick day and leave forms share a row (issue 5770). */
+.time-off-log-row { display: grid; grid-template-columns: 1fr; column-gap: calc(var(--vera-space-lg) + var(--vera-space-xs)); align-items: start; }
+.time-off-log-row > :only-child { grid-column: 1 / -1; }
+@media (min-width: 768px) { .time-off-log-row { grid-template-columns: 1fr 1fr; } }
 .form-stack { display: flex; flex-direction: column; gap: 1rem; }
 /* All text-like fields, selects and textareas in the console look the same (issue 3614): the
    Log time modal's look, at zero specificity (:where), so a field's own rule still wins. */
@@ -1158,6 +1171,7 @@ span.pair-tag { color: var(--vera-color-text-2); cursor: help; }
    truncates. */
 .nav-subitem-name { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(to right, #000 70%, transparent); mask-image: linear-gradient(to right, #000 70%, transparent); }
 .nav-subitem .ler-pill { flex: 0 0 auto; }
+.ler-figure { color: var(--vera-color-plum); }
 /* Hover-to-reveal (issue #2465): the inner span is what slides; the outer
    .nav-subitem-name keeps clipping it. Transform/transition are set inline by
    _NAV_NAME_SLIDE_SCRIPT on hover and cleared on leave (a snap, not a slide). */
@@ -1252,6 +1266,83 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .console-sidebar { display: none; }
   .console-sidebar.open { display: flex; position: fixed; top: 0; left: 0; bottom: 0; width: var(--vera-layout-nav-sidebar-width-open); z-index: 1050; background: var(--vera-color-bg); box-shadow: 2px 0 12px rgba(0,0,0,0.15); }
 }
+/* A goal's name is a link to its page: underlined only on hover or focus (issue 5794). */
+.goal-name { text-decoration: none; }
+.goal-name:hover, .goal-name:focus-visible { text-decoration: underline; }
+/* Goals over time (issue 5795): only the grid scrolls, so the note and key under it stay put. */
+.goal-timeline h3 { margin-bottom: var(--vera-space-xs); }
+.goal-note { font-size: var(--vera-font-size-xs); }
+.goal-scroll { overflow-x: auto; min-width: 0; scrollbar-width: thin; scrollbar-color: var(--vera-color-neutral-700) var(--vera-color-neutral-200); }
+.goal-grid { display: grid; }
+.goal-head { background: var(--vera-color-surface-alt); font-size: var(--vera-font-size-xs); }
+.goal-year { padding: var(--vera-space-xs) var(--vera-space-sm) 0; font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-semibold); }
+.goal-quarter { padding: var(--vera-space-xs) var(--vera-space-sm); color: var(--vera-color-text-2); }
+.goal-rule { border-bottom: var(--vera-border-width-default) solid var(--vera-color-border); }
+.goal-cell { min-width: 0; padding: var(--vera-space-sm); font-size: var(--vera-font-size-xs); }
+.goal-cell .goal-bar { margin: var(--vera-space-xs) 0; }
+.goal-cell .goal-name { font-size: var(--vera-font-size-sm); }
+.goal-cell.now:not(.goal-cell-year) .goal-name { color: var(--vera-color-on-brand); }
+.goal-under { display: flex; flex-direction: column; align-items: flex-start; gap: var(--vera-space-xs); }
+.goal-cell-year .goal-under { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--vera-space-sm); }
+.goal-result { display: inline-flex; align-items: center; gap: var(--vera-space-xs); }
+.goal-result .nav-icon { width: var(--vera-icon-size-xs); height: var(--vera-icon-size-xs); }
+.goal-result-hit { color: var(--vera-color-success-text); }
+.goal-result-missed { color: var(--vera-color-danger-text); }
+.goal-quarter.now, .goal-cell.now, .goal-cell.now .btn-link { background: var(--vera-color-brand); color: var(--vera-color-on-brand); }
+.goal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--vera-space-sm); margin-top: var(--vera-space-sm); }
+.goal-keys, .goal-key { display: inline-flex; align-items: center; gap: var(--vera-space-xs); }
+.goal-keys { gap: var(--vera-space-md); margin-left: auto; }
+.goal-dot { width: var(--vera-space-sm); height: var(--vera-space-sm); border-radius: var(--vera-radius-full); }
+/* Company goals on Time → Goals (issues 5796, 5825). */
+.company-goal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vera-space-lg); }
+.company-goal { min-width: 0; }
+.company-goal-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--vera-space-sm); }
+.company-goal-name { font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-medium); }
+.company-goal-dates { font-size: var(--vera-font-size-2xs); }
+.company-goal-note, #company-goals p.company-goal-note, #finished-goals p.company-goal-note { font-size: var(--vera-font-size-xs); }
+.company-goal-row { display: flex; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); }
+.company-goal-figure { margin: var(--vera-space-sm) 0; font-size: var(--vera-font-size-sm); }
+.company-goal-figure > .company-goal-value { min-width: 0; }
+.company-goal-figure strong { font-size: var(--vera-font-size-xl); font-weight: var(--vera-font-weight-semibold); }
+.goal-mark { display: inline-flex; flex-shrink: 0; align-items: center; gap: var(--vera-space-xs); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-normal); }
+.goal-mark .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
+.goal-mark-upcoming { color: var(--vera-color-text-muted); }
+.goal-mark-progress { color: var(--vera-color-brand); }
+.goal-mark-ontrack, .goal-mark-hit { color: var(--vera-color-success-text); }
+.goal-mark-ontrack { background: var(--vera-color-success-100); border-radius: var(--vera-radius-full); padding: var(--vera-space-xs) var(--vera-space-sm); }
+.goal-mark-missed { color: var(--vera-color-danger-text); }
+.company-goal-bonus-row { align-items: baseline; margin-top: var(--vera-space-sm); }
+.company-goal-bonus { font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-medium); }
+.company-goal-earned, .company-goal-way-good { color: var(--vera-color-success-text); }
+.company-goal-way { margin-left: auto; flex-shrink: 0; font-size: var(--vera-font-size-2xs); }
+.company-goal > .company-goal-bonus-row + .company-goal-note { margin-top: var(--vera-space-xs); }
+@media (max-width: 767px) { .company-goal-grid { grid-template-columns: minmax(0, 1fr); } }
+/* A goal's own page (issue 5819): the goal on the left, what it means on the right; one column on a narrow screen. */
+.goal-title { margin: var(--vera-space-sm) 0 var(--vera-space-xs); font-size: var(--vera-font-size-xl); }
+.goal-headline { display: flex; flex-wrap: wrap; column-gap: var(--vera-space-sm); }
+.goal-page { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: var(--vera-space-xl); row-gap: var(--vera-space-lg); align-items: start; margin-top: var(--vera-space-lg); }
+@media (max-width: 900px) { .goal-page { grid-template-columns: minmax(0, 1fr); } }
+.goal-facts dt { font-size: var(--vera-font-size-xs); }
+.goal-facts dd { margin: 0 0 var(--vera-space-md); }
+.goal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vera-space-sm); margin-top: var(--vera-space-md); }
+.goal-actions .btn-primary { order: -1; }
+.goal-section { margin-bottom: var(--vera-space-lg); }
+.goal-section h3 { margin-bottom: var(--vera-space-xs); }
+.goal-sub { font-size: var(--vera-font-size-sm); margin-top: 0; }
+.goal-unsaved { font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-medium); }
+.goal-chart-key { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--vera-space-md); font-size: var(--vera-font-size-xs); }
+.goal-line { width: var(--vera-space-md); border-top-width: var(--vera-border-width-emphasis); border-top-style: solid; }
+.goal-line-dotted { border-top-style: dotted; }
+.goal-money-row { margin-bottom: var(--vera-space-md); }
+.goal-money-label { display: flex; justify-content: space-between; gap: var(--vera-space-md); font-size: var(--vera-font-size-sm); margin-bottom: var(--vera-space-xs); }
+.goal-money-bar { display: flex; gap: var(--vera-space-xs); height: var(--vera-space-lg); }
+.goal-money-part { min-width: var(--vera-space-xs); }
+.goal-money-table .goal-dot { display: inline-block; margin-right: var(--vera-space-sm); }
+.goal-money-table .num, .goal-who-table .num { text-align: right; }
+.goal-money-total td { font-weight: var(--vera-font-weight-semibold); }
+.goal-loss { color: var(--vera-color-danger-text); }
+.goal-share { display: flex; align-items: center; gap: var(--vera-space-sm); }
+.goal-share-bar { display: inline-block; height: var(--vera-space-sm); min-width: var(--vera-border-width-emphasis); }
 .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1200; align-items:flex-start; justify-content:center; padding:4rem 1rem; overflow-y:auto; }
 .modal-overlay.open { display:flex; }
 .modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; box-shadow:var(--vera-shadow-modal); }
@@ -1499,7 +1590,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 /* Printing (issue 5387): a Letter page fits the whole page, with its colors. */
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .console-sidebar, .nav-toggle, .hub-tabs, button, .btn-primary, .btn-secondary, .btn-secondary-danger, .save-btn, .new-project-link, .banner-toast { display: none !important; }
+  .console-sidebar, .nav-toggle, .hub-tabs, .hub-tabs-row, .hub-tabs-action, button, .btn-primary, .btn-secondary, .btn-secondary-danger, .save-btn, .new-project-link, .banner-toast { display: none !important; }
   .console-layout { display: block; }
   .console-content { margin: 0; border: 0; box-shadow: none; }
   .table-scroll, .table-wrap, table { overflow: visible; }
@@ -1580,7 +1671,6 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 <td class="fin-num"><span style="color:var(--vera-color-info-text)">$36,763</span></td>
 <td class="fin-num"><span style="color:var(--vera-color-success-800)">$133,903</span><div class="fin-sub">78% · LER <span class="ler-pill" style="background:var(--vera-color-success-200);color:var(--vera-color-success-900)">4.64x</span></div></td>
 </tr><tr><td colspan="4" class="fin-bar-cell"><div class="fin-bar"><div style="width:9.2%;background:var(--vera-color-info-text)" title="Cost"></div><div style="width:33.5%;background:var(--vera-color-success-700)" title="Margin"></div><div style="width:0.0%;background:var(--vera-color-danger-500)" title="Cost past revenue"></div></div></td></tr>
-
 <tr><th scope="row" class="fin-row-head">On Sep 30 (at finish)<div class="fin-sub">so far, plus the rest of each allocation</div></th>
 <td class="fin-num">$400,000</td>
 <td class="fin-num"><span style="color:var(--vera-color-info-text)">$74,600</span><div class="fin-sub"><span style="color:var(--vera-color-warning-800)">Allocations $65,600 of $78,200 max people cost at 5:1 (near the max)</span></div></td>
@@ -1600,10 +1690,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 <td class="fin-num">94%<div class="fin-sub">55h of the budget not planned</div></td>
 </tr><tr><td colspan="4" class="fin-bar-cell"><div class="fin-bar"><div style="width:93.9%;background:var(--vera-color-brand-600)" title="On Sep 30 (at finish)"></div><div style="width:0.0%;background:var(--vera-color-danger-500)" title="Over budget"></div></div></td></tr>
 </tbody></table></div><div class="fin-section fin-schedule">
-  <h3 class="section-head" style="margin:0">Billing schedule</h3>
+  <div class="card-head-row"><h3 class="section-head">Billing schedule</h3><div class="card-head-controls"><a href="#">Edit billing schedule</a></div></div>
   <p style="margin:0.375rem 0 0.5rem;font-size:var(--vera-font-size-sm)">$400,000 of $400,000 scheduled &middot; $0 unscheduled</p>
 <svg viewBox="0 0 64 18" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:18px;vertical-align:middle" role="img" class="sparkline"><title>Billing schedule across the project (dollars per month)</title><polyline points="2,2 12,12 22,13 32,14 42,14 52,15 62,16" fill="none" stroke="#7c3aed" stroke-width="1.5"/><circle cx="62" cy="16" r="2" fill="#7c3aed"/></svg>
-  <p style="margin:0.5rem 0 0"><a href="#">Edit billing schedule</a></p>
 </div><div class="fin-section fin-cost">
 <h3 class="section-head" style="margin:0 0 0.75rem">Cost breakdown</h3>
 <div class="table-wrap"><table class="pay-table">
@@ -2306,6 +2395,8 @@ function runScripts(region){
     var hadFocus = region.contains(document.activeElement), used = from ? from.getAttribute('href') : null;
     var mine = ++seq;
     var bar = from && from.classList && from.classList.contains('hub-tab') ? from.closest('nav.hub-tabs') : null;
+    // Issue 5770: a tab bar with a page action sits in a row beside it.
+    if (bar && bar.parentNode.classList.contains('hub-tabs-row')) bar = bar.parentNode;
     var ghostTimer = null;
     if (bar && bar.parentNode === region) {
       ghostTimer = setTimeout(function(){
@@ -2316,6 +2407,8 @@ function runScripts(region){
         for (var c = region.firstElementChild; c; c = c.nextElementSibling) {
           if (c !== bar && c.tagName !== 'STYLE' && c.tagName !== 'SCRIPT') c.classList.add('is-ghosted');
         }
+        // The action belongs to the tab being left (issue 5770).
+        var act = bar.querySelector('.hub-tabs-action'); if (act) act.classList.add('is-ghosted');
         var g = tpl.cloneNode(true); g.hidden = false; g.classList.add('region-skeleton');
         bar.parentNode.insertBefore(g, bar.nextSibling);
       }, 200);
