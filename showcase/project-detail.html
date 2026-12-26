@@ -1093,6 +1093,11 @@ tr.table-add-row input, tr.table-add-row select { width: 100%; box-sizing: borde
 .privacy-blur { filter: blur(5px); user-select: none; }
 html.vera-privacy input:not([type=hidden]), html.vera-privacy select, html.vera-privacy textarea { filter: blur(4px); }
 html.vera-privacy .pay-table, html.vera-privacy .pay, html.vera-privacy .person-name, html.vera-privacy .identity { filter: blur(6px); user-select: none; }
+@media (max-width: 1023px) {
+  /* Tablets and phones: five fixed columns run into each other (issue 5994). */
+  .table-scroll > table.env-table { min-width: max-content; table-layout: auto; }
+  .table-scroll table.env-table th, .table-scroll table.env-table td { white-space: nowrap; }
+}
 @media (max-width: 767px) {
   /* Phones: fixed % columns would crush — fall back to the #1608 scroll
      pattern, but cap the notes column so one long note stays readable. */
@@ -1100,8 +1105,6 @@ html.vera-privacy .pay-table, html.vera-privacy .pay, html.vera-privacy .person-
   .table-scroll table.week-entries th, .table-scroll table.week-entries td { white-space: nowrap; }
   .table-scroll > table.task-table { min-width: max-content; table-layout: auto; }
   .table-scroll table.task-table th, .table-scroll table.task-table td { white-space: nowrap; }
-  .table-scroll > table.env-table { min-width: max-content; table-layout: auto; }
-  .table-scroll table.env-table th, .table-scroll table.env-table td { white-space: nowrap; }
   .table-scroll > table.liab-table { min-width: max-content; }
   .table-scroll table.liab-table td { white-space: nowrap; }
   .proposals-list .pl-wide { display: none; }
@@ -1774,6 +1777,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 #invoice-filter { display: inline-flex; margin: 0.75rem 0; border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-sm); overflow: hidden; }
 .inv-filter-select { display: none; width: 100%; margin: 0.75rem 0; }
 .inv-totals td { font-weight: var(--vera-font-weight-semibold); }
+@media (max-width: 1023px) {
+  .aging-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 767px) {
   .aging-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #invoice-filter { display: none; }
@@ -2085,7 +2091,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 </table>
 </details>
 </div></div>
-<div id="liabilities"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem"><h2 style="margin:0">Liabilities</h2><button type="button" class="btn-primary" onclick="var m=document.getElementById('modal-liab-new');if(!m)return;for(var r=m.parentElement;r;r=r.parentElement){if(r.style&&r.style.viewTransitionName)r.style.viewTransitionName=''}m.classList.add('open')">+ Add liability</button></div><div class="table-wrap"><table>
+<div id="liabilities"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--vera-space-md);margin-bottom:0.75rem"><h2 style="margin:0">Liabilities</h2><button type="button" class="btn-primary" onclick="var m=document.getElementById('modal-liab-new');if(!m)return;for(var r=m.parentElement;r;r=r.parentElement){if(r.style&&r.style.viewTransitionName)r.style.viewTransitionName=''}m.classList.add('open')">+ Add liability</button></div><div class="table-wrap"><table>
 <thead><tr><th data-sort-key="id" class="sortable" tabindex="0" aria-sort="none">ID <span class="sort-caret"></span></th><th data-sort-key="vendor" class="sortable" tabindex="0" aria-sort="none">Paid to <span class="sort-caret"></span></th><th data-sort-key="description" class="sortable" tabindex="0" aria-sort="none">Description <span class="sort-caret"></span></th><th data-sort-key="amount" class="sortable" tabindex="0" aria-sort="none">Agreed amount <span class="sort-caret"></span></th><th data-sort-key="hours" class="sortable" tabindex="0" aria-sort="none">Agreed hours <span class="sort-caret"></span></th><th data-sort-key="accrues" class="sortable" tabindex="0" aria-sort="none">Accrues <span class="sort-caret"></span></th><th data-sort-key="status" class="sortable" tabindex="0" aria-sort="none">Status <span class="sort-caret"></span></th><th>Actions</th></tr></thead>
 <tbody>
 <tr id="liability-301">
