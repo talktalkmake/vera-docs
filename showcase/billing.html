@@ -603,6 +603,9 @@ summary {
 
 /* Inlined console stylesheet (CONSOLE_CSS from lib/console/render.js), served at /static/console.css in the app */
 
+.advice-title{display:flex;align-items:center;justify-content:space-between;gap:var(--vera-space-sm);margin-bottom:var(--vera-space-md)}
+.advice-state{display:inline-flex}
+.advice-state svg{width:var(--vera-space-lg);height:var(--vera-space-lg)}
 * { box-sizing: border-box; }
 /* Our own line height (issue 3963): normalize sets html to 1.15; the console keeps the browser's normal until line-height tokens land (#2569). */
 body { font-family: var(--vera-font-sans); font-size: var(--vera-font-size-base); line-height: var(--vera-line-height-tight); margin: 0; padding: 0; background: var(--vera-color-bg); color: var(--vera-color-text); }
@@ -781,6 +784,13 @@ code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs)
   .chart-zoom-scroll[data-zoom-level="1"] { overflow: auto; }
   /* The Portfolio squares keep 46px a column instead (issue 5761). */
   .chart-zoom-scroll > svg.portfolio-grid { min-width: var(--portfolio-min-width); }
+}
+/* On a screen a chart keeps its own full width there, so its labels are the size they are on a desktop (issue 5842). Not in print, where the sheet can't scroll. */
+@media screen and (max-width: 900px) {
+  .chart-phone-scroll > svg { min-width: var(--chart-natural-width, var(--vera-layout-chart-min-width)); }
+  .chart-zoom-scroll > svg { min-width: var(--chart-natural-width, var(--vera-layout-chart-min-width)); }
+  /* …and its 8px text is drawn at 11px, the size a desktop's stretched chart shows (issue 5867). */
+  .chart-phone-scroll > svg, .chart-zoom-scroll > svg:not(.portfolio-grid) { --vera-font-size-3xs: var(--vera-font-size-2xs); --chart-pill-size: var(--vera-font-size-label); }
 }
 /* Portfolio squares (issue 5761): the tooltip over the chart and the touch panel under it. */
 .portfolio-square:focus:not(:focus-visible) { outline: none; }
@@ -1196,6 +1206,7 @@ span.pair-tag { color: var(--vera-color-text-2); cursor: help; }
 .nav-more { color: var(--vera-color-text-muted); font-style: italic; }
 .nav-footer { margin-top: auto; padding: 1.5rem 1.25rem; font-size: var(--vera-font-size-sm); line-height: var(--vera-line-height-relaxed); color: var(--vera-color-text-muted); }
 .nav-footer a { color: var(--vera-color-brand); text-decoration: none; }
+.nav-footer .nav-group-link { padding: 0; margin-bottom: var(--vera-space-md); color: var(--vera-color-text-2); overflow-wrap: anywhere; }
 /* Switch workspace popover (issue 3554), after the shadcn Base UI popover. 288px = Figma layout/desktop/popover-width and 220px = layout/desktop/popover-list-max-height, raw until the layout tokens ship (#2570); 2px = Figma space/2xs (#2569). */
 .ws-switch-pop { position: fixed; z-index: 50; width: var(--vera-layout-popover-width); box-sizing: border-box; display: flex; flex-direction: column; padding: var(--vera-space-sm); background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-lg); box-shadow: var(--vera-shadow-card); text-align: left; opacity: 0; transform: translateY(8px) scale(0.95); transform-origin: bottom left; transition: opacity 100ms ease, transform 100ms ease; }
 .ws-switch-pop[data-open] { opacity: 1; transform: none; }
@@ -1319,13 +1330,16 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 @media (max-width: 767px) { .company-goal-grid { grid-template-columns: minmax(0, 1fr); } }
 /* A goal's own page (issue 5819): the goal on the left, what it means on the right; one column on a narrow screen. */
 .goal-title { margin: var(--vera-space-sm) 0 var(--vera-space-xs); font-size: var(--vera-font-size-xl); }
-.goal-headline { display: flex; flex-wrap: wrap; column-gap: var(--vera-space-sm); }
+.goal-headline { display: block; }
+.goal-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vera-space-md); }
 .goal-page { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: var(--vera-space-xl); row-gap: var(--vera-space-lg); align-items: start; margin-top: var(--vera-space-lg); }
 @media (max-width: 900px) { .goal-page { grid-template-columns: minmax(0, 1fr); } }
+.goal-facts { display: block; }
 .goal-facts dt { font-size: var(--vera-font-size-xs); }
 .goal-facts dd { margin: 0 0 var(--vera-space-md); }
 .goal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vera-space-sm); margin-top: var(--vera-space-md); }
 .goal-actions .btn-primary { order: -1; }
+.goal-actions .save-btn { margin-top: 0; }
 .goal-section { margin-bottom: var(--vera-space-lg); }
 .goal-section h3 { margin-bottom: var(--vera-space-xs); }
 .goal-sub { font-size: var(--vera-font-size-sm); margin-top: 0; }
@@ -1342,7 +1356,15 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-money-total td { font-weight: var(--vera-font-weight-semibold); }
 .goal-loss { color: var(--vera-color-danger-text); }
 .goal-share { display: flex; align-items: center; gap: var(--vera-space-sm); }
-.goal-share-bar { display: inline-block; height: var(--vera-space-sm); min-width: var(--vera-border-width-emphasis); }
+.goal-share-bar { flex: none; height: var(--vera-space-sm); min-width: var(--vera-border-width-emphasis); }
+/* Set shares of the table, so a new target never moves a column (issue 5890). A bar is a share of its cell, less room for its figure. */
+.table-scroll > table.goal-money-table { table-layout: fixed; }
+.table-scroll > table.goal-who-table { table-layout: fixed; min-width: 100%; }
+.goal-money-table th:first-child { width: 38%; }
+.goal-who-table th:first-child { width: 34%; }
+.goal-who-table th.num { width: 30%; }
+.table-scroll table.goal-money-table td:first-child, .table-scroll table.goal-who-table td:first-child { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 768px) { .goal-who-table th:first-child { width: 40%; } .goal-who-table th.num { width: 24%; } }
 .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1200; align-items:flex-start; justify-content:center; padding:4rem 1rem; overflow-y:auto; }
 .modal-overlay.open { display:flex; }
 .modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; box-shadow:var(--vera-shadow-modal); }
@@ -1597,6 +1619,17 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   table, th, td { font-size: calc(var(--vera-font-size-3xs) + 1px); }
   th, td { padding: calc(var(--vera-space-xs) - 1px) var(--vera-space-xs); white-space: normal !important; }
   svg { max-width: 100%; min-width: 0 !important; }
+  /* The zoom script leaves the chart at its size on screen (issue 5852). */
+  .chart-zoom-scroll { overflow: visible !important; height: auto !important; max-height: none !important; }
+  .chart-zoom-scroll > svg { width: 100% !important; min-width: 0 !important; max-width: 100% !important; }
+  .table-scroll table, .table-wrap table { width: 100% !important; min-width: 0 !important; }
+  .table-scroll :is(th, td), .table-wrap :is(th, td) { position: static !important; width: auto !important; min-width: 0 !important; max-width: none !important; box-shadow: none !important; }
+  .no-print { display: none !important; }
+  /* The capacity grid stacks each week's hours over its percentage, so six weeks fit (issue 5862). */
+  table:has(.vera-heatmap-row) :is(th, td) { padding: var(--vera-space-2xs) var(--vera-space-xs) !important; font-size: var(--vera-font-size-3xs) !important; white-space: normal !important; }
+  .vera-heatmap-split { flex-direction: column !important; align-items: flex-end !important; gap: var(--vera-space-2xs) !important; }
+  .vera-heatmap-accent { min-width: 0 !important; padding: 0 var(--vera-space-xs) !important; }
+  .vera-heatmap-detail { white-space: nowrap; }
 }
 
 </style>
@@ -1619,6 +1652,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   <a href="#" class="nav-brand" aria-label="VERA Console"><svg class="vera-logo" viewBox="-48 -48 830.74 192" fill="none" role="img" aria-label="VERA" xmlns="http://www.w3.org/2000/svg"><path d="M 105.5 90 L 159.5 0 L 201 0 L 143.4 96 L 57.6 96 L 0 0 L 51.5 0 L 105.5 90 Z" fill="currentColor"/><path d="M 363.47 24.5 L 259.77 24.5 L 259.77 36.5 L 342.77 36.5 L 342.77 59.5 L 259.77 59.5 L 259.77 71.5 L 363.77 71.5 L 363.77 96 L 212.27 96 L 212.27 0 L 363.47 0 L 363.47 24.5 Z" fill="currentColor"/><path fill-rule="evenodd" d="M 503.29 0 C 512.39 0 520.54 1.14 527.74 3.43 C 535.04 5.6 540.79 9.29 544.99 14.51 C 549.29 19.73 551.44 26.85 551.44 35.87 C 551.44 41.85 550.44 46.79 548.44 50.71 C 546.44 54.62 543.69 57.66 540.19 59.84 C 536.69 62.01 532.69 63.59 528.19 64.56 C 523.69 65.54 518.99 66.14 514.09 66.36 L 549.5 96 L 507 96 L 481.92 75 L 434.84 75 L 434.84 96 L 387.34 96 L 387.34 0 L 503.29 0 Z M 434.84 51.5 L 493.29 51.5 C 496.29 51.5 498.79 50.55 500.79 48.65 C 502.89 46.75 503.94 43.14 503.94 37.82 C 503.94 32.88 502.89 29.56 500.79 27.85 C 498.79 25.95 496.29 25 493.29 25 L 434.84 25 L 434.84 51.5 Z" fill="currentColor"/><path fill-rule="evenodd" d="M 734.74 96 L 693.24 96 L 684.51 81.45 L 619.63 81.45 L 610.9 96 L 559.4 96 L 617 0 L 677.14 0 L 734.74 96 Z M 633.13 58.95 L 671.01 58.95 L 652.07 27.38 L 633.13 58.95 Z" fill="currentColor"/></svg></a>
   <div class="nav-links"><a class="nav-link" data-nav-key="time" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></svg><span>Time</span></a><div class="nav-divider" role="separator"></div><a class="nav-link" data-nav-key="projects" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" /> <path d="M8 10v4" /> <path d="M12 10v2" /> <path d="M16 10v6" /></svg><span>Projects</span></a><div class="nav-divider" role="separator"></div><a class="nav-link" data-nav-key="staffing" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><span>Staffing</span></a><div class="nav-divider" role="separator"></div><strong class="nav-link" data-nav-key="money" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2" /> <circle cx="12" cy="12" r="2" /> <path d="M6 12h.01M18 12h.01" /></svg><span>Money</span></strong><a class="nav-link" data-nav-key="performance" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></svg><span>Performance</span></a><a class="nav-link" data-nav-key="proposals" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z" /></svg><span>Proposals</span></a><div class="nav-divider" role="separator"></div><a class="nav-link" data-nav-key="users" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg><span>Users</span></a><div class="nav-divider" role="separator"></div><a class="nav-link" data-nav-key="settings" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg><span>Settings</span></a><div class="nav-divider" role="separator"></div><a class="nav-link" data-nav-key="logs" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2" /> <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span>Logs</span></a><div class="nav-divider" role="separator"></div><a class="nav-link" data-nav-key="inbox" href="#"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></svg><span>Needs you</span><span class="nav-badge" id="nav-needs-you-badge" hidden></span></a></div>
   <div class="nav-footer">
+  
   
   <div class="nav-workspace">Northline Studio</div>
   <div class="nav-userline">Priya Natarajan &middot; owner</div>
@@ -2350,6 +2384,56 @@ function runScripts(region){
   document.addEventListener('pointermove', onPoint)
   document.addEventListener('pointerdown', onPoint)
   window.addEventListener('scroll', hide, true)
+})()
+</script>
+<script>
+(function () {
+  if (window.__veraChartOpen) return
+  window.__veraChartOpen = true
+  if (typeof ResizeObserver === 'undefined' || typeof MutationObserver === 'undefined') return
+  function todayMark(box) {
+    var i, nodes = box.querySelectorAll('svg text')
+    for (i = 0; i < nodes.length; i++) {
+      var t = (nodes[i].textContent || '').trim()
+      if (t === 'Today' || t === 'Finished') return nodes[i]
+    }
+    nodes = box.querySelectorAll('svg line > title')
+    for (i = 0; i < nodes.length; i++) {
+      // Spelled with an escape so the words are not in every page's source.
+      if ((nodes[i].textContent || '').trim() === 'This\x20week') return nodes[i].parentNode
+    }
+    return null
+  }
+  function place(box) {
+    if (!box.clientWidth) return false
+    var mark = box.getAttribute('data-chart-open') === 'today' ? todayMark(box) : null
+    if (mark) {
+      var r = mark.getBoundingClientRect(), b = box.getBoundingClientRect()
+      // In view from the start: stay there, so the left axis isn't cut (issue 5867).
+      if (r.right - b.left + box.scrollLeft < box.clientWidth - 16) box.scrollLeft = 0
+      else box.scrollLeft += (r.left + r.width / 2) - (b.left + b.width / 2)
+    } else {
+      box.scrollLeft = box.scrollWidth
+      // With few periods the empty stretch past the newest can fill a phone:
+      // step back until the names at the ends of the lines are in view.
+      var name = box.querySelector('.vera-end-label text')
+      var hidden = name ? box.getBoundingClientRect().left + 64 - name.getBoundingClientRect().left : 0
+      if (hidden > 0) box.scrollLeft -= hidden
+    }
+    return true
+  }
+  var seen = new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { if (place(e.target)) seen.unobserve(e.target) })
+  })
+  function bind() {
+    var boxes = document.querySelectorAll('[data-chart-open]:not([data-chart-opened])')
+    for (var i = 0; i < boxes.length; i++) {
+      boxes[i].setAttribute('data-chart-opened', '')
+      seen.observe(boxes[i])
+    }
+  }
+  bind()
+  new MutationObserver(bind).observe(document.body, { childList: true, subtree: true })
 })()
 </script>
 </body>
