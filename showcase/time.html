@@ -423,6 +423,12 @@ summary {
   --vera-color-danger-950: hsla(var(--vera-color-danger-950-hsl), 1);
   --vera-color-plum-hsl: 309, 77%, 40%;
   --vera-color-plum: hsla(var(--vera-color-plum-hsl), 1);
+  --vera-color-plum-light-hsl: 310, 72%, 79%;
+  --vera-color-plum-light: hsla(var(--vera-color-plum-light-hsl), 1);
+  --vera-color-harvest-orange-hsl: 22, 100%, 49%;
+  --vera-color-harvest-orange: hsla(var(--vera-color-harvest-orange-hsl), 1);
+  --vera-color-harvest-cream-hsl: 30, 100%, 97%;
+  --vera-color-harvest-cream: hsla(var(--vera-color-harvest-cream-hsl), 1);
   --vera-color-accent-green-hsl: 110, 100%, 59%;
   --vera-color-accent-green: hsla(var(--vera-color-accent-green-hsl), 1);
   --vera-color-accent-lime-hsl: 62, 86%, 63%;
@@ -626,6 +632,22 @@ summary {
 }
 
 /* Inlined console stylesheet (CONSOLE_CSS from lib/console/render.js), served at /static/console.css in the app */
+.tc-rows { list-style: none; margin: 0; padding: 0; }
+.tc-row, .tc-manager > summary { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: var(--vera-space-sm) var(--vera-space-md); padding: var(--vera-space-sm) 0; border-top: var(--vera-border-width-default) solid var(--vera-color-border); font-size: var(--vera-font-size-sm); }
+.tc-row > *, .tc-manager > summary > * { min-width: 0; overflow-wrap: anywhere; }
+.tc-manager > summary { cursor: pointer; list-style: none; }
+.tc-manager > summary::-webkit-details-marker { display: none; }
+.tc-manager > .tc-rows { padding-left: var(--vera-space-md); }
+.tc-open { color: var(--vera-color-brand); }
+.tc-manager:not([open]) .tc-hide, .tc-manager[open] .tc-show { display: none; }
+.tc-page-row { display: flex; align-items: center; justify-content: space-between; gap: var(--vera-space-md); }
+.tc-missing { color: var(--vera-color-warning-text); }
+.tc-done { color: var(--vera-color-success-text); }
+.tc-form { display: inline-flex; align-items: center; gap: var(--vera-space-sm); margin: 0; }
+@media (max-width: 767px) {
+.tc-row, .tc-manager > summary { grid-template-columns: minmax(0, 1fr) auto; }
+.tc-page-row { flex-direction: column; align-items: flex-start; }
+}
 
 .advice-title{display:flex;align-items:center;justify-content:space-between;gap:var(--vera-space-sm);margin-bottom:var(--vera-space-md)}
 .advice-state{display:inline-flex}
@@ -835,6 +857,50 @@ code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs)
 .banner-toast-sticky { display: flex; align-items: flex-start; gap: var(--vera-space-sm); width: max-content; max-width: min(40rem, 90vw); }
 .banner-toast-sticky .banner-close { flex: none; background: none; border: 0; padding: 0 0.125rem; font: inherit; font-size: var(--vera-font-size-lg); line-height: var(--vera-line-height-none); color: inherit; cursor: pointer; }
 .banner-toast-sticky .banner-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* The sideways scroll bar (issue 5970). The app reads this file too. The
+ * browser's own bar is hidden only on boxes the script has taken over. */
+.x-scrolls.x-scrolls {
+  scrollbar-width: none;
+}
+
+.x-scrolls.x-scrolls::-webkit-scrollbar {
+  display: none;
+}
+
+.x-bar {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  height: var(--vera-space-xs);
+  border-radius: var(--vera-radius-full);
+  background: var(--vera-color-neutral-200);
+  cursor: pointer;
+  touch-action: none;
+}
+
+/* A hit area taller than the line, adding no height. */
+.x-bar::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--vera-space-md)) 0;
+}
+
+.x-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--vera-radius-full);
+  background: var(--vera-color-neutral-700);
+}
+
+@media print {
+  .x-bar {
+    display: none;
+  }
+}
+
+.x-scroll { overflow-x: auto; max-width: 100%; }
 .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 /* A row of cards that scrolls sideways (issue 5933). One card width for every such row. */
 .card-row { display: flex; gap: var(--vera-space-md); overflow-x: auto; padding-bottom: var(--vera-space-xs); }
@@ -1192,10 +1258,10 @@ button:hover, .btn-primary:hover, .btn-secondary:hover, .btn-secondary-danger:ho
    letter-spacing so the trailing space after the last letter is balanced by an
    equal lead-in, keeping the label centered. Icon-only buttons reset below so
    the glyphs stay centered. */
-button, .cat-btn, .oauth-btn, a.btn-primary, a.btn-secondary, a.save-btn { font-family: var(--vera-font-button); text-transform: uppercase; font-weight: var(--vera-font-weight-normal); letter-spacing: var(--vera-letter-spacing-button); text-indent: 0.05em; }
+button, .cat-btn, .oauth-btn, a.btn-primary, a.btn-secondary, a.btn-secondary-danger, a.save-btn { font-family: var(--vera-font-button); text-transform: uppercase; font-weight: var(--vera-font-weight-normal); letter-spacing: var(--vera-letter-spacing-button); text-indent: 0.05em; }
 .nav-toggle, .modal-close { text-transform: none; letter-spacing: var(--vera-letter-spacing-normal); text-indent: 0; }
 .optional-label { font-size: var(--vera-font-size-xs); color: var(--vera-color-text-muted); font-weight: var(--vera-font-weight-normal); margin-left: 4px; }
-.required-mark { color: var(--vera-color-danger-500); font-weight: var(--vera-font-weight-semibold); margin-left: var(--vera-space-2xs); }
+.required-mark { color: var(--vera-color-danger-600); font-weight: var(--vera-font-weight-semibold); margin-left: var(--vera-space-2xs); }
 .cat-btn { font-size: var(--vera-font-size-xs); padding: 0.375rem 0.75rem; border: none; background: var(--vera-color-surface); color: var(--vera-color-brand); cursor: pointer; text-decoration: none; display: inline-block; }
 .cat-btn + .cat-btn { border-left: 1px solid var(--vera-color-brand); }
 .cat-btn.active { background: var(--vera-color-brand); color: var(--vera-color-on-brand); }
@@ -1387,6 +1453,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-mark { display: inline-flex; flex-shrink: 0; align-items: center; gap: var(--vera-space-xs); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-normal); }
 .goal-mark .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
 .goal-mark-upcoming { color: var(--vera-color-text-muted); }
+.goal-mark-approval { color: var(--vera-color-warning-text); }
 .goal-mark-progress { color: var(--vera-color-brand); }
 .goal-mark-ontrack, .goal-mark-hit { color: var(--vera-color-success-text); }
 .goal-mark-ontrack { background: var(--vera-color-success-100); border-radius: var(--vera-radius-full); padding: var(--vera-space-xs) var(--vera-space-sm); }
@@ -1428,14 +1495,13 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vera-space-md); }
 .goal-page { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: var(--vera-space-xl); row-gap: var(--vera-space-lg); align-items: start; margin-top: var(--vera-space-lg); }
 @media (max-width: 900px) { .goal-page { grid-template-columns: minmax(0, 1fr); } }
-.goal-cards { list-style: none; margin: 0 0 var(--vera-space-md); padding: 0; display: none; }
 .goal-phone { display: none; }
-.goal-card { border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); padding: var(--vera-space-md); margin: 0 0 var(--vera-space-sm); display: grid; gap: var(--vera-space-sm); }
-.goal-card-row { display: flex; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); }
-.goal-card-status { display: inline-flex; align-items: center; gap: var(--vera-space-xs); font-size: var(--vera-font-size-xs); }
-.goal-card-status .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
+.goal-blocks { list-style: none; margin: 0; padding: 0; }
+.goal-block { margin-top: var(--vera-space-lg); }
+.goal-block .company-goal-note { margin-top: var(--vera-space-sm); }
 .goal-icon-off { background: var(--vera-color-neutral-500); }
-@media (max-width: 767px) { .goal-wide { display: none; } .goal-phone { display: block; } .goal-cards { display: block; } }
+@media (max-width: 767px) { .goal-wide { display: none; } .goal-phone { display: block; }
+  .goal-phone-card, .goal-timeline { border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-md); padding: var(--vera-space-md); margin: 0 0 var(--vera-space-lg); } }
 .goal-chip { display: inline-block; vertical-align: middle; margin-left: var(--vera-space-sm); padding: var(--vera-space-xs) var(--vera-space-sm); border-radius: var(--vera-radius-full); background: var(--vera-color-neutral-200); font-size: var(--vera-font-size-xs); font-weight: var(--vera-font-weight-medium); }
 .goal-top .goal-actions { margin-top: 0; }
 .goal-sibling { display: flex; align-items: center; gap: var(--vera-space-xs); }
@@ -2403,7 +2469,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 </div>
 <div class="visually-hidden" id="inplace-status" role="status"></div>
 <script>
-document.addEventListener('pointerdown',function(e){ var b=e.target&&e.target.closest?e.target.closest('.chart-zoom-scroll,.goal-scroll,.signup-terms,.card-row[tabindex]'):null; if(b) b.setAttribute('data-pointer-focus',''); },true);
+document.addEventListener('pointerdown',function(e){ var b=e.target&&e.target.closest?e.target.closest('.chart-zoom-scroll,.goal-scroll,.signup-terms,.card-row[tabindex],[data-x-focus]'):null; if(b) b.setAttribute('data-pointer-focus',''); },true);
 document.addEventListener('focusout',function(e){ var b=e.target; if(b&&b.removeAttribute&&!b.contains(e.relatedTarget)) b.removeAttribute('data-pointer-focus'); });
 document.addEventListener('keydown',function(e){ if(e.key!=='Tab'&&e.key.indexOf('Arrow')!==0) return; var m=document.querySelectorAll('[data-pointer-focus]'); for(var i=0;i<m.length;i++) m[i].removeAttribute('data-pointer-focus'); },true);
 // An expired sign-in answers a fetch with a redirect to the sign-in page (issue 5370).
@@ -2712,6 +2778,149 @@ function runScripts(region){
   }
 })()
 </script>
+<script>(function(){
+// VERA's own sideways scroll bar (issue 5970). Phones and many Macs hide the
+// browser's until someone is already scrolling, so nothing says there is more.
+// The app reads this same file (lib/console/render.js), so keep it plain script
+// with no imports.
+const SCROLL_THUMB_MIN = 32
+
+// null when everything fits.
+function scrollThumb(client, scroll, left, track) {
+  if (!(client > 0) || scroll - client <= 2) return null
+  const width = Math.min(track, Math.max(32, track * client / scroll))
+  const x = (track - width) * Math.min(1, Math.max(0, left / (scroll - client)))
+  return { width, x }
+}
+
+function startScrollBars(win, selector) {
+  const doc = win.document
+  let queued = false
+  const queue = () => {
+    if (queued) return
+    queued = true
+    win.requestAnimationFrame(update)
+  }
+  const sizes = win.ResizeObserver ? new win.ResizeObserver(queue) : null
+
+  // A bar can't be a sibling inside a row or a grid of columns: it would become
+  // another column. It goes after the row instead.
+  function anchorOf(box) {
+    let at = box
+    while (at.parentElement && at.parentElement !== doc.body) {
+      const style = win.getComputedStyle(at.parentElement)
+      const row = /flex/.test(style.display) && !/column/.test(style.flexDirection)
+      const columns = /grid/.test(style.display) && style.gridTemplateColumns.trim().split(/\s+/).length > 1
+      if (!row && !columns) break
+      at = at.parentElement
+    }
+    return at
+  }
+
+  function paint(box) {
+    const bar = box._bar
+    if (!bar || !bar.isConnected) return
+    const thumb = scrollThumb(box.clientWidth, box.scrollWidth, box.scrollLeft, bar.clientWidth)
+    if (!thumb) return
+    bar.firstChild.style.width = thumb.width + 'px'
+    bar.firstChild.style.transform = 'translateX(' + thumb.x + 'px)'
+  }
+
+  function drag(bar, box, event) {
+    event.preventDefault()
+    const track = bar.getBoundingClientRect()
+    const thumb = bar.firstChild.getBoundingClientRect()
+    // A press on the track puts the thumb's middle there.
+    const grab = event.clientX >= thumb.left && event.clientX <= thumb.right ? event.clientX - thumb.left : thumb.width / 2
+    const move = (e) => {
+      if (track.width > thumb.width) box.scrollLeft = (e.clientX - track.left - grab) / (track.width - thumb.width) * (box.scrollWidth - box.clientWidth)
+    }
+    const stop = () => {
+      bar.removeEventListener('pointermove', move)
+      bar.removeEventListener('pointerup', stop)
+      bar.removeEventListener('pointercancel', stop)
+    }
+    move(event)
+    bar.setPointerCapture(event.pointerId)
+    bar.addEventListener('pointermove', move)
+    bar.addEventListener('pointerup', stop)
+    bar.addEventListener('pointercancel', stop)
+  }
+
+  function make(box) {
+    const bar = doc.createElement('div')
+    bar.className = 'x-bar'
+    bar.setAttribute('aria-hidden', 'true')
+    bar.appendChild(doc.createElement('div')).className = 'x-thumb'
+    bar._box = box
+    bar.addEventListener('pointerdown', (e) => drag(bar, box, e))
+    box._bar = bar
+    return bar
+  }
+
+  // A box nothing inside can focus is made focusable, so arrow keys reach it.
+  function reachable(box) {
+    if (box.hasAttribute('tabindex') || box.querySelector('a[href],button,input,select,textarea,summary,[tabindex]')) return
+    box.setAttribute('tabindex', '0')
+    box.setAttribute('data-x-focus', '')
+    if (!box.hasAttribute('role')) box.setAttribute('role', 'region')
+    if (!box.hasAttribute('aria-label') && !box.hasAttribute('aria-labelledby')) box.setAttribute('aria-label', 'Scrolls sideways')
+  }
+
+  function update() {
+    queued = false
+    for (const bar of doc.querySelectorAll('.x-bar')) {
+      if (!bar._box || !bar._box.isConnected || bar._box._bar !== bar) bar.remove()
+    }
+    const boxes = Array.from(doc.querySelectorAll(selector)).filter((b) => !b.hasAttribute('data-no-scroll-bar'))
+    // Every read first, then the writes, so a page of tables lays out once.
+    const wanted = boxes.map((box) => box.clientWidth > 0 && box.scrollWidth - box.clientWidth > 2 &&
+      /auto|scroll/.test(win.getComputedStyle(box).overflowX) ? anchorOf(box) : null)
+    boxes.forEach((box, i) => {
+      if (!box.classList.contains('x-scrolls')) box.classList.add('x-scrolls')
+      if (sizes && !box._watched) {
+        box._watched = true
+        sizes.observe(box)
+        if (box.firstElementChild) sizes.observe(box.firstElementChild)
+      }
+      const anchor = wanted[i]
+      if (!anchor) {
+        if (box._bar) box._bar.remove()
+        return
+      }
+      const bar = box._bar || make(box)
+      if (anchor.nextElementSibling !== bar) anchor.after(bar)
+      reachable(box)
+    })
+    const places = boxes.map((box, i) => {
+      if (!wanted[i]) return null
+      const parent = box._bar.parentElement
+      const style = win.getComputedStyle(parent)
+      const start = parent.getBoundingClientRect().left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft)
+      return { width: box.offsetWidth, left: box.getBoundingClientRect().left - start, below: parseFloat(win.getComputedStyle(wanted[i]).marginBottom) || 0 }
+    })
+    boxes.forEach((box, i) => {
+      const p = places[i]
+      if (!p) return
+      // Sits space-sm under the box, and keeps the box's own gap below itself,
+      // never less than space-sm, so the next line doesn't sit against the bar.
+      box._bar.style.width = p.width + 'px'
+      box._bar.style.margin = 'calc(var(--vera-space-sm) - ' + p.below + 'px) 0 max(' + p.below + 'px, var(--vera-space-sm)) ' + p.left + 'px'
+    })
+    boxes.forEach(paint)
+  }
+
+  doc.addEventListener('scroll', (e) => { if (e.target && e.target._bar) paint(e.target) }, true)
+  win.addEventListener('resize', queue)
+  new win.MutationObserver((records) => {
+    if (records.some((r) => !(r.target.classList && (r.target.classList.contains('x-bar') || r.target.classList.contains('x-thumb'))))) queue()
+  }).observe(doc.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'data-zoom-level'] })
+  if (doc.fonts) doc.fonts.ready.then(queue)
+  queue()
+}
+
+startScrollBars(window, '.table-scroll,.table-wrap,.card-row,.goal-scroll,.atl-scroll,.chart-phone-scroll,.chart-zoom-scroll,.mission-chart,.hub-tabs,.rpt-tabbar,.x-scroll')
+})()</script>
 <script>
 (function () {
   if (window.__veraSendChanged) return
