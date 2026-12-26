@@ -491,6 +491,15 @@ summary {
   --vera-border-width-default: 1px;
   --vera-border-width-emphasis: 2px;
   --vera-border-width-accent: 3px;
+  --vera-motion-duration-leave: 160ms;
+  --vera-motion-duration-move: 360ms;
+  --vera-motion-duration-color: 200ms;
+  --vera-motion-duration-arrive: 160ms;
+  --vera-motion-delay-color: 320ms;
+  --vera-motion-delay-move-back: 160ms;
+  --vera-motion-delay-arrive: 520ms;
+  --vera-motion-ease-move: cubic-bezier(0.4, 0, 0.6, 1);
+  --vera-motion-ease-arrive: ease-out;
   --vera-icon-size: 16px;
   --vera-icon-size-sm: 0.875rem;
   --vera-icon-size-xs: 0.75rem;
@@ -591,6 +600,9 @@ summary {
   --vera-layout-breakpoint-phone-max: 767px;
   --vera-layout-breakpoint-tablet-min: 768px;
   --vera-layout-breakpoint-tablet-max: 1023px;
+  --vera-layout-switch-knob: 24px;
+  --vera-layout-goal-icon-tile: 40px;
+  --vera-layout-goal-icon-choice: 34px;
   --vera-layout-breakpoint-desktop-min: 900px;
   --vera-opacity-potential-peak: 0.6;
   --vera-opacity-disabled: 0.45;
@@ -600,6 +612,17 @@ summary {
   --vera-z-nav: 1050;
   --vera-z-toast: 1000;
   --vera-z-modal: 1200;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vera-motion-duration-leave: 0s;
+    --vera-motion-duration-move: 0s;
+    --vera-motion-duration-color: 0s;
+    --vera-motion-duration-arrive: 0s;
+    --vera-motion-delay-color: 0s;
+    --vera-motion-delay-move-back: 0s;
+    --vera-motion-delay-arrive: 0s;
+  }
 }
 
 /* Inlined console stylesheet (CONSOLE_CSS from lib/console/render.js), served at /static/console.css in the app */
@@ -621,6 +644,45 @@ main { padding: 1.5rem var(--vera-layout-page-padding-x); max-width: 960px; marg
 table { width: 100%; border-collapse: collapse; background: var(--vera-color-surface); border-radius: var(--vera-radius-md); overflow: hidden; border: 1px solid var(--vera-color-border); }
 th { background: var(--vera-color-surface-alt); text-align: left; padding: var(--vera-layout-table-cell-padding-y) var(--vera-layout-table-cell-padding-x); font-size: var(--vera-font-size-xs); text-transform: uppercase; letter-spacing: var(--vera-letter-spacing-wide); color: var(--vera-color-text-2); border-bottom: 1px solid var(--vera-color-border); }
 th.sortable { cursor: pointer; user-select: none; }
+/* .switch: a real checkbox, animated with CSS only. The rules on .switch run when
+   it goes back to off; the :checked rules run when it goes on. */
+.switch { flex: none; --edge: calc(var(--vera-space-xs) - var(--vera-border-width-default)); --mid: calc(var(--edge) + var(--vera-layout-switch-knob) / 2); --near: calc(var(--vera-space-md) - var(--vera-border-width-default)); --far: calc(var(--edge) + var(--vera-layout-switch-knob) + var(--vera-space-sm)); position: relative; display: inline-grid; align-items: center; height: calc(var(--vera-layout-switch-knob) + 2 * var(--vera-space-xs)); box-sizing: border-box; border: var(--vera-border-width-default) solid var(--vera-color-success-700); border-radius: var(--vera-radius-full); background: var(--vera-color-success-100); overflow: hidden; font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-medium); white-space: nowrap; user-select: none; transition: background-color var(--vera-motion-duration-color) linear; }
+.switch input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.switch-off, .switch-on { grid-area: 1 / 1; text-align: center; color: var(--vera-color-success-800); }
+.switch-off { padding: 0 var(--near) 0 var(--far); transition: opacity var(--vera-motion-duration-leave) linear calc(var(--vera-motion-delay-arrive) - var(--vera-motion-duration-leave)); }
+.switch-on { align-self: stretch; align-content: center; padding: 0 var(--far) 0 var(--near); clip-path: inset(0 calc(100% - var(--mid)) 0 0); transition: clip-path var(--vera-motion-duration-move) var(--vera-motion-ease-move) var(--vera-motion-delay-move-back), color var(--vera-motion-duration-color) linear; }
+/* The rail is as wide as the switch, so the knob's trip fits any words. */
+.switch-rail { position: absolute; inset: var(--edge); transition: transform var(--vera-motion-duration-move) var(--vera-motion-ease-move) var(--vera-motion-delay-move-back); }
+.switch-knob { position: relative; display: block; width: var(--vera-layout-switch-knob); height: var(--vera-layout-switch-knob); border-radius: var(--vera-radius-full); background: var(--vera-color-success-300); transition: background-color var(--vera-motion-duration-color) linear; }
+.switch-knob svg { position: absolute; inset: 0; margin: auto; width: var(--vera-icon-size); height: var(--vera-icon-size); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.switch-no { stroke: var(--vera-color-success-800); }
+.switch-yes { stroke: var(--vera-color-success-700); }
+.switch-knob svg * { stroke-dasharray: 1.1; }
+/* Leaving icon: gone first. Arriving icon: drawn last. The same both ways. */
+.switch-yes, .switch :checked ~ .switch-rail .switch-no { opacity: 0; transition: opacity var(--vera-motion-duration-leave) linear; }
+.switch-yes *, .switch :checked ~ .switch-rail .switch-no * { stroke-dashoffset: 1.1; transition: stroke-dashoffset 0s var(--vera-motion-duration-leave); }
+.switch-no, .switch :checked ~ .switch-rail .switch-yes { opacity: 1; transition: opacity 0s var(--vera-motion-delay-arrive); }
+.switch-no *, .switch :checked ~ .switch-rail .switch-yes * { stroke-dashoffset: 0; transition: stroke-dashoffset var(--vera-motion-duration-arrive) var(--vera-motion-ease-arrive) var(--vera-motion-delay-arrive); }
+.switch:has(:checked) { background: var(--vera-color-success-700); transition-delay: var(--vera-motion-delay-color); }
+.switch :checked ~ .switch-off { opacity: 0; transition-delay: 0s; }
+.switch :checked ~ .switch-on { color: var(--vera-color-on-brand); clip-path: inset(0 var(--mid) 0 0); transition-delay: 0s, var(--vera-motion-delay-color); }
+.switch :checked ~ .switch-rail { transform: translateX(calc(100% - var(--vera-layout-switch-knob))); transition-delay: 0s; }
+.switch :checked ~ .switch-rail .switch-knob { background: var(--vera-color-on-brand); transition-delay: var(--vera-motion-delay-color); }
+.switch:has(:focus-visible) { outline: var(--vera-border-width-emphasis) solid var(--vera-color-brand); outline-offset: var(--vera-border-width-emphasis); }
+.switch:has(:disabled) { border-color: var(--vera-color-success-200); background: var(--vera-color-success-50); }
+.switch:has(:disabled) input { cursor: not-allowed; }
+.switch :disabled ~ .switch-off { color: var(--vera-color-success-600); }
+.switch :disabled ~ .switch-rail .switch-knob { background: var(--vera-color-success-200); }
+.switch :disabled ~ .switch-rail .switch-no { stroke: var(--vera-color-success-600); }
+.switch:has(:disabled:checked) { background: var(--vera-color-success-200); }
+.switch :disabled:checked ~ .switch-on { color: var(--vera-color-success-700); }
+.switch :disabled:checked ~ .switch-rail .switch-knob { background: var(--vera-color-on-brand); }
+.switch :disabled:checked ~ .switch-rail .switch-yes { stroke: var(--vera-color-success-300); }
+/* The switch's timelines on /design-system (issue 5958). */
+.motion-step { display: grid; grid-template-columns: 14rem 1fr 8rem; gap: var(--vera-space-sm); align-items: center; font-size: var(--vera-font-size-xs); }
+.motion-track { position: relative; height: var(--vera-space-md); }
+.motion-bar { position: absolute; top: 0; bottom: 0; background: var(--vera-color-brand); border-radius: var(--vera-radius-xs); }
+@media (max-width: 767px) { .motion-step { grid-template-columns: 1fr; } }
 th.sortable:hover { color: var(--vera-color-text); }
 th.sortable:focus-visible { outline: 2px solid var(--vera-color-brand); outline-offset: -2px; }
 .sort-caret { font-size: var(--vera-font-size-2xs); }
@@ -632,6 +694,10 @@ th.sortable:focus-visible { outline: 2px solid var(--vera-color-brand); outline-
    pressed appearance, not a bespoke second one invented for the flash. */
 .chart-zoom-btn:active, .chart-zoom-btn[data-zoom-active="1"] { background: var(--vera-color-surface-alt); border-color: var(--vera-color-brand); }
 .chart-zoom-scroll { overflow: auto; max-width: 100%; max-height: 70vh; }
+/* A box you can scroll with the keyboard shows the console's own outline, and
+   none when the focus came from the pointer (issue 5954, _SCROLL_FOCUS_SCRIPT). */
+:is(.chart-zoom-scroll, .goal-scroll, .card-row[tabindex]):focus-visible { outline: var(--vera-border-width-emphasis) solid var(--vera-color-brand); outline-offset: calc(-1 * var(--vera-border-width-emphasis)); }
+:is(.chart-zoom-scroll, .goal-scroll, .card-row[tabindex])[data-pointer-focus] { outline: none; }
 /* A chart fitted narrower than its box sits centered in it (issue 2826). */
 .chart-zoom-scroll > svg { display: block; margin: 0 auto; }
 /* max-height (issue #2000) is what actually makes vertical panning and
@@ -1330,19 +1396,58 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .company-goal-earned, .company-goal-way-good { color: var(--vera-color-success-text); }
 .company-goal-way { margin-left: auto; flex-shrink: 0; font-size: var(--vera-font-size-2xs); }
 .company-goal > .company-goal-bonus-row + .company-goal-note { margin-top: var(--vera-space-xs); }
+.goal-levels + .company-goal-note { margin-top: var(--vera-space-sm); }
 @media (max-width: 1023px) { .company-goal-grid { grid-template-columns: minmax(0, 1fr); } }
+/* A goal's icon tile, the bar with levels and the form's pickers (issue 5948). */
+.goal-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: var(--vera-layout-goal-icon-tile); height: var(--vera-layout-goal-icon-tile); border-radius: var(--vera-radius-md); color: var(--vera-color-on-brand); vertical-align: middle; }
+.goal-icon .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
+.company-goal-top, .goal-name-cell { display: flex; align-items: center; gap: var(--vera-space-sm); }
+.company-goal-main { flex: 1; min-width: 0; }
+.company-goal-main > .company-goal-figure { margin-bottom: 0; }
+.company-goal-top + .goal-bar, .company-goal-top + .goal-levels { margin-top: var(--vera-space-sm); }
+.goal-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(2.25rem, calc((100% - var(--vera-space-xs) * 4) / 5)), 1fr)); gap: var(--vera-space-sm) var(--vera-space-xs); }
+.goal-level { min-width: 0; overflow-wrap: anywhere; font-size: var(--vera-font-size-2xs); }
+.goal-level-track { height: var(--vera-space-sm); border-radius: var(--vera-radius-full); background: var(--vera-color-neutral-200); overflow: hidden; margin-bottom: var(--vera-space-xs); }
+.goal-level-track > div { height: 100%; }
+.goal-level-top { color: var(--vera-color-success-text); }
+.goal-pick { border: 0; padding: 0; margin: 0 0 var(--vera-space-md); }
+.goal-pick legend { padding: 0; margin-bottom: var(--vera-space-xs); }
+.goal-pick-list { display: flex; flex-wrap: wrap; gap: var(--vera-space-xs); }
+.goal-pick label { position: relative; margin: 0; cursor: pointer; }
+.goal-pick input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.goal-choice { display: inline-flex; align-items: center; justify-content: center; width: var(--vera-layout-goal-icon-choice); height: var(--vera-layout-goal-icon-choice); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); pointer-events: none; }
+.goal-choice .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
+.goal-pick input:checked + .goal-choice { background: var(--goal-fill); color: var(--vera-color-on-brand); border-color: transparent; }
+.goal-swatch { border-radius: var(--vera-radius-full); }
+.goal-pick input:checked + .goal-swatch { background: var(--swatch); outline: 2px solid var(--vera-color-text); outline-offset: 2px; }
+.goal-swatch { background: var(--swatch); }
+.goal-pick input:focus-visible + .goal-choice { outline: 2px solid var(--vera-color-brand); outline-offset: 2px; }
 /* A goal's own page (issue 5819): the goal on the left, what it means on the right; one column on a narrow screen. */
 .goal-title { margin: var(--vera-space-sm) 0 var(--vera-space-xs); font-size: var(--vera-font-size-xl); }
 .goal-headline { display: block; }
 .goal-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vera-space-md); }
 .goal-page { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: var(--vera-space-xl); row-gap: var(--vera-space-lg); align-items: start; margin-top: var(--vera-space-lg); }
 @media (max-width: 900px) { .goal-page { grid-template-columns: minmax(0, 1fr); } }
+.goal-cards { list-style: none; margin: 0 0 var(--vera-space-md); padding: 0; display: none; }
+.goal-phone { display: none; }
+.goal-card { border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-md); padding: var(--vera-space-md); margin: 0 0 var(--vera-space-sm); display: grid; gap: var(--vera-space-sm); }
+.goal-card-row { display: flex; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); }
+.goal-card-status { display: inline-flex; align-items: center; gap: var(--vera-space-xs); font-size: var(--vera-font-size-xs); }
+.goal-card-status .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
+.goal-icon-off { background: var(--vera-color-neutral-500); }
+@media (max-width: 767px) { .goal-wide { display: none; } .goal-phone { display: block; } .goal-cards { display: block; } }
+.goal-chip { display: inline-block; vertical-align: middle; margin-left: var(--vera-space-sm); padding: var(--vera-space-xs) var(--vera-space-sm); border-radius: var(--vera-radius-full); background: var(--vera-color-neutral-200); font-size: var(--vera-font-size-xs); font-weight: var(--vera-font-weight-medium); }
+.goal-top .goal-actions { margin-top: 0; }
+.goal-sibling { display: flex; align-items: center; gap: var(--vera-space-xs); }
+.goal-sibling .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
+.goal-confirm-note { font-weight: var(--vera-font-weight-semibold); }
 .goal-facts { display: block; }
 .goal-facts dt { font-size: var(--vera-font-size-xs); }
 .goal-facts dd { margin: 0 0 var(--vera-space-md); }
 .goal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vera-space-sm); margin-top: var(--vera-space-md); }
 .goal-actions .btn-primary { order: -1; }
 .goal-actions .save-btn { margin-top: 0; }
+.goal-actions a { text-decoration: none; }
 .goal-section { margin-bottom: var(--vera-space-lg); }
 .goal-section h3 { margin-bottom: var(--vera-space-xs); }
 .goal-sub { font-size: var(--vera-font-size-sm); margin-top: 0; }
@@ -1612,6 +1717,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .aging-pill { display: inline-flex; align-items: center; padding: 0 var(--vera-space-sm); border-radius: var(--vera-radius-pill); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: var(--vera-line-height-relaxed); text-transform: uppercase; white-space: nowrap; background: var(--bucket-fill); color: var(--bucket-text); box-shadow: inset 0 0 0 var(--vera-border-width-default) var(--bucket-border); }
 .days-late { margin-left: var(--vera-space-xs); }
 
+/* The capacity check's paper copy (issue 5953). */
+.capacity-print { display: none; }
 /* Printing (issue 5387): a Letter page fits the whole page, with its colors. */
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -1634,6 +1741,17 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .vera-heatmap-split { flex-direction: column !important; align-items: flex-end !important; gap: var(--vera-space-2xs) !important; }
   .vera-heatmap-accent { min-width: 0 !important; padding: 0 var(--vera-space-xs) !important; }
   .vera-heatmap-detail { white-space: nowrap; }
+  /* The capacity check prints in six-week blocks, not one scrolling grid (issue 5953). */
+  .capacity-screen { display: none; }
+  .capacity-print { display: block; }
+  .capacity-print > div { margin-bottom: var(--vera-space-md); break-inside: avoid; }
+  /* The added hours make a cell wider than the Capacity page's, so they wrap. */
+  .capacity-print :is(th, td, .vera-heatmap-detail) { white-space: normal !important; }
+  .capacity-print table :is(th, td) { padding-left: var(--vera-space-2xs) !important; padding-right: var(--vera-space-2xs) !important; }
+  /* Project Managers fits the page, names in full (issue 5953). */
+  .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: 0 !important; }
+  .table-scroll .pm-table td, .pm-head-totals td[data-label] { position: relative !important; }
+  .pm-table .cell-name-fade { width: auto; white-space: normal; overflow-wrap: anywhere; -webkit-mask-image: none; mask-image: none; }
 }
 
 </style>
@@ -2285,6 +2403,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 </div>
 <div class="visually-hidden" id="inplace-status" role="status"></div>
 <script>
+document.addEventListener('pointerdown',function(e){ var b=e.target&&e.target.closest?e.target.closest('.chart-zoom-scroll,.goal-scroll,.signup-terms,.card-row[tabindex]'):null; if(b) b.setAttribute('data-pointer-focus',''); },true);
+document.addEventListener('focusout',function(e){ var b=e.target; if(b&&b.removeAttribute&&!b.contains(e.relatedTarget)) b.removeAttribute('data-pointer-focus'); });
+document.addEventListener('keydown',function(e){ if(e.key!=='Tab'&&e.key.indexOf('Arrow')!==0) return; var m=document.querySelectorAll('[data-pointer-focus]'); for(var i=0;i<m.length;i++) m[i].removeAttribute('data-pointer-focus'); },true);
 // An expired sign-in answers a fetch with a redirect to the sign-in page (issue 5370).
 function veraSignedOut(res) { return res.redirected && new URL(res.url).pathname === '/console/login' }
 var _modalPressTarget=null;
