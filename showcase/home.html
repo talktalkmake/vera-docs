@@ -1010,6 +1010,11 @@ table.eva-table col:nth-child(1) { width: 42%; }
 table.eva-table col:nth-child(2) { width: 38%; }
 table.eva-table col:nth-child(3) { width: 20%; }
 table.eva-table td:first-child { overflow-wrap: anywhere; }
+/* A long name wraps here rather than running over the hours (issue 6067). */
+.table-scroll table.eva-table td:first-child { white-space: normal; }
+.table-scroll table.env-table .pair-tag { display: block; margin-left: 0; }
+/* A long option never widens the page (issue 6067). */
+select { max-width: 100%; }
 /* Issue 5739: on a tablet and narrower the columns size to their content, so
    the hours sit beside the name. Desktop keeps the fixed columns above. */
 @media (max-width: 900px) {
@@ -1154,9 +1159,16 @@ html.vera-privacy .pay-table, html.vera-privacy .pay, html.vera-privacy .person-
 .day-labels > :last-child { margin-right: auto; }
 .day-labels .day-state { margin-top: 0; }
 .day-state-name::before { content: "\00a0\2014\00a0"; }
+/* A non-working day is set apart by its ground and quieter words, never by
+   fading them (issue 6068). Holiday, day off and selected keep their own. */
+.day-cell.day-nonworking:not(.selected) { background: var(--vera-color-surface-alt); }
+.day-cell.day-nonworking * { color: var(--vera-color-text-2); }
+.day-name { color: var(--vera-color-text-muted); }
+.day-cell.day-nonworking .day-name { color: var(--vera-color-text-2); }
+/* Muted is under 4.5:1 on the selected ground (issue 6068). */
+.day-cell.selected .day-name { color: var(--vera-color-text-2); }
 .day-cell.day-holiday { background: var(--vera-color-warning-100); border-color: var(--vera-color-warning-400); }
 .day-cell.day-holiday .day-state { color: var(--vera-color-warning-800); }
-.day-cell.day-nonworking { opacity: 0.55; }
 .day-cell.day-off-pto, .day-cell.day-off-sick, .day-cell.day-off-leave { background: var(--vera-color-brand-soft); border-color: var(--vera-color-brand-300); }
 .day-cell.day-off-pto .day-state, .day-cell.day-off-sick .day-state, .day-cell.day-off-leave .day-state { color: var(--vera-color-brand-700); }
 .day-cell.day-off-partial .day-state { color: var(--vera-color-text-muted); font-weight: var(--vera-font-weight-medium); font-style: italic; }
@@ -1334,7 +1346,8 @@ span.pair-tag { color: var(--vera-color-text-2); cursor: help; }
    under the name, and kept as profit under the figure above budget, so the
    money columns and all four windows fit the card. */
 @media (max-width: 767px) {
-  .rab-card .cat-btn { padding-left: var(--vera-space-xs); padding-right: var(--vera-space-xs); }
+  /* A row of choices that must all fit a phone (issue 6067). */
+  .rab-card .cat-btn, .cat-btn.cat-btn-tight { padding-left: var(--vera-space-xs); padding-right: var(--vera-space-xs); }
   .rab-card .rab-rows { min-width: 0; width: 100%; }
   .rab-rows .pl-wide { display: none; }
   .rab-rows .pl-sub { display: block; font-size: var(--vera-font-size-xs); }
@@ -1492,10 +1505,44 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-pick input:checked + .goal-swatch { background: var(--swatch); outline: 2px solid var(--vera-color-text); outline-offset: 2px; }
 .goal-swatch { background: var(--swatch); }
 .goal-pick input:focus-visible + .goal-choice { outline: 2px solid var(--vera-color-brand); outline-offset: 2px; }
+
+.eq-wrap { container-type: inline-size; }
+.eq-walk { list-style: none; margin: 0; padding: 0; background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-lg); overflow: hidden; }
+.eq-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--vera-space-xl) minmax(0, 1fr) var(--vera-space-xl) minmax(0, 1fr); align-items: start; margin: 0; padding: var(--vera-space-lg); border-bottom: var(--vera-border-width-default) solid var(--vera-color-border); }
+.eq-step:last-child { border-bottom: 0; }
+.eq-walk-gap .eq-step:last-child { background: var(--vera-color-warning-50); }
+.eq-walk-comfort .eq-step:last-child { background: var(--vera-color-success-50); }
+.eq-title { font-weight: var(--vera-font-weight-semibold); }
+.eq-term { display: flex; flex-direction: column; min-width: 0; }
+.eq-value { font-size: var(--vera-font-size-xl); font-weight: var(--vera-font-weight-semibold); }
+.eq-caption { font-size: var(--vera-font-size-sm); color: var(--vera-color-text-muted); }
+.eq-step:last-child .eq-caption { color: var(--vera-color-text); }
+.eq-op { text-align: center; font-size: var(--vera-font-size-xl); color: var(--vera-color-text-muted); }
+.eq-note { grid-column: 1 / -1; margin: var(--vera-space-md) 0 0; }
+.eq-note strong { font-weight: var(--vera-font-weight-semibold); }
+@container (max-width: 38rem) {
+  .eq-step { grid-template-columns: var(--vera-space-xl) minmax(0, 1fr); }
+  .eq-title { grid-column: 1 / -1; }
+  .eq-term { grid-column: 2; flex-direction: row; align-items: baseline; gap: var(--vera-space-sm); }
+  .eq-op { grid-column: 1; }
+}
+
+/* The name lines up with its icon (issue 6058): its capitals with the top, the line under it with the bottom. */
+@supports (text-box: trim-both cap alphabetic) {
+  .goal-top .goal-title, .goal-top .goal-headline { text-box: trim-both cap alphabetic; }
+  .goal-top .goal-title { margin: 0; }
+  .goal-top .goal-headline { margin-block: 0; }
+  .goal-top .goal-name-cell > div:last-child { display: flex; flex-direction: column; gap: var(--vera-space-lg); }
+  .goal-top .goal-chip { margin-block: calc(-1 * var(--vera-space-sm)); }
+}
+@media (max-width: 767px) { .goal-top .goal-name-cell { align-items: flex-start; } }
+.goal-cancel { margin-top: var(--vera-space-lg); }
 /* A goal's own page (issue 5819): the goal on the left, what it means on the right; one column on a narrow screen. */
 .goal-title { margin: var(--vera-space-sm) 0 var(--vera-space-xs); font-size: var(--vera-font-size-xl); }
 .goal-headline { display: block; }
-.goal-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vera-space-md); }
+.goal-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vera-space-md); margin-top: var(--vera-space-md); }
+/* The row carries the space under the back link, so the name adds none (issue 6058). */
+.goal-top .goal-title { margin-top: 0; }
 .goal-page { display: grid; grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); column-gap: var(--vera-space-xl); row-gap: var(--vera-space-lg); align-items: start; margin-top: var(--vera-space-lg); }
 @media (max-width: 900px) { .goal-page { grid-template-columns: minmax(0, 1fr); } }
 .goal-phone { display: none; }
@@ -1527,7 +1574,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-money-row { margin-bottom: var(--vera-space-md); }
 .goal-money-label { display: flex; justify-content: space-between; gap: var(--vera-space-md); font-size: var(--vera-font-size-sm); margin-bottom: var(--vera-space-xs); }
 .goal-money-bar { display: flex; gap: var(--vera-space-xs); height: var(--vera-space-lg); }
-.goal-money-part { min-width: var(--vera-space-xs); }
+.goal-money-part { min-width: var(--vera-space-xs); flex-shrink: 0; }
+.goal-money-profit { flex-shrink: 1; }
 .goal-money-table .goal-dot { display: inline-block; margin-right: var(--vera-space-sm); }
 .goal-money-table .num, .goal-who-table .num { text-align: right; }
 .goal-money-total td { font-weight: var(--vera-font-weight-semibold); }
@@ -1639,7 +1687,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .atl-tot-lab .atl-total { color: var(--vera-color-text); }
 .atl-mo-rule { flex: 1 1 auto; height: var(--vera-layout-timeline-rule-height); background: var(--vera-color-border); }
 .atl-hc { height: var(--vera-layout-timeline-header-height); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: var(--vera-font-size-2xs); color: var(--vera-color-text-muted); }
-.atl-wn { font-size: var(--vera-font-size-3xs); letter-spacing: var(--vera-letter-spacing-label); }
+.atl-wn { font-size: var(--vera-font-size-2xs); letter-spacing: var(--vera-letter-spacing-label); }
 .atl-hc.atl-past { color: var(--vera-color-violet-600); }
 .atl-hc.atl-future { color: var(--vera-color-brand); }
 .atl-hc.atl-now { background: var(--vera-color-brand); color: var(--vera-color-on-brand); font-weight: var(--vera-font-weight-semibold); }
