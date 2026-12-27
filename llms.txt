@@ -1,13 +1,13 @@
 # VERA
 
-> VERA is the reason to record time in the first place. It is a multi-tenant time-tracking, project-management, and financial-intelligence platform for marketing and creative agencies and other firms that bill for time ($1M–$20M revenue). Its primary surface is a fast web console where owners and managers run projects, allocations, financials, capacity, and reporting, and team members log and review their own time. Slack is used only for an audit channel; the console is where the work happens.
+> VERA is the reason to record time in the first place. It is a multi-tenant time-tracking, project-management and financial-intelligence platform for marketing and creative agencies and other firms that bill for time ($1M–$20M revenue). Its primary surface is a fast web console where owners and managers run projects, allocations, financials, capacity and reporting, and team members log and review their own time. Slack is used only for an audit channel; the console is where the work happens.
 
 ## What VERA does
 
 - Time tracking, and the reason to do it: every hour feeds the project's numbers. Time recorded against the right project, task and allocation in the console, or brought in from Google Calendar
 - Project financials: live project margin, retainer burn, fixed-price percentage-of-completion, and over-budget alerts the day a project starts drifting — not at month-end
 - Capacity & allocations: per-person allocations of hours and a forward-looking capacity heatmap to answer "can we take this project?" with data
-- Reporting: a continuously up-to-date P&L by month, customer, and discipline, with CSV export — the board deck is no longer a Sunday-night project
+- Reporting: a continuously up-to-date P&L by month, customer and discipline, with CSV export — the board deck is no longer a Sunday-night project
 - Proposals: price a job against a target LER, check it against the team's capacity, and download a client-facing estimate
 - Vendor liabilities: fixed-fee vendor commitments accrue cost and revenue on the same clock, so margin is correct from the first hour
 
@@ -20,7 +20,7 @@
 
 ## Who builds it
 
-VERA is built by Tom Hart of [Hart Ops](https://hartops.com), a profit advisor with 20 years operating marketing and creative agencies. Every rule in the product comes from a decision he had to make in the COO seat. An optional "VERA + Monthly Advisory" tier adds monthly operating sessions grounded in the agency's real VERA data.
+VERA is built by Tom Hart of [Hart Ops](https://hartops.com), a profit adviser with 20 years operating marketing and creative agencies. Every rule in the product comes from a decision he had to make in the COO seat. An optional "VERA + Monthly Advisory" tier adds monthly operating sessions grounded in the agency's real VERA data.
 
 ## Key links
 
@@ -28,7 +28,7 @@ VERA is built by Tom Hart of [Hart Ops](https://hartops.com), a profit advisor w
 - Pricing: https://getvera.site/pricing.html
 - Features: https://getvera.site/features.html
 - Harvest alternative, with a side-by-side comparison and how switching works: https://getvera.site/harvest-alternative.html
-- The Playbook (named console routines for owners, managers, and teams): https://getvera.site/playbook/
+- The Playbook (named console routines for owners, managers and teams): https://getvera.site/playbook/
 - Documentation: https://getvera.site/guide/
 - Learn (free guides to LER, switching from Harvest and the operating philosophy): https://getvera.site/learn/
 - Labor efficiency ratio explained, with a calculator: https://getvera.site/learn/ler.html
