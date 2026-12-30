@@ -1599,7 +1599,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-choice .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
 .goal-pick input:checked + .goal-choice { background: var(--goal-fill); color: var(--vera-color-on-brand); border-color: transparent; }
 .goal-swatch { border-radius: var(--vera-radius-full); }
-.goal-pick input:checked + .goal-swatch { background: var(--swatch); outline: 2px solid var(--vera-color-text); outline-offset: 2px; }
+/* The ring is drawn inside, so a chosen color is the size of an icon (issue 6464). */
+.goal-pick input:checked + .goal-swatch { background: var(--swatch); border: var(--vera-border-width-emphasis) solid var(--vera-color-text); box-shadow: inset 0 0 0 var(--vera-space-2xs) var(--vera-color-surface); }
 .goal-swatch { background: var(--swatch); }
 .goal-pick input:focus-visible + .goal-choice { outline: 2px solid var(--vera-color-brand); outline-offset: 2px; }
 
@@ -1669,7 +1670,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-icon-off { background: var(--vera-color-neutral-500); }
 @media (max-width: 767px) { .goal-wide { display: none; } .goal-phone { display: block; }
   .goal-phone-card, .goal-timeline { border: var(--vera-border-width-default) solid var(--vera-color-border); border-radius: var(--vera-radius-md); padding: var(--vera-space-md); margin: 0 0 var(--vera-space-lg); } }
-.goal-chip { display: inline-block; vertical-align: middle; margin-left: var(--vera-space-sm); padding: var(--vera-space-xs) var(--vera-space-sm); border-radius: var(--vera-radius-full); background: var(--vera-color-neutral-200); font-size: var(--vera-font-size-xs); font-weight: var(--vera-font-weight-medium); }
+.goal-chip { vertical-align: middle; margin-left: var(--vera-space-sm); }
 .goal-top .goal-actions { margin-top: 0; }
 .goal-sibling { display: flex; align-items: center; gap: var(--vera-space-xs); }
 .goal-sibling .nav-icon { width: var(--vera-icon-size); height: var(--vera-icon-size); }
@@ -1684,7 +1685,10 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-section { margin-bottom: var(--vera-space-lg); }
 .goal-section h3, .goal-section h2.goal-h { margin-bottom: var(--vera-space-xs); }
 .goal-sub { font-size: var(--vera-font-size-sm); margin-top: 0; }
-.goal-unsaved { font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-medium); }
+.goal-unsaved { font-size: var(--vera-font-size-sm); }
+/* The chosen target's LER band, under its dropdown (issue 6464). */
+.goal-band { display: flex; align-items: baseline; gap: var(--vera-space-sm); margin: var(--vera-space-xs) 0 0; font-size: var(--vera-font-size-sm); }
+.goal-band[hidden] { display: none; }
 .goal-chart-key { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--vera-space-md); font-size: var(--vera-font-size-xs); }
 .goal-line { width: var(--vera-space-md); border-top-width: var(--vera-border-width-chart); border-top-style: solid; }
 .goal-line-dotted { border-top-style: dotted; }
