@@ -1858,11 +1858,11 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .tl-art .tl-rail{left:0;width:100%;height:var(--vera-border-width-emphasis);background:var(--vera-color-neutral-300)}
 .tl-art .tl-line{height:var(--vera-border-width-accent)}
 .tl-art .tl-upper{top:0}
-.tl-art .tl-lower{top:calc(100% - var(--vera-border-width-accent))}
-.tl-art .tl-shade{top:var(--vera-border-width-accent);bottom:var(--vera-border-width-accent)}
+.tl-art .tl-lower{bottom:0}
+.tl-art .tl-shade{top:0;bottom:0}
 .tl-art .tl-shade-gray{background:var(--vera-color-neutral-100)}
 .tl-art .tl-shade-red{background:var(--vera-color-danger-100)}
-.tl-art .tl-v{top:var(--vera-border-width-accent);bottom:var(--vera-border-width-accent);width:var(--vera-border-width-default);background:var(--vera-color-neutral-200)}
+.tl-art .tl-v{top:0;bottom:0;width:var(--vera-border-width-default);background:var(--vera-color-neutral-200)}
 /* Hidden, not removed: the script measures both sets of names. */
 .tl-months .tl-weeks,.tl:not(.tl-months) .tl-monthly{visibility:hidden}
 .tl-art .tl-mark{width:var(--vera-border-width-emphasis);height:var(--vera-layout-project-timeline-mark-height)}
@@ -1877,6 +1877,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .tl-mid{position:absolute;left:0;right:0;top:var(--vera-border-width-accent);bottom:var(--vera-border-width-accent);overflow:hidden;color:var(--vera-color-text-2)}
 .tl-mid .tl-l{top:50%;margin-top:calc(var(--vera-font-size-sm) * var(--vera-line-height-tight) / -2)}
 .tl-budget{color:var(--vera-color-text);font-weight:var(--vera-font-weight-semibold)}
+.tl-minor{color:var(--vera-color-text-muted)}
+.tl:not(.tl-js) .tl-minor{visibility:hidden}
 .tl-dot{position:absolute;box-sizing:border-box;width:var(--vera-layout-project-timeline-dot-size);height:var(--vera-layout-project-timeline-dot-size);margin:calc(var(--vera-layout-project-timeline-dot-size) / -2) 0 0 calc(var(--vera-layout-project-timeline-dot-size) / -2);border:0;padding:0;min-width:0;min-height:0;border-radius:var(--vera-radius-full);background:var(--vera-color-accent-violet)}
 .tl-dot-red{background:var(--vera-color-danger-600)}
 .tl-ring{top:calc(var(--vera-border-width-accent) / 2);border:var(--vera-border-width-accent) solid var(--vera-color-brand-300);background:var(--vera-color-surface)}
