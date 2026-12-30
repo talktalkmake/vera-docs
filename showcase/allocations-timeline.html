@@ -1053,6 +1053,8 @@ table.eva-table td:first-child { overflow-wrap: anywhere; }
 .eva-name { display: flex; align-items: center; }
 .eva-name .usage-dot { flex: none; }
 .eva-left { white-space: nowrap; }
+/* By project's Finished, Running and Unallocated tables (issue 6461). */
+.eva-group + .eva-group { margin-top: var(--vera-space-lg); }
 /* A long name wraps here rather than running over the hours (issue 6067). */
 .table-scroll table.eva-table td:first-child { white-space: normal; }
 .table-scroll table.env-table .pair-tag { display: block; margin-left: 0; }
@@ -1064,6 +1066,10 @@ select { max-width: 100%; }
   .table-scroll > table.eva-table { table-layout: auto; min-width: 100%; }
   table.eva-table col:nth-child(n) { width: auto; }
   .table-scroll table.eva-table td:first-child { white-space: normal; overflow-wrap: break-word; min-width: var(--vera-layout-eva-table-name-min-width); }
+  /* By project's three tables would each size to their own content, so their
+     name column has one width and the name wraps inside it (issue 6461). */
+  #eva-panel-project table.eva-table th:first-child, #eva-panel-project table.eva-table td:first-child { width: var(--vera-layout-eva-table-name-min-width); max-width: var(--vera-layout-eva-table-name-min-width); }
+  #eva-panel-project table.eva-table td:first-child { overflow-wrap: anywhere; }
 }
 /* Liabilities (issue 4275): project, vendor and description wrap so the
    figures and actions stay on screen at desktop width. */

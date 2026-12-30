@@ -1053,6 +1053,8 @@ table.eva-table td:first-child { overflow-wrap: anywhere; }
 .eva-name { display: flex; align-items: center; }
 .eva-name .usage-dot { flex: none; }
 .eva-left { white-space: nowrap; }
+/* By project's Finished, Running and Unallocated tables (issue 6461). */
+.eva-group + .eva-group { margin-top: var(--vera-space-lg); }
 /* A long name wraps here rather than running over the hours (issue 6067). */
 .table-scroll table.eva-table td:first-child { white-space: normal; }
 .table-scroll table.env-table .pair-tag { display: block; margin-left: 0; }
@@ -1064,6 +1066,10 @@ select { max-width: 100%; }
   .table-scroll > table.eva-table { table-layout: auto; min-width: 100%; }
   table.eva-table col:nth-child(n) { width: auto; }
   .table-scroll table.eva-table td:first-child { white-space: normal; overflow-wrap: break-word; min-width: var(--vera-layout-eva-table-name-min-width); }
+  /* By project's three tables would each size to their own content, so their
+     name column has one width and the name wraps inside it (issue 6461). */
+  #eva-panel-project table.eva-table th:first-child, #eva-panel-project table.eva-table td:first-child { width: var(--vera-layout-eva-table-name-min-width); max-width: var(--vera-layout-eva-table-name-min-width); }
+  #eva-panel-project table.eva-table td:first-child { overflow-wrap: anywhere; }
 }
 /* Liabilities (issue 4275): project, vendor and description wrap so the
    figures and actions stay on screen at desktop width. */
@@ -2284,9 +2290,9 @@ Pay recorded on client projects: $183,600 (85% of that pay)."><div class="magnit
   <button type="button" class="cat-btn eva-sub" data-eva="discipline">By discipline</button>
 </div></div></div>
 
-<div id="eva-panel-project"><div class="table-scroll"><table class="eva-table"><colgroup><col><col><col></colgroup>
+<div id="eva-panel-project"><div class="eva-group"><div class="table-scroll"><table class="eva-table"><colgroup><col><col><col></colgroup>
 <thead><tr>
-<th data-sort-key="label" class="sortable" tabindex="0" aria-sort="none">Project <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
+<th data-sort-key="label" class="sortable" tabindex="0" aria-sort="none">Running · 4 <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="used" class="sortable" tabindex="0" aria-sort="none">Hours of allocated <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="left" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Hours left <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 </tr></thead>
@@ -2310,7 +2316,7 @@ Pay recorded on client projects: $183,600 (85% of that pay)."><div class="magnit
 <td data-sort-value="94.28571428571428"><span class="magnitude-cell-compact" title="94% of allocated"><span class="magnitude-cell-value">132h / 140h</span><span class="magnitude-cell-bar" aria-hidden="true"><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick magnitude-tick-filled" style="background:var(--vera-color-neutral-400)"></span><span class="magnitude-tick"></span></span></span></td>
 <td style="text-align:right" data-sort-value="8"><span class="eva-left">8h left</span></td>
 </tr></tbody>
-</table></div></div>
+</table></div></div></div>
 <div id="eva-panel-customer" style="display:none"><div class="table-scroll"><table class="eva-table"><colgroup><col><col><col></colgroup>
 <thead><tr>
 <th data-sort-key="label" class="sortable" tabindex="0" aria-sort="none">Customer <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
