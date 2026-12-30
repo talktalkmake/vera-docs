@@ -517,6 +517,12 @@ summary {
   --vera-layout-timeline-rule-height: 1px;
   --vera-layout-timeline-row-height: 40px;
   --vera-layout-timeline-cell-height: 32px;
+  --vera-layout-project-timeline-top-line: 32px;
+  --vera-layout-project-timeline-track: 45px;
+  --vera-layout-project-timeline-label-gap: 14px;
+  --vera-layout-project-timeline-dot-size: 16px;
+  --vera-layout-project-timeline-mark-height: 9px;
+  --vera-layout-project-timeline-mark-height-small: 6px;
   --vera-layout-legend-swatch-size: 10px;
   --vera-layout-legend-swatch-14: 14px;
   --vera-layout-legend-swatch-12: 12px;
@@ -1826,6 +1832,62 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .atl-fixed, .atl-scroll { position: relative; }
 @media (max-width: 767px) { .atl-tot-more { display: none; } }
 .atl-body.is-linked::before { content: ""; position: absolute; left: 0; right: 0; top: var(--atl-hl-top, 0); height: var(--vera-layout-timeline-row-height); background: var(--vera-color-warning-50); pointer-events: none; }
+
+
+/* Clipped sideways, so labels still at an older, wider place never widen the page; the padding leaves room for half a dot. */
+.tl-set{margin:var(--vera-space-lg) calc(-1 * var(--vera-space-sm)) 0;padding:0 var(--vera-space-sm);overflow-x:clip;font-size:var(--vera-font-size-sm);line-height:var(--vera-line-height-tight)}
+/* Room before the chart tabs, when they follow. */
+.tl-set:has(~ :not(script,style)){margin-bottom:var(--vera-space-xl)}
+.tl{position:relative}
+.tl+.tl{margin-top:var(--vera-space-2xl)}
+.tl-top{position:relative;height:var(--vera-layout-project-timeline-top-line)}
+.tl-track{position:relative;height:var(--vera-layout-project-timeline-track)}
+.tl-bottom{position:relative;margin-top:var(--vera-layout-project-timeline-label-gap);min-height:calc(var(--vera-font-size-sm) * var(--vera-line-height-tight))}
+.tl-l{position:absolute;top:0;white-space:nowrap}
+.tl-blue{color:var(--vera-color-brand-500);font-weight:var(--vera-font-weight-semibold)}
+.tl-violet{color:var(--vera-color-accent-violet);font-weight:var(--vera-font-weight-semibold)}
+.tl-read{font-weight:var(--vera-font-weight-semibold);white-space:nowrap}
+.tl-red{color:var(--vera-color-danger-700)}
+.tl-amber{color:var(--vera-color-warning-800)}
+.tl-muted{color:var(--vera-color-text-muted)}
+.tl-name{display:inline-block;white-space:nowrap;font-weight:var(--vera-font-weight-semibold)}
+.tl-readings{position:absolute;top:0;right:0;display:flex;gap:var(--vera-space-lg)}
+.tl-js .tl-readings{display:contents}
+.tl-js .tl-readings .tl-read{position:absolute}
+.tl-art i{position:absolute;display:block}
+.tl-art .tl-rail{left:0;width:100%;height:var(--vera-border-width-emphasis);background:var(--vera-color-neutral-300)}
+.tl-art .tl-line{height:var(--vera-border-width-accent)}
+.tl-art .tl-upper{top:0}
+.tl-art .tl-lower{top:calc(100% - var(--vera-border-width-accent))}
+.tl-art .tl-shade{top:var(--vera-border-width-accent);bottom:var(--vera-border-width-accent)}
+.tl-art .tl-shade-gray{background:var(--vera-color-neutral-100)}
+.tl-art .tl-shade-red{background:var(--vera-color-danger-100)}
+.tl-art .tl-v{top:var(--vera-border-width-accent);bottom:var(--vera-border-width-accent);width:var(--vera-border-width-default);background:var(--vera-color-neutral-200)}
+/* Hidden, not removed: the script measures both sets of names. */
+.tl-months .tl-weeks,.tl:not(.tl-months) .tl-monthly{visibility:hidden}
+.tl-art .tl-mark{width:var(--vera-border-width-emphasis);height:var(--vera-layout-project-timeline-mark-height)}
+.tl-art .tl-mark-small{width:var(--vera-border-width-default);height:var(--vera-layout-project-timeline-mark-height-small)}
+.tl-art .tl-mark-top{top:0}
+.tl-art .tl-mark-bottom{bottom:0}
+.tl-art .tl-c-blue{background:var(--vera-color-brand-300)}
+.tl-art .tl-c-violet{background:var(--vera-color-accent-violet)}
+.tl-art .tl-c-red{background:var(--vera-color-danger-600)}
+.tl-art .tl-c-amber{background:var(--vera-color-warning-600)}
+.tl-art .tl-c-gray{background:var(--vera-color-neutral-300)}
+.tl-mid{position:absolute;left:0;right:0;top:var(--vera-border-width-accent);bottom:var(--vera-border-width-accent);overflow:hidden;color:var(--vera-color-text-2)}
+.tl-mid .tl-l{top:50%;margin-top:calc(var(--vera-font-size-sm) * var(--vera-line-height-tight) / -2)}
+.tl-budget{color:var(--vera-color-text);font-weight:var(--vera-font-weight-semibold)}
+.tl-dot{position:absolute;box-sizing:border-box;width:var(--vera-layout-project-timeline-dot-size);height:var(--vera-layout-project-timeline-dot-size);margin:calc(var(--vera-layout-project-timeline-dot-size) / -2) 0 0 calc(var(--vera-layout-project-timeline-dot-size) / -2);border:0;padding:0;min-width:0;min-height:0;border-radius:var(--vera-radius-full);background:var(--vera-color-accent-violet)}
+.tl-dot-red{background:var(--vera-color-danger-600)}
+.tl-ring{top:calc(var(--vera-border-width-accent) / 2);border:var(--vera-border-width-accent) solid var(--vera-color-brand-300);background:var(--vera-color-surface)}
+.tl-now{top:calc(100% - var(--vera-border-width-accent) / 2)}
+button.tl-dot{cursor:pointer;background:var(--vera-color-accent-violet)}
+button.tl-dot.tl-dot-red{background:var(--vera-color-danger-600)}
+button.tl-dot:focus-visible{outline:var(--vera-border-width-emphasis) solid var(--vera-color-brand);outline-offset:var(--vera-space-2xs)}
+button.tl-dot::after{content:'';position:absolute;inset:calc(-1 * var(--vera-space-xs))}
+.tl-note{position:absolute;z-index:20;top:calc(100% + var(--vera-layout-project-timeline-label-gap) + var(--vera-font-size-sm) * var(--vera-line-height-tight) + var(--vera-space-sm));visibility:hidden;pointer-events:none;white-space:nowrap;background:var(--vera-color-surface);color:var(--vera-color-text);border:var(--vera-border-width-default) solid var(--vera-color-border);border-radius:var(--vera-radius-md);box-shadow:var(--vera-shadow-toast);padding:var(--vera-space-sm);line-height:var(--vera-line-height-relaxed)}
+.tl-note span{display:block}
+.tl:not(.tl-js) .tl-fee:hover+.tl-note,.tl:not(.tl-js) .tl-fee:focus+.tl-note,.tl-note.is-open{visibility:visible}
 
 .alloc-person-pill { display:inline-block; padding:calc(var(--vera-space-xs) / 2) var(--vera-space-sm); border-radius:var(--vera-radius-full); color:var(--vera-color-on-brand); font-size:var(--vera-font-size-xs); font-weight:var(--vera-font-weight-semibold); }
 .alloc-tab-panel[hidden] { display:none; }
