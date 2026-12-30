@@ -1689,6 +1689,10 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-who-head .goal-sub { margin-bottom: 0; }
 @media (max-width: 767px) { .goal-who-head { flex-direction: column; align-items: flex-start; } }
 .goal-right .info-tip { vertical-align: middle; }
+/* The other goals' line takes up space only while it says something (issue 6474). */
+#goal-levels { margin: 0; }
+#goal-levels:empty { display: none; }
+.goal-who-table .goal-who-none td { color: var(--vera-color-text-muted); }
 .goal-why { font-size: var(--vera-font-size-xs); }
 /* The reason sits beside the name, so the list's rows keep one height. */
 @media (min-width: 1280px) { .table-scroll > table.goal-who-table th:first-child { width: 51%; } .table-scroll > table.goal-who-table th.num:nth-child(2) { width: 30%; } .table-scroll > table.goal-who-table th.num:last-child { width: 19%; } }
