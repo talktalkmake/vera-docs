@@ -425,6 +425,12 @@ summary {
   --vera-color-plum: hsla(var(--vera-color-plum-hsl), 1);
   --vera-color-plum-light-hsl: 310, 72%, 79%;
   --vera-color-plum-light: hsla(var(--vera-color-plum-light-hsl), 1);
+  --vera-color-gross-profit-hsl: 23, 100%, 38%;
+  --vera-color-gross-profit: hsla(var(--vera-color-gross-profit-hsl), 1);
+  --vera-color-salaries-hsl: 187, 74%, 23%;
+  --vera-color-salaries: hsla(var(--vera-color-salaries-hsl), 1);
+  --vera-color-contractors-hsl: 188, 28%, 61%;
+  --vera-color-contractors: hsla(var(--vera-color-contractors-hsl), 1);
   --vera-color-tip-hsl: 175, 84%, 32%;
   --vera-color-tip: hsla(var(--vera-color-tip-hsl), 1);
   --vera-color-harvest-orange-hsl: 22, 100%, 49%;
@@ -1551,6 +1557,7 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--vera-space-sm); margin-top: var(--vera-space-sm); }
 .goal-keys, .goal-key { display: inline-flex; align-items: center; gap: var(--vera-space-xs); }
 .goal-keys { gap: var(--vera-space-md); margin-left: auto; }
+.pay-dot { display: inline-block; width: var(--vera-space-sm); height: var(--vera-space-sm); margin-right: var(--vera-space-sm); border-radius: var(--vera-radius-full); }
 .goal-dot { width: var(--vera-space-sm); height: var(--vera-space-sm); border-radius: var(--vera-radius-full); }
 /* Company goals on Time → Goals (issues 5796, 5825). */
 .company-goal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vera-space-lg); }
@@ -1605,10 +1612,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-pick input:focus-visible + .goal-choice { outline: 2px solid var(--vera-color-brand); outline-offset: 2px; }
 
 .eq-wrap { container-type: inline-size; }
-.eq-walk { background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-border); border-bottom: 0; --highlight-border-color: var(--vera-color-plum); border-radius: var(--vera-radius-lg); overflow: hidden; }
+.eq-walk { background: var(--vera-color-surface); border: var(--vera-border-width-default) solid var(--vera-color-border); border-bottom: 0; --highlight-border-color: var(--vera-color-plum); border-radius: var(--vera-radius-lg); }
 .highlight-border { box-shadow: inset 0 calc(-1 * var(--vera-border-width-accent)) 0 var(--highlight-border-color, var(--vera-color-brand)); }
-/* The bottom panel would cover the card's edge, so it draws it too. */
-.eq-walk > .eq-note:last-child { box-shadow: inset 0 calc(-1 * var(--vera-border-width-accent)) 0 var(--highlight-border-color, var(--vera-color-brand)); border-radius: 0 0 var(--vera-radius-lg) var(--vera-radius-lg); }
 .eq-step, .eq-result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--vera-space-xl) minmax(0, 1fr) var(--vera-space-xl) minmax(0, 1fr); align-items: start; }
 .eq-step { padding: var(--vera-space-lg) var(--vera-space-lg) var(--vera-space-md); }
 .eq-result { margin: 0 var(--vera-space-lg); padding: var(--vera-space-md) 0 var(--vera-space-lg); border-top: var(--vera-border-width-default) solid var(--vera-color-border); }
@@ -1616,13 +1621,10 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .eq-title { font-weight: var(--vera-font-weight-semibold); }
 .eq-term { display: flex; flex-direction: column; min-width: 0; }
 .eq-value { font-size: var(--vera-font-size-xl); font-weight: var(--vera-font-weight-semibold); }
+.eq-tipped { white-space: nowrap; }
+.eq-tipped .info-tip { vertical-align: middle; white-space: normal; }
 .eq-caption { font-size: var(--vera-font-size-sm); color: var(--vera-color-text-muted); }
 .eq-op { text-align: center; font-size: var(--vera-font-size-xl); color: var(--vera-color-text-muted); }
-.eq-note { padding: var(--vera-space-lg); border-top: var(--vera-border-width-default) solid var(--vera-color-border); }
-.eq-walk-gap .eq-note { background: var(--vera-color-warning-50); }
-.eq-walk-comfort .eq-note { background: var(--vera-color-success-50); }
-.eq-note p { display: inline; margin: 0; }
-.eq-note strong { font-weight: var(--vera-font-weight-semibold); }
 @container (max-width: 38rem) {
   .eq-walk { display: grid; grid-template-columns: var(--vera-space-lg) var(--vera-space-xl) max-content minmax(0, 1fr) var(--vera-space-lg); }
   .eq-step, .eq-result { grid-template-columns: subgrid; align-items: baseline; row-gap: var(--vera-space-xs); margin: 0; }
@@ -1637,11 +1639,6 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
   .eq-step .eq-op { grid-column: 2; text-align: left; font-size: var(--vera-font-size-md); }
   .eq-result .eq-value { grid-column: 2; }
   .eq-result .eq-caption { grid-column: 3; }
-  .eq-note { grid-column: 1 / -1; line-height: var(--vera-line-height-relaxed); }
-  .eq-note p { display: block; }
-  .eq-note p + p { margin-top: var(--vera-space-sm); }
-  .eq-note p:first-child { font-weight: var(--vera-font-weight-medium); }
-  .eq-note strong { font-weight: inherit; }
 }
 
 /* The name lines up with its icon (issue 6058): its capitals with the top, the line under it with the bottom. */
@@ -1697,6 +1694,10 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 /* The reason sits beside the name, so the list's rows keep one height. */
 @media (min-width: 1280px) { .table-scroll > table.goal-who-table th:first-child { width: 51%; } .table-scroll > table.goal-who-table th.num:nth-child(2) { width: 30%; } .table-scroll > table.goal-who-table th.num:last-child { width: 19%; } }
 .goal-unsaved { font-size: var(--vera-font-size-sm); }
+.goal-form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vera-space-sm) var(--vera-space-md); margin-bottom: var(--vera-space-lg); }
+.goal-form-head .goal-name-cell { min-width: 0; }
+.goal-form-head .goal-h { margin: 0; overflow-wrap: anywhere; }
+.goal-form-head .goal-unsaved { margin: 0; white-space: nowrap; }
 /* The chosen target's LER band, under its dropdown (issue 6464). */
 .goal-band { display: flex; align-items: baseline; gap: var(--vera-space-sm); margin: var(--vera-space-xs) 0 0; font-size: var(--vera-font-size-sm); }
 .goal-band[hidden] { display: none; }
@@ -1704,10 +1705,16 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-line { width: var(--vera-space-md); border-top-width: var(--vera-border-width-chart); border-top-style: solid; }
 .goal-line-dotted { border-top-style: dotted; }
 .goal-money-row { margin-bottom: var(--vera-space-md); }
-.goal-money-label { display: flex; justify-content: space-between; gap: var(--vera-space-md); font-size: var(--vera-font-size-sm); margin-bottom: var(--vera-space-xs); }
-.goal-money-bar { display: flex; gap: var(--vera-space-xs); height: var(--vera-space-lg); }
+/* The amount ends where the gross profit line does; short bars keep both words. */
+.goal-money-label { display: flex; justify-content: space-between; min-width: max-content; gap: var(--vera-space-md); font-size: var(--vera-font-size-sm); margin-bottom: var(--vera-space-xs); }
+.goal-money-bar { display: flex; align-items: flex-end; gap: var(--vera-space-xs); --step: var(--vera-space-2xs); }
+.goal-money-line { height: var(--vera-space-xs); margin-top: var(--vera-space-xs); border-radius: var(--vera-radius-full); background: var(--vera-color-gross-profit); }
 .goal-money-part { min-width: var(--vera-space-xs); flex-shrink: 0; }
-.goal-money-profit { flex-shrink: 1; }
+.goal-money-salaries { height: calc(12 * var(--step)); }
+.goal-money-contractors { height: calc(11 * var(--step)); }
+.goal-money-opex { height: calc(10 * var(--step)); }
+.goal-money-bonuses { height: calc(9 * var(--step)); }
+.goal-money-profit { flex-shrink: 1; height: calc(8 * var(--step)); }
 .goal-money-table .goal-dot { display: inline-block; margin-right: var(--vera-space-sm); }
 .goal-money-tipped { white-space: nowrap; }
 .goal-money-table .num, .goal-who-table .num { text-align: right; }
