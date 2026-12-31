@@ -1693,9 +1693,6 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 #goal-levels { margin: 0; }
 #goal-levels:empty { display: none; }
 .goal-who-table .goal-who-none td { color: var(--vera-color-text-muted); }
-.goal-why { font-size: var(--vera-font-size-xs); }
-/* The reason sits beside the name, so the list's rows keep one height. */
-@media (min-width: 1280px) { .table-scroll > table.goal-who-table th:first-child { width: 51%; } .table-scroll > table.goal-who-table th.num:nth-child(2) { width: 30%; } .table-scroll > table.goal-who-table th.num:last-child { width: 19%; } }
 .goal-unsaved { font-size: var(--vera-font-size-sm); }
 .goal-form-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vera-space-sm) var(--vera-space-md); margin-bottom: var(--vera-space-lg); }
 .goal-form-head .goal-name-cell { min-width: 0; }
@@ -1735,6 +1732,12 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-who-table th.num { width: 30%; }
 .table-scroll table.goal-money-table td:first-child, .table-scroll table.goal-who-table td:first-child { white-space: normal; overflow-wrap: anywhere; }
 @media (min-width: 768px) { .goal-who-table th:first-child { width: 40%; } .goal-who-table th.num { width: 30%; } }
+/* The bonus list counts the people it pays in a column of its own (issue 6489). */
+.goal-who-table.goal-who-counted th:first-child { width: 12%; }
+.goal-who-table.goal-who-counted th.num { width: 32%; }
+.goal-who-table.goal-who-counted th.num:last-child { width: 25%; }
+.table-scroll table.goal-who-counted td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 768px) { .goal-who-table.goal-who-counted th:first-child { width: 7%; } .goal-who-table.goal-who-counted th.num { width: 28%; } .goal-who-table.goal-who-counted th.num:last-child { width: 19%; } }
 .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1200; align-items:flex-start; justify-content:center; padding:4rem 1rem; overflow-y:auto; }
 .modal-overlay.open { display:flex; }
 .modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; box-shadow:var(--vera-shadow-modal); }
