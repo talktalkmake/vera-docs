@@ -636,6 +636,7 @@ summary {
   --vera-layout-breakpoint-wide-min: 1280px;
   --vera-layout-money-squares-size: 16px;
   --vera-layout-fin-compare-name-col-width: 10rem;
+  --vera-layout-company-pnl-name-min-width: 13rem;
   --vera-layout-fin-compare-name-col-width-phone: 8rem;
   --vera-layout-breakpoint-capacity-names-min: 1280px;
   --vera-layout-breakpoint-capacity-names-max: 1535px;
@@ -1131,6 +1132,8 @@ select { max-width: 100%; }
 }
 /* The company P&L pins its names while the months scroll (issue 6506). A section
    heading spans the table, so only its words are pinned. */
+/* Every period since the first (issue 6557) must not squeeze the names: about two lines at most. */
+.table-scroll table.company-pnl td:first-child { min-width: var(--vera-layout-company-pnl-name-min-width); }
 .table-scroll table.company-pnl th[scope="rowgroup"] { position: static; box-shadow: none; }
 .table-scroll table.company-pnl th[scope="rowgroup"] > span { position: sticky; left: var(--vera-layout-table-cell-padding-x); }
 @media (min-width: 768px) {
@@ -1778,6 +1781,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-money-label { display: flex; justify-content: space-between; min-width: max-content; gap: var(--vera-space-md); font-size: var(--vera-font-size-sm); margin-bottom: var(--vera-space-xs); }
 .goal-money-bar { display: flex; align-items: flex-end; gap: var(--vera-space-2xs); --step: var(--vera-space-2xs); }
 .goal-money-line { height: var(--vera-layout-goal-line); margin-top: var(--vera-space-2xs); background: var(--vera-color-gross-profit); }
+.goal-money-lines { display: flex; gap: var(--vera-space-2xs); }
+.goal-money-line.goal-money-short { background: var(--vera-color-danger); }
+.goal-money-amount { display: flex; gap: var(--vera-space-sm); }
 .goal-money-part { min-width: var(--vera-space-xs); flex-shrink: 0; }
 .goal-money-salaries { height: calc(12 * var(--step)); }
 .goal-money-contractors { height: calc(11 * var(--step)); }
@@ -2377,7 +2383,7 @@ Pay recorded on client projects: $183,600 (85% of that pay)."><div class="magnit
 </tr>
 </tbody>
 </table></div>
-<p style="color:var(--vera-color-text-muted);font-size:var(--vera-font-size-xs);margin-top:1rem">Each hour counts on the day it was worked. Project profit is revenue less the cost of recorded time and fixed fees. Contribution margin also takes off direct pay that wasn't recorded on a project. Pay here leaves out payroll taxes and benefits, which the cost of recorded time includes, so contribution margin can be the higher of the two. It leaves out management pay and overhead. Contribution-margin color (text and bar) bands the percentage: red below 25%, amber 25–40%, green 40% and up — deepest at the 60%+ target. The bar compares each month with the biggest one. Hover a contribution margin to see how it was worked out.</p>
+<p style="color:var(--vera-color-text-muted);font-size:var(--vera-font-size-xs);margin-top:1rem">Each hour counts on the day it was worked. Project profit is revenue less the cost of recorded time and fixed fees. Contribution margin also takes off direct pay that wasn't recorded on a project, goal bonuses, and any QuickBooks accounts counted as cost of goods sold, as on the Company P&amp;L. Pay here leaves out payroll taxes and benefits, which the cost of recorded time includes, so contribution margin can be the higher of the two. It leaves out management pay and overhead. Contribution-margin color (text and bar) bands the percentage: red below 25%, amber 25–40%, green 40% and up — deepest at the 60%+ target. The bar compares each month with the biggest one. Hover a contribution margin to see how it was worked out.</p>
 </div></div>
 <div class="rpt-panel" id="rpt-panel-estimates" style="display:none"><div class="card">
 <div class="card-head-row"><h2 style="font-size:var(--vera-font-size-md);font-weight:var(--vera-font-weight-semibold)">Estimates vs actuals</h2><div class="card-head-controls"><div style="display:inline-flex;border:1px solid var(--vera-color-brand);border-radius:var(--vera-radius-sm);overflow:hidden">

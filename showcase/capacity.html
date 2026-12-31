@@ -636,6 +636,7 @@ summary {
   --vera-layout-breakpoint-wide-min: 1280px;
   --vera-layout-money-squares-size: 16px;
   --vera-layout-fin-compare-name-col-width: 10rem;
+  --vera-layout-company-pnl-name-min-width: 13rem;
   --vera-layout-fin-compare-name-col-width-phone: 8rem;
   --vera-layout-breakpoint-capacity-names-min: 1280px;
   --vera-layout-breakpoint-capacity-names-max: 1535px;
@@ -1131,6 +1132,8 @@ select { max-width: 100%; }
 }
 /* The company P&L pins its names while the months scroll (issue 6506). A section
    heading spans the table, so only its words are pinned. */
+/* Every period since the first (issue 6557) must not squeeze the names: about two lines at most. */
+.table-scroll table.company-pnl td:first-child { min-width: var(--vera-layout-company-pnl-name-min-width); }
 .table-scroll table.company-pnl th[scope="rowgroup"] { position: static; box-shadow: none; }
 .table-scroll table.company-pnl th[scope="rowgroup"] > span { position: sticky; left: var(--vera-layout-table-cell-padding-x); }
 @media (min-width: 768px) {
@@ -1778,6 +1781,9 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-money-label { display: flex; justify-content: space-between; min-width: max-content; gap: var(--vera-space-md); font-size: var(--vera-font-size-sm); margin-bottom: var(--vera-space-xs); }
 .goal-money-bar { display: flex; align-items: flex-end; gap: var(--vera-space-2xs); --step: var(--vera-space-2xs); }
 .goal-money-line { height: var(--vera-layout-goal-line); margin-top: var(--vera-space-2xs); background: var(--vera-color-gross-profit); }
+.goal-money-lines { display: flex; gap: var(--vera-space-2xs); }
+.goal-money-line.goal-money-short { background: var(--vera-color-danger); }
+.goal-money-amount { display: flex; gap: var(--vera-space-sm); }
 .goal-money-part { min-width: var(--vera-space-xs); flex-shrink: 0; }
 .goal-money-salaries { height: calc(12 * var(--step)); }
 .goal-money-contractors { height: calc(11 * var(--step)); }
