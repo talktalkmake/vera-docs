@@ -807,6 +807,12 @@ tr:is([id^="alloc-"], [id^="outside-"]):target td { background: var(--vera-color
 .card-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); margin-bottom: var(--vera-space-md); }
 .card-head-row > h2, .card-head-row > h3 { margin: 0; border-top: 0; padding-top: 0; }
 .card-head-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vera-space-md); max-width: 100%; min-width: 0; }
+.range-control { display: flex; align-items: center; gap: var(--vera-space-sm); max-width: 100%; min-width: 0; }
+.range-control > select { min-width: 0; }
+.range-control > .btn-secondary { flex: none; margin: 0; }
+/* Its own block, so the toggle's scroll bar sits under the toggle and not under the range. */
+.range-length { max-width: 100%; min-width: 0; }
+@media (max-width: 767px) { .range-control { flex-wrap: wrap; } .range-control > select { order: -1; flex: 1 0 100%; } }
 .card-head-controls .chart-zoom-controls { margin-bottom: 0; }
 /* A button beside a card's heading doesn't push the heading down, so every card's heading starts at the same place (issue 6515). */
 .card-head-controls > .save-btn, .card-head-controls > .btn-primary, .card-head-controls > .btn-secondary { margin: calc(-1 * var(--vera-space-xs)) 0; }
@@ -2656,9 +2662,10 @@ function runScripts(region){
     if (a) clearTimeout(warmTimer);
   });
   // Issue 5388: the link used, or else the region (Back and Forward use none).
-  function refocus(region, href){
+  function refocus(region, href, fromId){
     var links = region.querySelectorAll('a[href]'), to = null;
     for (var i = 0; href && !to && i < links.length; i++) if (links[i].getAttribute('href') === href) to = links[i];
+    if (!to && fromId) { to = document.getElementById(fromId); if (to && !region.contains(to)) to = null; }
     if (!to) { region.setAttribute('tabindex', '-1'); to = region; }
     to.focus({ preventScroll: true });
   }
@@ -2711,7 +2718,7 @@ function runScripts(region){
           region.style.opacity = '';
           if (push) history.pushState({ inplace: id }, '', href);
           syncNavDots(doc);
-          if (moveFocus) refocus(region, used);
+          if (moveFocus) refocus(region, used, from && from.id);
           var status = document.getElementById('inplace-status');
           if (status) status.textContent = document.title;
         };
@@ -2735,6 +2742,15 @@ function runScripts(region){
     // Stamp the entry the reader is leaving, so Back has somewhere to swap to (issue 3618).
     if (!history.state || !history.state.inplace) history.replaceState({ inplace: region.id }, '', window.location.href);
     swapTo(href, region.id, true, a);
+  });
+  // A select whose option values are addresses swaps the same way (issue 6562).
+  document.addEventListener('change', function(e){
+    var s = e.target;
+    if (!s || !s.hasAttribute || !s.hasAttribute('data-inplace-select')) return;
+    var region = regionOf(s);
+    if (!region || !region.id) { window.location = s.value; return; }
+    if (!history.state || !history.state.inplace) history.replaceState({ inplace: region.id }, '', window.location.href);
+    swapTo(s.value, region.id, true, s);
   });
   // Back and Forward swap the entry's region the same way (issue 3618).
   window.addEventListener('popstate', function(e){

@@ -807,6 +807,12 @@ tr:is([id^="alloc-"], [id^="outside-"]):target td { background: var(--vera-color
 .card-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); margin-bottom: var(--vera-space-md); }
 .card-head-row > h2, .card-head-row > h3 { margin: 0; border-top: 0; padding-top: 0; }
 .card-head-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vera-space-md); max-width: 100%; min-width: 0; }
+.range-control { display: flex; align-items: center; gap: var(--vera-space-sm); max-width: 100%; min-width: 0; }
+.range-control > select { min-width: 0; }
+.range-control > .btn-secondary { flex: none; margin: 0; }
+/* Its own block, so the toggle's scroll bar sits under the toggle and not under the range. */
+.range-length { max-width: 100%; min-width: 0; }
+@media (max-width: 767px) { .range-control { flex-wrap: wrap; } .range-control > select { order: -1; flex: 1 0 100%; } }
 .card-head-controls .chart-zoom-controls { margin-bottom: 0; }
 /* A button beside a card's heading doesn't push the heading down, so every card's heading starts at the same place (issue 6515). */
 .card-head-controls > .save-btn, .card-head-controls > .btn-primary, .card-head-controls > .btn-secondary { margin: calc(-1 * var(--vera-space-xs)) 0; }
