@@ -1658,6 +1658,14 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 /* A goal's own page (issue 5819): the goal on the left, what it means on the right; one column on a narrow screen. */
 .goal-title { margin: var(--vera-space-sm) 0 var(--vera-space-xs); font-size: var(--vera-font-size-xl); }
 .goal-headline { display: block; }
+.goal-status { display: flex; align-items: center; gap: var(--vera-space-sm); text-align: right; }
+.goal-status p { margin: 0; }
+.goal-status .goal-icon .nav-icon { width: var(--vera-space-xl); height: var(--vera-space-xl); }
+.goal-status .goal-status-word { font-size: var(--vera-font-size-2xl); font-weight: var(--vera-font-weight-semibold); line-height: var(--vera-line-height-tight); color: var(--vera-color-danger-text); }
+.goal-status-above .goal-status-word { color: var(--vera-color-success-text); }
+.goal-status .goal-icon { background: var(--vera-color-danger); }
+.goal-status-above .goal-icon { background: var(--vera-color-success-700); }
+@media (max-width: 767px) { .goal-status { flex-direction: row-reverse; justify-content: flex-end; width: 100%; text-align: left; } }
 .goal-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--vera-space-md); margin-top: var(--vera-space-md); }
 /* The row carries the space under the back link, so the name adds none (issue 6058). */
 .goal-top .goal-title { margin-top: 0; }
