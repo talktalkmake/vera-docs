@@ -531,6 +531,7 @@ summary {
   --vera-layout-project-timeline-dot-size: 16px;
   --vera-layout-project-timeline-mark-height: 9px;
   --vera-layout-project-timeline-mark-height-small: 6px;
+  --vera-layout-goal-line: 6px;
   --vera-layout-legend-swatch-size: 10px;
   --vera-layout-legend-swatch-14: 14px;
   --vera-layout-legend-swatch-12: 12px;
@@ -1709,8 +1710,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .goal-money-row { margin-bottom: var(--vera-space-md); }
 /* The amount ends where the gross profit line does; short bars keep both words. */
 .goal-money-label { display: flex; justify-content: space-between; min-width: max-content; gap: var(--vera-space-md); font-size: var(--vera-font-size-sm); margin-bottom: var(--vera-space-xs); }
-.goal-money-bar { display: flex; align-items: flex-end; gap: var(--vera-space-xs); --step: var(--vera-space-2xs); }
-.goal-money-line { height: var(--vera-space-xs); margin-top: var(--vera-space-xs); border-radius: var(--vera-radius-full); background: var(--vera-color-gross-profit); }
+.goal-money-bar { display: flex; align-items: flex-end; gap: var(--vera-space-2xs); --step: var(--vera-space-2xs); }
+.goal-money-line { height: var(--vera-layout-goal-line); margin-top: var(--vera-space-2xs); background: var(--vera-color-gross-profit); }
 .goal-money-part { min-width: var(--vera-space-xs); flex-shrink: 0; }
 .goal-money-salaries { height: calc(12 * var(--step)); }
 .goal-money-contractors { height: calc(11 * var(--step)); }
