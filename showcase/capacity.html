@@ -1125,10 +1125,14 @@ select { max-width: 100%; }
 @media (min-width: 768px) and (max-width: 1439px) {
   .table-scroll table.direct-labor-table th, .table-scroll table.direct-labor-table td { padding-left: var(--vera-space-xs); padding-right: var(--vera-space-xs); }
 }
+/* Only a checkbox or radio and its words can be pressed, never the empty rest of the line (issue 6567). */
+:where(.form-group label:has(> input:is([type="checkbox"], [type="radio"]))) { width: fit-content; max-width: 100%; }
 /* The LER tree (issue 4628): row names wrap so both figures stay on a phone's screen. */
 .table-scroll > table.ler-tree { min-width: 0; width: 100%; }
 .table-scroll table.ler-tree th, .table-scroll table.ler-tree td:first-child { white-space: normal; }
 .table-scroll table.ler-tree td.ler-sub { padding-left: var(--vera-space-xl); }
+/* What a row means is a tip after its name (issue 6566), on the name's last word. */
+.ler-tree .info-tip { vertical-align: middle; white-space: normal; margin-left: var(--vera-space-sm); }
 /* On a phone the percentage goes under the amount, so both periods fit (issue 6438). */
 @media (max-width: 767px) {
   .ler-pct { display: block; font-weight: var(--vera-font-weight-normal); color: var(--vera-color-text-muted); }
@@ -2079,7 +2083,7 @@ button.tl-dot::after{content:'';position:absolute;inset:calc(-1 * var(--vera-spa
 
 .scenario-options{padding-left:var(--vera-space-lg)}
 .scenario-group:not(:has([name="group"]:checked)) .scenario-options{color:var(--vera-color-text-muted)}
-.scenario-row{display:flex;align-items:baseline;gap:var(--vera-space-xs);margin:var(--vera-space-xs) 0;font-size:var(--vera-font-size-sm)}
+.scenario-row{display:flex;width:fit-content;max-width:100%;align-items:baseline;gap:var(--vera-space-xs);margin:var(--vera-space-xs) 0;font-size:var(--vera-font-size-sm)}
 .scenario-row input{flex:none}
 
 .inv-pill { display: inline-flex; align-items: center; padding: 0 var(--vera-space-sm); border-radius: var(--vera-radius-pill); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: var(--vera-line-height-relaxed); text-transform: uppercase; white-space: nowrap; }
