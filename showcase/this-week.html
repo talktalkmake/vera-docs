@@ -794,7 +794,9 @@ details.disclosure[open] > summary .arrow { transform: rotate(90deg); }
 @media (min-width: 768px) {
   .chart-zoom-scroll[data-zoom-level="1"] { overflow: hidden; }
 }
-td { padding: var(--vera-layout-table-body-cell-padding-y) var(--vera-layout-table-body-cell-padding-x); border-bottom: 1px solid var(--vera-color-border-soft); font-size: var(--vera-font-size-sm); vertical-align: middle; }
+td { padding: var(--vera-layout-table-body-cell-padding-y) var(--vera-layout-table-body-cell-padding-x); border-bottom: 1px solid var(--vera-color-border-soft); font-size: var(--vera-font-size-xs); vertical-align: middle; }
+/* A field in a table looks like every other field (issue 6574). */
+:where(td) :is(input, select, textarea) { font-size: var(--vera-font-size-sm); }
 tr:last-child td { border-bottom: none; }
 td a { color: var(--vera-color-brand); text-decoration: none; }
 td a:hover { text-decoration: underline; }
@@ -897,7 +899,7 @@ a.lev-square, a.lev-square:hover { text-decoration: none; }
 .box h2 { margin: 0 0 1rem; }
 .box p { color: var(--vera-color-text-2); margin: 0 0 1.5rem; line-height: var(--vera-line-height-relaxed); }
 code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs) var(--vera-space-sm); border-radius: var(--vera-radius-sm); font-family: var(--vera-font-mono); }
-@media (max-width: 767px) { main { padding: var(--vera-space-lg) var(--vera-layout-page-padding-x-phone); } th { padding: var(--vera-layout-table-cell-padding-y-phone) var(--vera-layout-table-cell-padding-x-phone); } td { padding: var(--vera-layout-table-body-cell-padding-y) var(--vera-layout-table-cell-padding-x-phone); }
+@media (max-width: 767px) { main { padding: var(--vera-space-lg) var(--vera-layout-page-padding-x-phone); } th { padding: var(--vera-layout-table-cell-padding-y-phone) var(--vera-layout-table-cell-padding-x-phone); } td { padding: var(--vera-layout-table-body-cell-padding-y) var(--vera-layout-table-cell-padding-x-phone); } td { font-size: var(--vera-font-size-sm); }
   /* Phones (issue 2775): a label column beside its value leaves the value a
      sliver, so each label sits above its value instead. */
   dl, .dl-split { grid-template-columns: 1fr; gap: 0 }
@@ -1133,6 +1135,8 @@ select { max-width: 100%; }
 .table-scroll table.ler-tree td.ler-sub { padding-left: var(--vera-space-xl); }
 /* What a row means is a tip after its name (issue 6566), on the name's last word. */
 .ler-tree .info-tip { vertical-align: middle; white-space: normal; margin-left: var(--vera-space-sm); }
+/* A row with a tip or a pill is as tall as one without (issue 6574). */
+.ler-tree tbody td { height: calc(var(--vera-font-size-sm) * var(--vera-line-height-tight) + 2 * var(--vera-layout-table-body-cell-padding-y) + var(--vera-border-width-default)); }
 /* On a phone the percentage goes under the amount, so both periods fit (issue 6438). */
 @media (max-width: 767px) {
   .ler-pct { display: block; font-weight: var(--vera-font-weight-normal); color: var(--vera-color-text-muted); }
