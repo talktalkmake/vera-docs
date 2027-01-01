@@ -521,7 +521,9 @@ summary {
   --vera-icon-size: 16px;
   --vera-icon-size-sm: 0.875rem;
   --vera-icon-size-xs: 0.75rem;
+  --vera-layout-admin-page-max-width: 640px;
   --vera-layout-tap-min: 24px;
+  --vera-layout-filter-height: 30px;
   --vera-layout-contributions-pill-min-height-phone: 44px;
   --vera-layout-timeline-header-height: 20px;
   --vera-layout-timeline-rule-height: 1px;
@@ -799,6 +801,9 @@ td { padding: var(--vera-layout-table-body-cell-padding-y) var(--vera-layout-tab
 /* A field in a table looks like every other field (issue 6574). */
 :where(td) :is(input, select, textarea) { font-size: var(--vera-font-size-sm); }
 tr:last-child td { border-bottom: none; }
+/* A line beside every Actions column (issue 6640). The child selectors keep it off
+   a table nested in an opened row, and rows that run the full width have none. */
+table.action-line > :is(thead, tbody, tfoot) > tr > :last-child:not([colspan]) { box-shadow: inset 1px 0 0 var(--vera-color-border); }
 td a { color: var(--vera-color-brand); text-decoration: none; }
 td a:hover { text-decoration: underline; }
 /* The row "Show detail" in Needs you lands on (issue 6396). Card tab panels also have ids starting alloc-, so rows only. */
@@ -1480,6 +1485,11 @@ button, .cat-btn, .oauth-btn, a.btn-primary, a.btn-secondary, a.btn-secondary-da
 .cat-btn { font-size: var(--vera-font-size-xs); padding: 0.375rem 0.75rem; border: none; background: var(--vera-color-surface); color: var(--vera-color-brand); cursor: pointer; text-decoration: none; display: inline-block; }
 .cat-btn + .cat-btn { border-left: 1px solid var(--vera-color-brand); }
 .cat-btn.active { background: var(--vera-color-brand); color: var(--vera-color-on-brand); }
+/* One height for every control in a filter row (issue 6638): selects, text
+   filters and button groups line up. */
+.filter-control { box-sizing: border-box; height: var(--vera-layout-filter-height); font-size: var(--vera-font-size-sm); padding: 0 calc(var(--vera-space-sm) + var(--vera-space-2xs)); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-sm); }
+.filter-group { box-sizing: border-box; height: var(--vera-layout-filter-height); display: inline-flex; border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-sm); overflow: hidden; }
+.filter-group .cat-btn { display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
 .console-layout { display: flex; min-height: 100vh; }
 /* z-index 2: the sidebar is a stacking context (sticky, and view-transition-name since issue 3910), so it must sit above the content for its Switch workspace popover to draw over positioned content such as charts (issue 3983). */
 .console-sidebar { width: var(--vera-layout-nav-sidebar-width); flex-shrink: 0; background: transparent; border-right: none; display: flex; flex-direction: column; padding: 0 0 1rem; position: sticky; top: 0; z-index: 2; height: 100vh; overflow-y: auto; }
@@ -2292,19 +2302,19 @@ table.inbox-retros td a{white-space:nowrap}table.inbox-retros td:first-child a{w
 <div class="console-content"><main id="main" tabindex="-1"><h1 class="visually-hidden">Allocations</h1>
 <h2 style="font-size:var(--vera-font-size-md);font-weight:var(--vera-font-weight-semibold);margin:0 0 1rem">Allocations</h2>
 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;align-items:center">
-  <select id="person-filter" aria-label="Person" style="font-size:var(--vera-font-size-sm);padding:6px 10px;border:1px solid var(--vera-color-border);border-radius:var(--vera-radius-sm)"><option value="">All people</option><option value="elena cho">Elena Cho</option><option value="jordan wells">Jordan Wells</option><option value="marcus ade">Marcus Ade</option><option value="priya natarajan">Priya Natarajan</option><option value="ruth okafor">Ruth Okafor</option></select>
-  <select id="proj-status-filter" aria-label="Project status" style="font-size:var(--vera-font-size-sm);padding:6px 10px;border:1px solid var(--vera-color-border);border-radius:var(--vera-radius-sm)">
+  <select id="person-filter" aria-label="Person" class="filter-control"><option value="">All people</option><option value="elena cho">Elena Cho</option><option value="jordan wells">Jordan Wells</option><option value="marcus ade">Marcus Ade</option><option value="priya natarajan">Priya Natarajan</option><option value="ruth okafor">Ruth Okafor</option></select>
+  <select id="proj-status-filter" aria-label="Project status" class="filter-control">
     <option value="active" selected>Active projects</option>
     <option value="inactive">Inactive projects</option>
   </select>
-  <div id="usage-toggle" style="margin-left:auto;display:inline-flex;border:1px solid var(--vera-color-brand);border-radius:var(--vera-radius-sm);overflow:hidden">
+  <div id="usage-toggle" class="filter-group" style="margin-left:auto">
     <button type="button" class="cat-btn active" data-usage="">All</button>
     <button type="button" class="cat-btn" data-usage="under" title="On course"><span class="usage-dot" style="background:var(--vera-color-success-600)"></span></button>
     <button type="button" class="cat-btn" data-usage="near" title="Heading over"><span class="usage-dot" style="background:var(--vera-color-warning-600)"></span></button>
     <button type="button" class="cat-btn" data-usage="over" title="Over-allocated"><span class="usage-dot" style="background:var(--vera-color-danger-600)"></span></button>
   </div>
 </div>
-<div class="table-scroll"><table id="env-table">
+<div class="table-scroll"><table id="env-table" class="action-line">
 <thead><tr>
 <th data-sort-key="id" class="sortable" tabindex="0" aria-sort="none">ID <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="project" class="sortable" tabindex="0" aria-sort="none">Project <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
