@@ -522,6 +522,7 @@ summary {
   --vera-icon-size-sm: 0.875rem;
   --vera-icon-size-xs: 0.75rem;
   --vera-layout-tap-min: 24px;
+  --vera-layout-contributions-pill-min-height-phone: 44px;
   --vera-layout-timeline-header-height: 20px;
   --vera-layout-timeline-rule-height: 1px;
   --vera-layout-timeline-row-height: 40px;
@@ -1051,7 +1052,7 @@ table.pm-rows, .table-scroll table.pm-rows tbody td:first-child { overflow: visi
    shared <colgroup> keeps columns aligned across the stacked per-day tables. */
 .table-scroll > table.week-entries { min-width: max(100%, var(--vera-layout-entry-table-min-width)); table-layout: fixed; }
 .table-scroll table.week-entries th, .table-scroll table.week-entries td { white-space: normal; overflow-wrap: break-word; vertical-align: top; }
-.table-scroll table.week-entries tr[id] td:first-child { overflow-wrap: normal; white-space: nowrap; }
+.table-scroll table.week-entries tr[data-feed-row] td:first-child { overflow-wrap: normal; white-space: nowrap; }
 .table-scroll table.week-entries th { overflow-wrap: normal; }
 /* Task tables (/console/tasks, issue #2463): the two tables share one <colgroup> so every column lines up down the page. Same pattern
    as week-entries above; task names wrap instead of stretching the table. */
@@ -1096,6 +1097,9 @@ select { max-width: 100%; }
   #eva-panel-project table.eva-table th:first-child, #eva-panel-project table.eva-table td:first-child { width: var(--vera-layout-eva-table-name-min-width); max-width: var(--vera-layout-eva-table-name-min-width); }
   #eva-panel-project table.eva-table td:first-child { overflow-wrap: anywhere; }
 }
+/* One height for every retainer period row: time dated ahead sits beside the
+   hours, not under them (issue 6595). */
+.table-scroll table.periods-table td .muted { display: inline; margin-left: var(--vera-space-xs); }
 /* Liabilities (issue 4275): project, vendor and description wrap so the
    figures and actions stay on screen at desktop width. */
 .table-scroll > table.liab-table { min-width: 100%; }
@@ -1162,6 +1166,8 @@ select { max-width: 100%; }
 /* Project Managers detail tables (issue 2825): fixed columns so the Project
    column can't push Profit off the screen; long names wrap (.pm-project). */
 .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: var(--vera-layout-pm-table-min-width); }
+/* From 1280px they fit their box, which is a few pixels narrower than that (issue 6594). */
+@media (min-width: 1280px) { .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: 100%; } }
 table.pm-table { table-layout: fixed; }
 .table-scroll table.pm-table td { overflow: hidden; }
 /* On a phone Grade and LER sit beside the name; the rest is a swipe away. */
@@ -1215,6 +1221,7 @@ table.week-entries tr.calendar-event .notes-cell input { width: 100%; }
 table.week-entries tr.calendar-event select { width: 100%; max-width: 100%; box-sizing: border-box; }
 table.week-entries tr.calendar-event input { max-width: 100%; box-sizing: border-box; }
 table.week-entries td.entries-total-hours { font-weight: var(--vera-font-weight-semibold); }
+.entries-total-phone { display: none; }
 .week-total-table { margin-top: 0.75rem; }
 /* A table's add row (issue 3574, _tableAddRow): inputs fill their column. */
 tr.table-add-row td { vertical-align: middle; }
@@ -1230,6 +1237,17 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
   /* Tablets and phones: five fixed columns run into each other (issue 5994). */
   .table-scroll > table.env-table { min-width: max-content; table-layout: auto; }
   .table-scroll table.env-table th, .table-scroll table.env-table td { white-space: nowrap; }
+}
+@media (max-width: 767px) {
+  /* Phones: a name and the Hours wrap so both stay on screen, and the ID waits
+     on the allocation's own page (issue 6596). The two caps fit the card. */
+  .table-scroll table.env-table td:first-child { white-space: normal; max-width: 38vw; }
+  .table-scroll table.env-table.acc-table td:nth-child(3) { white-space: normal; max-width: 44vw; }
+  .table-scroll table.env-table.acc-table td:nth-child(3) .magnitude-cell-value { white-space: nowrap; }
+  /* Three-digit hours leave no room for the bar, so it drops under them. */
+  .table-scroll table.env-table.acc-table td:nth-child(3) .magnitude-cell-compact { flex-wrap: wrap; row-gap: 0; }
+  .table-scroll table.env-table.acc-table col { width: auto !important; }
+  .table-scroll table.env-table.acc-table tr > :nth-child(2) { display: none; }
 }
 /* The proposals list keeps its rows one height (issue 6512): the status date
    and link stay on the second line, and Value wraps to two lines at most. */
@@ -1262,6 +1280,15 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
   .proposals-list .pl-date, .proposals-list .pl-project { display: block; }
   .proposals-list .pl-dot { display: none; }
   .table-scroll table.week-entries td.notes-cell { white-space: normal; overflow-wrap: anywhere; min-width: var(--vera-layout-week-entries-note-min-width); max-width: var(--vera-layout-week-entries-note-max-width); }
+  /* Day and week totals (issue 6593): the label and its figure stay together
+     at the left however far the table is scrolled. The text takes no width, so
+     it never widens the ID column. */
+  /* clip, not hidden: a hidden table would keep the label from sticking. */
+  .table-scroll > table.week-entries { overflow: clip; }
+  .table-scroll table.week-entries tr.entries-total td:not(.entries-total-label) { display: none; }
+  .table-scroll table.week-entries td.entries-total-label { position: sticky; left: 0; text-align: left; background: var(--vera-color-surface); }
+  .entries-total-text { display: inline-block; width: 0; }
+  .entries-total-phone { display: inline; margin-left: var(--vera-space-sm); color: var(--vera-color-text); font-weight: var(--vera-font-weight-semibold); }
 }
 /* Wage-refresh proposals table: the Occupation, Current and Proposed columns
    are wide (long occupation titles; five dollar amounts each). Let those cells
@@ -1343,6 +1370,12 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
 .acc-table .acc-toggle, th .ladder-head, .home-brief .brief-show-more, .tap-text { display: inline-flex; align-items: center; min-height: var(--vera-layout-tap-min); min-width: var(--vera-layout-tap-min); }
 :where(label:has(> input[type="checkbox"])) { display: inline-block; min-height: var(--vera-layout-tap-min); min-width: var(--vera-layout-tap-min); }
 .contrib-pill > span, .unresolved-group h3 label { min-height: var(--vera-layout-tap-min); }
+/* The people buttons sit two to a row, a long name fading (issue 6597). The div
+   outweighs _CONTRIB_PILL_CSS, which a page adds later. */
+div.contrib-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: stretch; column-gap: var(--vera-space-xs); }
+div.contrib-pills > * { min-width: 0; }
+div.contrib-pills > * > span { flex: 1; min-width: 0; min-height: var(--vera-layout-contributions-pill-min-height-phone); }
+div.contrib-pills .contrib-pill-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; -webkit-mask-image: linear-gradient(to right, var(--vera-color-text) calc(100% - var(--vera-space-xl)), transparent); mask-image: linear-gradient(to right, var(--vera-color-text) calc(100% - var(--vera-space-xl)), transparent); }
 .unresolved-group h3 label, .tap-label { display: inline-flex; align-items: center; justify-content: center; }
 /* The advice's move link sits in a sentence, so its margins give the extra height back and the row keeps its own (issue 6398). */
 .advice-move .btn-link { min-height: var(--vera-layout-tap-min); margin-block: calc((1lh - var(--vera-layout-tap-min)) / 2); }
@@ -2252,7 +2285,7 @@ table.inbox-retros td a{white-space:nowrap}table.inbox-retros td:first-child a{w
 .wl-log input[type="date"]{width:8.75rem}
 .wl-log .wl-log-task{width:var(--vera-layout-week-line-task-select-width)}
 .wl-log .wl-log-hours{width:var(--vera-layout-week-line-time-select-width)}
-.wl-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--vera-space-md);flex-wrap:wrap;margin:0 0 .5rem}
+.wl-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--vera-space-md);flex-wrap:wrap;margin:0 0 var(--vera-space-lg)}
 .wl-head h2{font-size:var(--vera-font-size-md);font-weight:var(--vera-font-weight-semibold);margin:0;display:flex;align-items:baseline;gap:var(--vera-space-md)}
 .wl-head h2 .wl-pace{font-size:var(--vera-font-size-md);font-weight:var(--vera-font-weight-normal)}
 .wl-commitment.is-over strong{color:var(--vera-color-danger-text)}
