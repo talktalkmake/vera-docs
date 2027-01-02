@@ -544,7 +544,7 @@ summary {
   --vera-layout-pre-session-switch-box-width: 520px;
   --vera-layout-pre-session-signup-width: 34rem;
   --vera-layout-chart-min-width: 600px;
-  --vera-layout-calendar-duration-field-width: 44px;
+  --vera-layout-calendar-duration-field-width: 36px;
   --vera-layout-week-entries-note-min-width: 14rem;
   --vera-layout-week-entries-note-max-width: 18rem;
   --vera-layout-entry-table-min-width: 60rem;
@@ -557,6 +557,7 @@ summary {
   --vera-layout-visually-hidden-size: 1px;
   --vera-layout-color-swatch-size: 24px;
   --vera-layout-form-field-max-width: 480px;
+  --vera-layout-form-field-height: 30px;
   --vera-layout-form-textarea-min-height: 60px;
   --vera-layout-nav-sidebar-width: 200px;
   --vera-layout-nav-sidebar-width-open: 240px;
@@ -819,6 +820,9 @@ tr:is([id^="alloc-"], [id^="outside-"]):target td { background: var(--vera-color
 /* A card's title and its controls share one row (issue 5769); on a phone the controls wrap below. */
 .card-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); margin-bottom: var(--vera-space-md); }
 .card-head-row > h2, .card-head-row > h3 { margin: 0; border-top: 0; padding-top: 0; }
+/* Section headings that are level 2 for screen readers and keep their own look (issue 6732). */
+.inbox-section h2.inbox-head { font-size: var(--vera-font-size-md); font-weight: var(--vera-font-weight-semibold); margin: 0 0 var(--vera-space-sm); display: flex; align-items: center; gap: var(--vera-space-sm); }
+.card h2.forecast-scenario-head { font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-semibold); margin: 0 0 calc(var(--vera-space-xs) + var(--vera-space-2xs)); color: var(--vera-color-text-2); }
 /* Previous, the dates and Next (issue 6668). In a card's heading row the
    heading's own styles lay it out above 767px. */
 .pager-row:not(.card-head-controls) { display: flex; align-items: center; gap: var(--vera-space-lg); margin-bottom: var(--vera-space-lg); flex-wrap: wrap; }
@@ -998,6 +1002,13 @@ code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs)
 .card-row { display: flex; gap: var(--vera-space-md); overflow-x: auto; padding-bottom: var(--vera-space-xs); }
 .card-row > * { flex: 0 0 min(21.5rem, 82%); min-width: 0; box-sizing: border-box; }
 .card-row.has-more { -webkit-mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); }
+/* A row of tabs that never wraps (issue 6731): it scrolls sideways, with the
+   card row's fade while there is more to the right (_TAB_FADE_SCRIPT). */
+div.tab-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+div.tab-scroll::-webkit-scrollbar { display: none; }
+div.tab-scroll > button { flex: 0 0 auto; white-space: nowrap; }
+div.tab-scroll > button:focus-visible { outline-offset: calc(-1 * var(--vera-border-width-emphasis)); }
+div.tab-scroll.has-more { -webkit-mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); }
 /* A table that fits on a desktop but may be wider than a phone or a tablet beside
    the sidebar (issue 2775): it scrolls inside its own box there, and keeps its
    ordinary wrapping layout everywhere it fits. */
@@ -1253,10 +1264,12 @@ table.week-entries td.entries-total-label { color: var(--vera-color-text-muted);
 table.week-entries tr.calendar-event td { background: var(--vera-color-warning-50); }
 /* layout/calendar/event-icon-size (Figma, 24); raw until #2570 */
 table.week-entries tr.calendar-event img { vertical-align: middle; }
-table.week-entries .calendar-duration { display: inline-flex; align-items: center; gap: var(--vera-space-sm); white-space: nowrap; }
-table.week-entries .calendar-duration label { display: inline-flex; align-items: center; gap: var(--vera-space-xs); margin: 0; font-weight: var(--vera-font-weight-normal); }
+table.week-entries .calendar-duration { display: inline-flex; align-items: center; gap: var(--vera-space-xs); white-space: nowrap; }
+table.week-entries .calendar-duration label { display: inline-flex; align-items: center; gap: var(--vera-space-2xs); margin: 0; font-weight: var(--vera-font-weight-normal); }
 /* layout/calendar/duration-field-width (Figma); raw until #2570 */
-table.week-entries .calendar-duration input { width: var(--vera-layout-calendar-duration-field-width); text-align: right; }
+/* No arrows on these two boxes: they take the room two digits need (issue 6703). */
+table.week-entries .calendar-duration input { width: var(--vera-layout-calendar-duration-field-width); text-align: right; appearance: textfield; -moz-appearance: textfield; }
+table.week-entries .calendar-duration input::-webkit-inner-spin-button, table.week-entries .calendar-duration input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 table.week-entries tr.calendar-event .notes-cell input { width: 100%; }
 table.week-entries tr.calendar-event select { width: 100%; max-width: 100%; box-sizing: border-box; }
 table.week-entries tr.calendar-event input { max-width: 100%; box-sizing: border-box; }
@@ -1425,6 +1438,8 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
 }
 .usage-dot { display: inline-block; width: var(--vera-layout-usage-dot-size); height: var(--vera-layout-usage-dot-size); border-radius: var(--vera-radius-full); margin-right: 6px; vertical-align: middle; }
 .usage-dot.contrib-range-dot { margin: 0 0 0 var(--vera-space-xs); }
+/* The share beside a person's hours: never under the 11px floor (issue 6729). */
+.contrib-share { font-size: var(--vera-font-size-2xs); }
 .contrib-range-key { margin-top: var(--vera-space-sm); }
 /* The first Tab on a page: off screen until it has focus (issue 6203). */
 .skip-link { position: absolute; left: var(--vera-space-md); top: var(--vera-space-md); transform: translateY(-300%); z-index: 1001; padding: var(--vera-space-sm) var(--vera-space-md); background: var(--vera-color-surface); color: var(--vera-color-brand); border-radius: var(--vera-radius-sm); }
@@ -1499,6 +1514,9 @@ td .save-btn, td .btn-primary, td .btn-secondary, td .btn-secondary-danger, td b
 /* Inside the time log card, inputs fill the card width so every field's right edge aligns. */
 .log-card .form-group input, .log-card .form-group select, .log-card .form-group textarea { max-width: none; }
 .form-actions { padding-top: 0.5rem; }
+.modal-box [data-save-all-row] { display: none; }
+.save-together-on .modal-box [data-save-all-row] { display: flex; }
+.save-together-on .modal-box [data-own-save] { display: none; }
 /* A lone save button in a modal sits bottom-right. */
 .modal-box .form-actions { display: flex; justify-content: flex-end; }
 .btn-primary { font-size: var(--vera-font-size-xs); padding: var(--vera-layout-button-padding-y) var(--vera-space-md); border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-full); background: var(--vera-color-brand); color: var(--vera-color-on-brand); cursor: pointer; }
@@ -1551,6 +1569,10 @@ button, .cat-btn, .oauth-btn, a.btn-primary, a.btn-secondary, a.btn-secondary-da
 .filter-control { box-sizing: border-box; height: var(--vera-layout-filter-height); font-size: var(--vera-font-size-sm); padding: 0 calc(var(--vera-space-sm) + var(--vera-space-2xs)); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-sm); }
 .filter-group { box-sizing: border-box; height: var(--vera-layout-filter-height); display: inline-flex; border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-sm); overflow: hidden; }
 .filter-group .cat-btn { display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+/* Controls that share a row share a height (issue 6726): one-line form fields,
+   a task link's Remove button and Clear filters. */
+.form-group input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), .form-group select:not([multiple]), .task-link-row .btn-secondary { box-sizing: border-box; height: var(--vera-layout-form-field-height); }
+#clear-filters { box-sizing: border-box; height: var(--vera-layout-filter-height); }
 .filter-group.x-scroll { overflow-x: auto; }
 .console-layout { display: flex; min-height: 100vh; }
 /* z-index 2: the sidebar is a stacking context (sticky, and view-transition-name since issue 3910), so it must sit above the content for its Switch workspace popover to draw over positioned content such as charts (issue 3983). */
@@ -1936,7 +1958,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 @media (min-width: 768px) { .goal-who-table.goal-who-counted th:first-child { width: 7%; } .goal-who-table.goal-who-counted th.num { width: 28%; } .goal-who-table.goal-who-counted th.num:last-child { width: 19%; } }
 .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1200; align-items:flex-start; justify-content:center; padding:4rem 1rem; overflow-y:auto; }
 .modal-overlay.open { display:flex; }
-.modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; box-shadow:var(--vera-shadow-modal); }
+/* A window drawn inside a table cell must not take the cell's nowrap (issue 6717). */
+.modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; white-space:normal; box-shadow:var(--vera-shadow-modal); }
 .modal-head { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem; border-bottom:1px solid #eee; }
 .modal-head h3 { margin:0; font-size:var(--vera-font-size-md); font-weight:var(--vera-font-weight-semibold); }
 .modal-close { background:none; border:none; font-size:var(--vera-font-size-2xl); line-height:var(--vera-line-height-none); cursor:pointer; color:var(--vera-color-text-muted); padding:0 0.25rem; }
@@ -1944,10 +1967,12 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .modal-body { padding:1.25rem; }
 .save-btn-danger { background:var(--vera-color-danger); border-color:var(--vera-color-danger); }
 .save-btn-danger:hover { background:var(--vera-color-danger-hover); border-color:var(--vera-color-danger-hover); }
-/* Edit-modal footer (#1230): primary Save on the left, destructive action on
-   the right, so a row never needs to show two buttons. */
+/* Edit-window footer (#1230, issue 6718): Save on the right, the red action on
+   the left. row-reverse, so the markup holds Save first and Tab reaches it first. */
 .modal-actions-split { display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:1rem; padding-top:0.75rem; }
 .modal-actions-split form { display:inline; margin:0; }
+/* Both buttons are one height, whatever their classes or the cell around the window (issue 6718). */
+.modal-actions-split button { margin:0; padding:var(--vera-layout-button-padding-y) var(--vera-space-md); }
 .modal-status-action { margin-top:1rem; padding-top:0.75rem; border-top:1px solid #eee; }
 .modal-status-action form { margin:0; }
 /* Shared segmented magnitude cell (#1882) — small in-cell bars are ticked,
@@ -2243,6 +2268,7 @@ button.tl-dot::after{content:'';position:absolute;inset:calc(-1 * var(--vera-spa
 .aging-pill { display: inline-flex; align-items: center; padding: 0 var(--vera-space-sm); border-radius: var(--vera-radius-pill); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: var(--vera-line-height-relaxed); text-transform: uppercase; white-space: nowrap; background: var(--bucket-fill); color: var(--bucket-text); box-shadow: inset 0 0 0 var(--vera-border-width-default) var(--bucket-border); }
 .days-late { margin-left: var(--vera-space-xs); }
 
+.print-only { display: none; }
 /* The capacity check's paper copy (issue 5953). */
 .capacity-print { display: none; }
 /* Between 1280px and 1535px a long name is cut on Capacity, so six weeks fit without scrolling sideways (issue 6400). The name stays whole in the page. */
@@ -2269,6 +2295,11 @@ button.tl-dot::after{content:'';position:absolute;inset:calc(-1 * var(--vera-spa
   /* The turned arrow stays on its own row (issue 6415): the rule above unpins every cell. */
   .table-scroll td.col-member, .table-scroll tr.acc-member > td:first-child { position: relative !important; }
   .no-print { display: none !important; }
+  /* Controls nobody can press on paper (issue 6723). Where the page doesn't
+     say a toggle's choice in words, a .print-only line does. */
+  .filter-group, .filter-control, .link-toggle, .range-control, .sort-caret, :has(> a.cat-btn, > button.cat-btn) { display: none !important; }
+  span.print-only { display: inline !important; }
+  p.print-only { display: block !important; }
   /* The capacity grid stacks each week's hours over its percentage, so six weeks fit (issue 5862). */
   table:has(.vera-heatmap-row) :is(th, td) { padding: var(--vera-space-2xs) var(--vera-space-xs) !important; font-size: var(--vera-font-size-3xs) !important; white-space: normal !important; }
   .vera-heatmap-split { flex-direction: column !important; align-items: flex-end !important; gap: var(--vera-space-2xs) !important; }
@@ -2393,6 +2424,9 @@ table.inbox-retros td a{white-space:nowrap}table.inbox-retros td:first-child a{w
 <div id="projects-view" data-inplace-region><style>
 .home-brief { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; margin-bottom:1.25rem; }
 .home-brief .brief-tile { margin:0; display:flex; flex-direction:column; }
+/* Narrower, so three tabs usually fit the card at 1280px (issue 6731). */
+.home-brief .card-tabs { gap:var(--vera-space-2xs); }
+.home-brief .card-tab { padding-inline:var(--vera-space-xs); }
 .home-brief .brief-kicker { font-size:var(--vera-font-size-2xs); text-transform:uppercase; letter-spacing:var(--vera-letter-spacing-wide); color:var(--vera-color-text-muted); margin:0 0 0.375rem; }
 .home-brief .brief-lead, .inplay .brief-lead { font-size:var(--vera-font-size-xl); font-weight:var(--vera-font-weight-semibold); margin:0 0 0.5rem; line-height:var(--vera-line-height-tight); }
 .home-brief .brief-list { list-style:none; padding:0; margin:0 0 0.75rem; font-size:var(--vera-font-size-sm); }
@@ -2415,6 +2449,17 @@ table.inbox-retros td a{white-space:nowrap}table.inbox-retros td:first-child a{w
 .home-brief .brief-fade { -webkit-mask-image:linear-gradient(to bottom,#000,transparent); mask-image:linear-gradient(to bottom,#000,transparent); }
 .home-brief .brief-foot { margin-top:auto; display:flex; align-items:center; gap:var(--vera-space-md); }
 .home-brief .brief-show-more { border:0; background:none; padding:0; font:inherit; font-size:var(--vera-font-size-sm); color:var(--vera-color-brand); cursor:pointer; text-transform:none; letter-spacing:var(--vera-letter-spacing-normal); text-indent:0; }
+.home-brief .brief-chosen { display:none; }
+/* On paper (issue 6724) nobody can press Show more or a tab: every row of the
+   chosen tab prints, unfaded and uncut, with the tab named in words. */
+@media print {
+.home-brief { grid-template-columns:1fr; }
+.home-brief .card-tabs { display:none; }
+.home-brief .brief-fade, .home-brief .brief-list .brief-name.is-clipped { -webkit-mask-image:none; mask-image:none; }
+.home-brief .brief-list .brief-name { white-space:normal; overflow:visible; }
+.home-brief .brief-row.brief-waiting[hidden] { display:flex; }
+.home-brief .brief-chosen { display:block; margin:0 0 var(--vera-space-sm); }
+}
 </style><style>
 .card-tabs { display:flex; flex-wrap:wrap; gap:var(--vera-space-xs); margin:0 0 var(--vera-space-md); }
 .card-tab { display:inline-flex; align-items:center; gap:var(--vera-space-xs); padding:var(--vera-space-sm); border:0; border-radius:var(--vera-radius-sm) var(--vera-radius-sm) 0 0; background:transparent; color:var(--vera-color-text-2); font:inherit; font-size:var(--vera-font-size-xs); font-weight:var(--vera-font-weight-medium); cursor:pointer; text-transform:none; letter-spacing:var(--vera-letter-spacing-normal); text-indent:0; }
@@ -2430,25 +2475,25 @@ table.inbox-retros td a{white-space:nowrap}table.inbox-retros td:first-child a{w
 .count-pill.tone-brand { color:var(--vera-color-brand); }
 .count-pill.tone-muted { color:var(--vera-color-text-2); }
 </style><div class="home-brief" aria-label="This week at a glance"><section class="card brief-tile" id="brief-money"><p class="brief-kicker">Money</p>
-  <p class="brief-lead">$128,400 <span style="font-size:var(--vera-font-size-sm);font-weight:var(--vera-font-weight-normal);color:var(--vera-color-text-muted)">earned in May</span></p>
+  <p class="brief-lead">$112,000 <span style="font-size:var(--vera-font-size-sm);font-weight:var(--vera-font-weight-normal);color:var(--vera-color-text-muted)">earned in May</span></p>
   <div class="brief-rows">
-    <div class="brief-row"><span>Contribution margin</span><span class="brief-leader" aria-hidden="true"></span><strong>$71,200</strong></div>
-    <div class="brief-row"><span>Cost</span><span class="brief-leader" aria-hidden="true"></span><strong>$24,100</strong></div>
-    <div class="brief-row"><span>Project profit</span><span class="brief-leader" aria-hidden="true"></span><strong>$104,300</strong></div>
-    <div class="brief-row"><span>Project LER</span><span class="brief-leader" aria-hidden="true"></span><span class="ler-pill" style="background:var(--vera-color-success-400);color:var(--vera-color-success-900)">5.33x</span></div>
+    <div class="brief-row"><span>Contribution margin</span><span class="brief-leader" aria-hidden="true"></span><strong>$66,000</strong></div>
+    <div class="brief-row"><span>Cost</span><span class="brief-leader" aria-hidden="true"></span><strong>$23,200</strong></div>
+    <div class="brief-row"><span>Project profit</span><span class="brief-leader" aria-hidden="true"></span><strong>$88,800</strong></div>
+    <div class="brief-row"><span>Project LER</span><span class="brief-leader" aria-hidden="true"></span><span class="ler-pill" style="background:var(--vera-color-success-400);color:var(--vera-color-success-900)">5.19x</span></div>
   </div>
-  <p class="brief-note" style="margin:0 0 0.75rem;font-size:var(--vera-font-size-sm)">June so far: $61,200 earned · Project LER <span class="ler-pill" style="background:var(--vera-color-success-200);color:var(--vera-color-success-900)">4.40x</span></p>
+  <p class="brief-note" style="margin:0 0 0.75rem;font-size:var(--vera-font-size-sm)">June so far: $58,000 earned · Project LER <span class="ler-pill" style="background:var(--vera-color-success-200);color:var(--vera-color-success-900)">4.53x</span></p>
   <div class="brief-foot"><a class="brief-more" href="#">Open Money →</a></div>
 </section>
 <section class="card brief-tile" id="brief-projects" data-tabs><p class="brief-kicker">Projects</p>
   <p class="brief-lead">1 needs attention</p>
-  <div class="card-tabs" role="tablist"><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="setup" aria-selected="false"><span class="count-pill count-pill-text tone-danger">0</span>Need setup</button><button type="button" role="tab" tabindex="0" class="card-tab" data-tab="off" aria-selected="true"><span class="count-pill count-pill-text tone-danger">1</span>Off course</button><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="on" aria-selected="false"><span class="count-pill count-pill-text tone-success">3</span>On course</button></div><ul class="brief-list"><li class="brief-row" data-tab="off" data-i="0"><a class="brief-name" href="#" title="Solace Financial — Q3 Content Sprint">Solace Financial — Q3 Content Sprint</a><span class="brief-leader" aria-hidden="true"></span><span class="brief-note">18% of its hours behind</span></li></ul>
+  <div class="card-tabs tab-scroll" role="tablist"><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="setup" aria-selected="false"><span class="count-pill count-pill-text tone-danger">0</span>Need setup</button><button type="button" role="tab" tabindex="0" class="card-tab" data-tab="off" aria-selected="true"><span class="count-pill count-pill-text tone-danger">1</span>Off course</button><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="on" aria-selected="false"><span class="count-pill count-pill-text tone-success">3</span>On course</button></div><p class="brief-chosen"><span>1</span> off course</p><ul class="brief-list"><li class="brief-row" data-tab="off" data-i="0"><a class="brief-name" href="#" title="Solace Financial — Q3 Content Sprint">Solace Financial — Q3 Content Sprint</a><span class="brief-leader" aria-hidden="true"></span><span class="brief-note">18% of its hours behind</span></li></ul>
   <div class="brief-foot"><button type="button" class="brief-show-more" hidden>Show more</button></div>
 </section>
 <section class="card brief-tile" id="brief-people" data-tabs><p class="brief-kicker">People this week</p>
   <p class="brief-lead">3 need attention</p>
   <p class="muted brief-share"><span aria-hidden="true">% of each person’s hours this week</span><span class="visually-hidden">Percentages are of each person’s hours this week</span></p>
-  <div class="card-tabs" role="tablist"><button type="button" role="tab" tabindex="0" class="card-tab" data-tab="over" aria-selected="true"><span class="count-pill count-pill-text tone-danger">1</span>Over</button><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="ideal" aria-selected="false"><span class="count-pill count-pill-text tone-success">4</span>Optimal</button><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="under" aria-selected="false"><span class="count-pill count-pill-text tone-danger">2</span>Under</button></div><ul class="brief-list"><li class="brief-row" data-tab="over" data-i="0"><span class="brief-dot" style="background:var(--vera-color-success-300)" aria-hidden="true"></span><a class="brief-name" href="#" title="Jordan Wells">Jordan Wells</a><span class="brief-leader" aria-hidden="true"></span><span class="brief-note"><span title="112% of the hours they have this week">Over capacity, 112%</span></span></li></ul>
+  <div class="card-tabs tab-scroll" role="tablist"><button type="button" role="tab" tabindex="0" class="card-tab" data-tab="over" aria-selected="true"><span class="count-pill count-pill-text tone-danger">1</span>Over</button><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="ideal" aria-selected="false"><span class="count-pill count-pill-text tone-success">2</span>Optimal</button><button type="button" role="tab" tabindex="-1" class="card-tab" data-tab="under" aria-selected="false"><span class="count-pill count-pill-text tone-danger">2</span>Under</button></div><p class="brief-chosen"><span>1</span> over</p><ul class="brief-list"><li class="brief-row" data-tab="over" data-i="0"><span class="brief-dot" style="background:var(--vera-color-success-300)" aria-hidden="true"></span><a class="brief-name" href="#" title="Jordan Wells">Jordan Wells</a><span class="brief-leader" aria-hidden="true"></span><span class="brief-note"><span title="105% of the hours they have this week">Over capacity, 105%</span></span></li></ul>
   <div class="brief-foot"><button type="button" class="brief-show-more" hidden>Show more</button><a class="brief-more" href="#">Open Capacity →</a></div>
 </section></div>
 <script>(function(){var c=document.querySelector('.home-brief');if(!c)return;
@@ -2465,9 +2510,10 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
       var n = 0
       for (var i = 0; i < rows.length; i++) {
         var r = rows[i], mine = r.getAttribute('data-tab') === key
-        if (!mine) { r.hidden = true; continue }
+        if (!mine) { r.hidden = true; r.classList.remove('brief-waiting'); continue }
         r.hidden = !all && n >= 4
         r.classList.toggle('brief-fade', !all && n === 3)
+        r.classList.toggle('brief-waiting', r.hidden)
         n++
       }
       if (more) more.hidden = all || n <= 3
@@ -2478,6 +2524,13 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
         tabs[j].setAttribute('tabindex', tabs[j] === this ? '0' : '-1')
       }
       show(this.getAttribute('data-tab'), false)
+      // The tab's name, for paper (issue 6724).
+      var line = tile.querySelector('.brief-chosen')
+      if (line) {
+        var pill = this.querySelector('.count-pill'), count = pill.textContent
+        var words = this.textContent.slice(count.length).trim().toLowerCase()
+        line.textContent = count + ' ' + (words === 'need setup' && count === '1' ? 'needs setup' : words)
+      }
     })
     for (var m = 0; m < tabs.length; m++) tabs[m].addEventListener('keydown', function (e) {
       // Arrows move between tabs, wrapping; Home and End jump to the ends (issue 5389).
@@ -2494,62 +2547,93 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
     })
   })(tiles[t])
 })()
-</script><div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;align-items:center">
+</script><script>(function(){Array.prototype.forEach.call(document.querySelectorAll('.tab-scroll'),function(r){if(r.dataset.fadeBound)return;r.dataset.fadeBound='1';function set(){r.classList.toggle('has-more',r.scrollWidth-r.clientWidth-r.scrollLeft>2)}r.addEventListener('scroll',set);set();if(document.fonts)document.fonts.ready.then(set);if(window.ResizeObserver)new ResizeObserver(set).observe(r)})})()</script><div class="no-print" style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;align-items:center">
   <input type="text" id="proj-filter" aria-label="Filter projects" placeholder="Filter projects…" autocomplete="off" style="flex:1;min-width:200px;max-width:320px" class="filter-control">
   <select id="type-filter" aria-label="Project type" class="filter-control"><option value="">All types</option><option value="fixed price">Fixed Price</option><option value="pro bono">Pro Bono</option><option value="t&amp;m">T&amp;M</option></select>
   <select id="status-filter" aria-label="Status" class="filter-control"><option value="">All statuses</option><option value="active" selected>Active</option><option value="completed">Completed</option></select>
-  <button type="button" id="clear-filters" style="display:none;font-size:var(--vera-font-size-xs);padding:0.375rem 0.75rem;border:1px solid var(--vera-color-border);border-radius:var(--vera-radius-full);background:#fff;color:var(--vera-color-text-2);cursor:pointer">Clear filters</button>
+  <button type="button" id="clear-filters" class="btn-secondary" style="display:none">Clear filters</button>
   <div id="category-toggle" class="filter-group" style="margin-left:auto">
     <button type="button" class="cat-btn active" data-category="client">Client</button>
     <button type="button" class="cat-btn" data-category="internal">Internal</button>
   </div>
 </div>
-<style>#proj-table[data-view="internal"] .col-client,#proj-table[data-view="internal"] .col-type,#proj-table[data-view="internal"] .col-ler,#proj-table[data-view="internal"] .col-grade{display:none}#proj-table[data-view="client"] .col-kind{display:none}</style>
+<p class="print-only" id="proj-print-choice">Active projects</p>
+<style>#proj-table[data-view="internal"] .col-client,#proj-table[data-view="internal"] .col-type,#proj-table[data-view="internal"] .col-ler,#proj-table[data-view="internal"] .col-grade{display:none}#proj-table[data-view="client"] .col-kind{display:none}</style><style>.grade-badge { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; font-weight:var(--vera-font-weight-semibold); line-height:var(--vera-line-height-none); border-radius:var(--vera-radius-md); width:var(--vera-layout-grade-badge-size); height:var(--vera-layout-grade-badge-size); font-size:var(--vera-font-size-sm); vertical-align:middle; }
+.grade-badge.grade-lg { width:var(--vera-layout-grade-badge-size-lg); height:var(--vera-layout-grade-badge-size-lg); font-size:var(--vera-font-size-2xl); border-radius:var(--vera-radius-lg); }
+.grade-A { background:var(--vera-color-success-700); color:#fff; }
+.grade-B { background:var(--vera-color-success-200); color:var(--vera-color-success-900); }
+.grade-C { background:var(--vera-color-warning-200); color:var(--vera-color-warning-900); }
+.grade-D { background:var(--vera-color-warning-700); color:#fff; }
+.grade-F { background:var(--vera-color-danger-600); color:#fff; }
+.retro-title { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:0.75rem; }
+.retro-title h2 { margin:0; }
+.retro-graded { display:flex; align-items:baseline; gap:0.5rem; }
+.pdt-grade { display:inline-flex; align-items:center; gap:0.375rem; margin-left:0.5rem; font-size:var(--vera-font-size-xs); color:var(--vera-color-text-muted); text-decoration:none; }
+.grade-none { display:inline-flex; align-items:center; justify-content:center; width:var(--vera-layout-grade-badge-size); height:var(--vera-layout-grade-badge-size); color:var(--vera-color-text-muted); }
+.plan-lines { list-style:none; margin:0; padding:0; }
+.plan-lines li { display:flex; gap:0.5rem; margin:0.125rem 0; }
+.plan-lines .plan-mark { flex:0 0 var(--vera-layout-check-pill-width); text-align:center; color:var(--vera-color-text-muted); }</style>
 <div class="table-scroll"><table id="proj-table" data-grouped="1" data-view="client">
 <thead><tr>
 <th data-sort-key="client" class="sortable col-client" tabindex="0" aria-sort="none">Client <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="project" class="sortable" tabindex="0" aria-sort="none">Project <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="type" class="sortable col-type" tabindex="0" aria-sort="none">Type <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="pm" class="sortable" tabindex="0" aria-sort="none">PM <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
+<th data-sort-key="ler" class="sortable col-ler" style="text-align:right" tabindex="0" aria-sort="ascending">LER <span class="sort-caret" data-dir="asc"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
+<th data-sort-key="grade" class="sortable col-grade" style="text-align:center" title="A running project’s grade so far and a finished project’s final grade, A to F: money, time and how the project is run." tabindex="0" aria-sort="none">Grade <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="kind" class="sortable col-kind" tabindex="0" aria-sort="none">Kind <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
-<th>Trend</th>
+<th style="text-align:center">Trend</th>
 </tr></thead>
 <tbody>
-<tr class="client-group" data-group="1" data-category="client" data-client="bellhaven outdoors" data-ler="" data-grade="">
+<tr class="client-group" data-group="1" data-category="client" data-client="bellhaven outdoors" data-ler="5.132545736871824" data-grade="4">
 <td class="col-client"><span class="cell-clip cell-clip-client" title="Bellhaven Outdoors"><a href="#">Bellhaven Outdoors</a></span></td>
 <td class="client-group-count">2 projects</td>
 <td class="col-type"></td>
 <td></td>
+<td class="col-ler" style="text-align:right" title="This client’s LER across its projects, the same figure as its own page."><span class="ler-pill" style="background:var(--vera-color-success-400);color:var(--vera-color-success-900)">5.13x</span></td>
+<td class="col-grade" style="text-align:center"><span class="grade-badge grade-A" data-grade="A" title="This client’s grade, the same as its own page: finished projects’ final grade, else running projects’ grade so far. Bigger projects count for more." aria-label="This client’s grade, the same as its own page: finished projects’ final grade, else running projects’ grade so far. Bigger projects count for more.">A</span></td>
 <td class="col-kind"></td>
 <td></td>
 </tr>
-<tr class="client-member" data-group="1" data-filter="bellhaven outdoors — brand refresh 101 bellhaven outdoors fixed price active jordan wells" data-category="client" data-project="bellhaven outdoors — brand refresh" data-client="bellhaven outdoors" data-type="fixed price" data-status="active" data-pm="jordan wells" data-kind="">
-<td class="col-client col-member" colspan="2"><span class="cell-clip cell-clip-project" title="Bellhaven Outdoors — Brand Refresh"><a href="#">Bellhaven Outdoors — Brand Refresh</a></span> <span class="proj-id">[101]</span></td>
-<td class="col-type">Fixed Price</td>
-<td>Jordan Wells</td>
-<td class="col-kind"></td>
-<td style="text-align:center"><svg viewBox="0 0 64 18" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:18px;vertical-align:middle" aria-label="3-week trend: 22h → 27h → 31h (80h total)" role="img" class="sparkline"><title>3-week trend: 22h → 27h → 31h (80h total)</title><polyline points="2,16 32,8.2 62,2" fill="none" stroke="var(--vera-color-success-600)" style="stroke-width:var(--vera-border-width-chart)" vector-effect="non-scaling-stroke"/><circle cx="62" cy="2" r="2" fill="var(--vera-color-success-600)"/></svg></td>
-</tr>
-<tr class="client-member is-last" data-group="1" data-filter="bellhaven outdoors — seasonal lookbook 104 bellhaven outdoors t&amp;m active elena cho" data-category="client" data-project="bellhaven outdoors — seasonal lookbook" data-client="bellhaven outdoors" data-type="t&amp;m" data-status="active" data-pm="elena cho" data-kind="">
+<tr class="client-member" data-group="1" data-filter="bellhaven outdoors — seasonal lookbook 104 bellhaven outdoors t&amp;m active elena cho" data-category="client" data-project="bellhaven outdoors — seasonal lookbook" data-client="bellhaven outdoors" data-type="t&amp;m" data-status="active" data-pm="elena cho" data-kind="" data-ler="4.395604395604396" data-grade="3">
 <td class="col-client col-member" colspan="2"><span class="cell-clip cell-clip-project" title="Bellhaven Outdoors — Seasonal Lookbook"><a href="#">Bellhaven Outdoors — Seasonal Lookbook</a></span> <span class="proj-id">[104]</span></td>
+<td class="col-client col-lone" hidden><span class="cell-clip cell-clip-client" title="Bellhaven Outdoors"><a href="#">Bellhaven Outdoors</a></span></td>
+<td class="col-lone" hidden><span class="cell-clip cell-clip-project" title="Bellhaven Outdoors — Seasonal Lookbook"><a href="#">Bellhaven Outdoors — Seasonal Lookbook</a></span> <span class="proj-id">[104]</span></td>
 <td class="col-type">T&amp;M</td>
 <td>Elena Cho</td>
+<td class="col-ler" style="text-align:right"><span class="ler-pill" style="background:var(--vera-color-success-200);color:var(--vera-color-success-900)">4.40x</span></td>
+<td class="col-grade" style="text-align:center"><span class="grade-badge grade-B" data-grade="B" title="Grade so far B: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact." aria-label="Grade so far B: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact.">B</span></td>
 <td class="col-kind"></td>
 <td style="text-align:center"><svg viewBox="0 0 64 18" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:18px;vertical-align:middle" aria-label="3-week trend: 18h → 20h → 19h (57h total)" role="img" class="sparkline"><title>3-week trend: 18h → 20h → 19h (57h total)</title><polyline points="2,16 32,2 62,9" fill="none" stroke="var(--vera-color-success-600)" style="stroke-width:var(--vera-border-width-chart)" vector-effect="non-scaling-stroke"/><circle cx="62" cy="9" r="2" fill="var(--vera-color-success-600)"/></svg></td>
 </tr>
-<tr data-filter="kestrel robotics — launch site 103 kestrel robotics fixed price active priya natarajan" data-category="client" data-project="kestrel robotics — launch site" data-client="kestrel robotics" data-type="fixed price" data-status="active" data-pm="priya natarajan" data-kind="">
+<tr class="client-member is-last" data-group="1" data-filter="bellhaven outdoors — brand refresh 101 bellhaven outdoors fixed price active jordan wells" data-category="client" data-project="bellhaven outdoors — brand refresh" data-client="bellhaven outdoors" data-type="fixed price" data-status="active" data-pm="jordan wells" data-kind="" data-ler="5.21695322482962" data-grade="4">
+<td class="col-client col-member" colspan="2"><span class="cell-clip cell-clip-project" title="Bellhaven Outdoors — Brand Refresh"><a href="#">Bellhaven Outdoors — Brand Refresh</a></span> <span class="proj-id">[101]</span></td>
+<td class="col-client col-lone" hidden><span class="cell-clip cell-clip-client" title="Bellhaven Outdoors"><a href="#">Bellhaven Outdoors</a></span></td>
+<td class="col-lone" hidden><span class="cell-clip cell-clip-project" title="Bellhaven Outdoors — Brand Refresh"><a href="#">Bellhaven Outdoors — Brand Refresh</a></span> <span class="proj-id">[101]</span></td>
+<td class="col-type">Fixed Price</td>
+<td>Jordan Wells</td>
+<td class="col-ler" style="text-align:right"><span class="ler-pill" style="background:var(--vera-color-success-400);color:var(--vera-color-success-900)">5.22x</span></td>
+<td class="col-grade" style="text-align:center"><span class="grade-badge grade-A" data-grade="A" title="Grade so far A: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact." aria-label="Grade so far A: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact.">A</span></td>
+<td class="col-kind"></td>
+<td style="text-align:center"><svg viewBox="0 0 64 18" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:18px;vertical-align:middle" aria-label="3-week trend: 22h → 27h → 31h (80h total)" role="img" class="sparkline"><title>3-week trend: 22h → 27h → 31h (80h total)</title><polyline points="2,16 32,8.2 62,2" fill="none" stroke="var(--vera-color-success-600)" style="stroke-width:var(--vera-border-width-chart)" vector-effect="non-scaling-stroke"/><circle cx="62" cy="2" r="2" fill="var(--vera-color-success-600)"/></svg></td>
+</tr>
+<tr data-filter="kestrel robotics — launch site 103 kestrel robotics fixed price active priya natarajan" data-category="client" data-project="kestrel robotics — launch site" data-client="kestrel robotics" data-type="fixed price" data-status="active" data-pm="priya natarajan" data-kind="" data-ler="5.898550724637682" data-grade="4">
 <td class="col-client"><span class="cell-clip cell-clip-client" title="Kestrel Robotics"><a href="#">Kestrel Robotics</a></span></td>
 <td><span class="cell-clip cell-clip-project" title="Kestrel Robotics — Launch Site"><a href="#">Kestrel Robotics — Launch Site</a></span> <span class="proj-id">[103]</span></td>
 <td class="col-type">Fixed Price</td>
 <td><span class="pm-you" title="Priya Natarajan">You</span></td>
+<td class="col-ler" style="text-align:right"><span class="ler-pill" style="background:var(--vera-color-success-400);color:var(--vera-color-success-900)">5.90x</span></td>
+<td class="col-grade" style="text-align:center"><span class="grade-badge grade-A" data-grade="A" title="Grade so far A: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact." aria-label="Grade so far A: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact.">A</span></td>
 <td class="col-kind"></td>
 <td style="text-align:center"><svg viewBox="0 0 64 18" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:18px;vertical-align:middle" aria-label="3-week trend: 6h → 9h → 15h (30h total)" role="img" class="sparkline"><title>3-week trend: 6h → 9h → 15h (30h total)</title><polyline points="2,16 32,11.3 62,2" fill="none" stroke="var(--vera-color-success-600)" style="stroke-width:var(--vera-border-width-chart)" vector-effect="non-scaling-stroke"/><circle cx="62" cy="2" r="2" fill="var(--vera-color-success-600)"/></svg></td>
 </tr>
-<tr data-filter="northline studio — internal ops 106 internal internal active —" data-category="internal" data-project="northline studio — internal ops" data-client="internal" data-type="internal" data-status="active" data-pm="—" data-kind="measured">
+<tr data-filter="northline studio — internal ops 106 internal internal active —" data-category="internal" data-project="northline studio — internal ops" data-client="internal" data-type="internal" data-status="active" data-pm="—" data-kind="measured" data-ler="" data-grade="">
 <td class="col-client"><span class="cell-clip cell-clip-client" title="Internal"><a href="#">Internal</a></span></td>
 <td><span class="cell-clip cell-clip-project" title="Northline Studio — Internal Ops"><a href="#">Northline Studio — Internal Ops</a></span> <span class="proj-id">[106]</span></td>
 <td class="col-type">Internal</td>
 <td>—</td>
+<td class="col-ler" style="text-align:right"><span style="color:var(--vera-color-text-muted)">&mdash;</span></td>
+<td class="col-grade" style="text-align:center"><span style="color:var(--vera-color-text-muted)">&mdash;</span></td>
 <td class="col-kind">Measured</td>
 <td style="text-align:center"></td>
 </tr>
@@ -2558,22 +2642,32 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
 <td class="client-group-count">2 projects</td>
 <td class="col-type"></td>
 <td></td>
+<td class="col-ler" style="text-align:right" title="This client’s LER across its projects, the same figure as its own page."><span style="color:var(--vera-color-text-muted)">&mdash;</span></td>
+<td class="col-grade" style="text-align:center"><span style="color:var(--vera-color-text-muted)">&mdash;</span></td>
 <td class="col-kind"></td>
 <td></td>
 </tr>
-<tr class="client-member" data-group="2" data-filter="solace financial — onboarding audit 105 solace financial pro bono completed jordan wells" data-category="client" data-project="solace financial — onboarding audit" data-client="solace financial" data-type="pro bono" data-status="completed" data-pm="jordan wells" data-kind="">
-<td class="col-client col-member" colspan="2"><span class="cell-clip cell-clip-project" title="Solace Financial — Onboarding Audit"><a href="#">Solace Financial — Onboarding Audit</a></span> <span class="proj-id">[105]</span> <span class="badge badge-completed">completed</span></td>
-<td class="col-type">Pro Bono</td>
-<td>Jordan Wells</td>
-<td class="col-kind"></td>
-<td style="text-align:center"></td>
-</tr>
-<tr class="client-member is-last" data-group="2" data-filter="solace financial — q3 content sprint 102 solace financial t&amp;m active elena cho" data-category="client" data-project="solace financial — q3 content sprint" data-client="solace financial" data-type="t&amp;m" data-status="active" data-pm="elena cho" data-kind="">
+<tr class="client-member" data-group="2" data-filter="solace financial — q3 content sprint 102 solace financial t&amp;m active elena cho" data-category="client" data-project="solace financial — q3 content sprint" data-client="solace financial" data-type="t&amp;m" data-status="active" data-pm="elena cho" data-kind="" data-ler="3.5970404097894138" data-grade="2">
 <td class="col-client col-member" colspan="2"><span class="cell-clip cell-clip-project" title="Solace Financial — Q3 Content Sprint"><a href="#">Solace Financial — Q3 Content Sprint</a></span> <span class="proj-id">[102]</span></td>
+<td class="col-client col-lone" hidden><span class="cell-clip cell-clip-client" title="Solace Financial"><a href="#">Solace Financial</a></span></td>
+<td class="col-lone" hidden><span class="cell-clip cell-clip-project" title="Solace Financial — Q3 Content Sprint"><a href="#">Solace Financial — Q3 Content Sprint</a></span> <span class="proj-id">[102]</span></td>
 <td class="col-type">T&amp;M</td>
 <td>Elena Cho</td>
+<td class="col-ler" style="text-align:right"><span class="ler-pill" style="background:var(--vera-color-success-100);color:var(--vera-color-success-800)">3.60x</span></td>
+<td class="col-grade" style="text-align:center"><span class="grade-badge grade-C" data-grade="C" title="Grade so far C: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact." aria-label="Grade so far C: money not graded, time not graded, on time not graded. Time is judged on pace until the project finishes. VERA&#39;s read, a judgment, not a fact.">C</span></td>
 <td class="col-kind"></td>
 <td style="text-align:center"><svg viewBox="0 0 64 18" xmlns="http://www.w3.org/2000/svg" style="width:64px;height:18px;vertical-align:middle" aria-label="3-week trend: 14h → 11h → 9h (34h total)" role="img" class="sparkline"><title>3-week trend: 14h → 11h → 9h (34h total)</title><polyline points="2,2 32,10.4 62,16" fill="none" stroke="var(--vera-color-danger-600)" style="stroke-width:var(--vera-border-width-chart)" vector-effect="non-scaling-stroke"/><circle cx="62" cy="16" r="2" fill="var(--vera-color-danger-600)"/></svg></td>
+</tr>
+<tr class="client-member is-last" data-group="2" data-filter="solace financial — onboarding audit 105 solace financial pro bono completed jordan wells" data-category="client" data-project="solace financial — onboarding audit" data-client="solace financial" data-type="pro bono" data-status="completed" data-pm="jordan wells" data-kind="" data-ler="" data-grade="">
+<td class="col-client col-member" colspan="2"><span class="cell-clip cell-clip-project" title="Solace Financial — Onboarding Audit"><a href="#">Solace Financial — Onboarding Audit</a></span> <span class="proj-id">[105]</span> <span class="badge badge-completed">completed</span></td>
+<td class="col-client col-lone" hidden><span class="cell-clip cell-clip-client" title="Solace Financial"><a href="#">Solace Financial</a></span></td>
+<td class="col-lone" hidden><span class="cell-clip cell-clip-project" title="Solace Financial — Onboarding Audit"><a href="#">Solace Financial — Onboarding Audit</a></span> <span class="proj-id">[105]</span> <span class="badge badge-completed">completed</span></td>
+<td class="col-type">Pro Bono</td>
+<td>Jordan Wells</td>
+<td class="col-ler" style="text-align:right"><span style="color:var(--vera-color-text-muted)">&mdash;</span></td>
+<td class="col-grade" style="text-align:center"><span style="color:var(--vera-color-text-muted)">&mdash;</span></td>
+<td class="col-kind"></td>
+<td style="text-align:center"></td>
 </tr>
 </tbody>
 </table></div>
@@ -2633,7 +2727,7 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
   <div id="np-calc-readout" class="budget-hint" style="font-size:var(--vera-font-size-xs);margin:-0.25rem 0 0.75rem;color:var(--vera-color-text-muted)"></div>
   <div class="form-group">
     <label for="np-start">Start date <span class="optional-label">(optional — today if blank)</span></label>
-    <input type="date" id="np-start" name="start_date">
+    <input type="date" id="np-start" name="start_date" data-date-range="deadline">
   </div>
   <div class="form-group" id="np-deadline-group">
     <label for="np-deadline"><span id="np-deadline-label-text">Deadline</span><span class="required-mark" id="np-deadline-req" aria-hidden="true">*</span></label>
@@ -2687,7 +2781,7 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
     var cv=num(cEl), br=num(bEl), hb=num(hoursEl);
     var parts=[];
     if(cv&&br){var ih=Math.round(cv/br);
-      parts.push('Implied hours: <strong>'+ih+'h</strong> <button type="button" id="np-calc-fill" style="margin-left:.375rem;font-size:var(--vera-font-size-xs);padding:0 .5rem;cursor:pointer">Use</button>');}
+      parts.push('Implied hours: <strong>'+ih+'h</strong> <button type="button" id="np-calc-fill" class="btn-secondary" style="margin-left:.375rem;margin-top:var(--vera-space-xs);min-height:var(--vera-layout-filter-height)">Use</button>');}
     var rate = br!=null ? br : (cv&&hb? Math.round((cv/hb)*100)/100 : null);
     if(cv&&hb){var ir=Math.round((cv/hb)*100)/100; parts.push('Implied billing rate: '+money(ir)+'/hr');}
     out.innerHTML = parts.join(' &middot; ');
@@ -2697,7 +2791,7 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
     var fb=document.getElementById('np-calc-fill');
     if(fb) fb.onclick=function(){ if(cv&&br){ hoursEl.value=Math.round(cv/br); render(); } };
     var tl = (function(){var t=document.getElementById('np-type');return !!t&&t.value==='Fixed Price';})() ? computeTargetLerHours(cv, hb, COST, TARGET, LOGGED, FEES, FHOURS) : null;
-    if(tl && tl.belowTarget){ out.innerHTML += '<br>'+(loss?'':'Below the '+TARGET+':1 LER target. ')+'<button type="button" id="np-calc-target" style="margin-top:.3125rem;font-size:var(--vera-font-size-xs);padding:0 .5rem;cursor:pointer">Set hours for '+TARGET+':1 LER ('+tl.targetHours+'h)</button>'; }
+    if(tl && tl.belowTarget){ out.innerHTML += '<br>'+(loss?'':'Below the '+TARGET+':1 LER target. ')+'<button type="button" id="np-calc-target" class="btn-secondary" style="margin-top:var(--vera-space-xs);min-height:var(--vera-layout-filter-height)">Set hours for '+TARGET+':1 LER ('+tl.targetHours+'h)</button>'; }
     if(tl && tl.pastTarget){ out.innerHTML += '<br><span style="color:var(--vera-color-text-muted)">'+LOGGED+'h already recorded, more than the '+tl.targetHours+'h this gross profit supports at '+TARGET+':1.</span>'; }
     var tb=document.getElementById('np-calc-target');
     if(tb) tb.onclick=function(){ if(tl){ hoursEl.value=tl.targetHours; render(); } };
@@ -2768,8 +2862,26 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
     // 'active' is the default status, so it doesn't count as an applied filter
     var anyActive = needle !== '' || t !== '' || s !== 'active'
     if (clearBtn) clearBtn.style.display = anyActive ? '' : 'none'
-    syncGroups()
+    if (syncGroups() && projTable) {
+      // The flag serves the first run, before the sort script is listening.
+      projTable.dataset.resort = '1'
+      projTable.dispatchEvent(new Event('vera:resort'))
+    }
     syncNoMatch(anyActive)
+    printChoice(needle, t, s, cat)
+  }
+  // The filters, in words, for paper (issue 6723).
+  function printChoice(needle, t, s, cat) {
+    var line = document.getElementById('proj-print-choice')
+    if (!line) return
+    var chosen = function (sel) { return sel.options[sel.selectedIndex].text }
+    var words = (s ? chosen(statusSel) + ' ' : 'All ') + (cat === 'internal' ? 'internal ' : '') + 'projects'
+    if (t) words += ' · ' + chosen(typeSel)
+    // The first scope button is the viewer's own list.
+    var own = document.querySelector('[aria-label="Which projects"] .cat-btn.active:first-child')
+    if (own) words += ' · ' + own.textContent
+    if (needle) words += ' · matching “' + text.value.trim() + '”'
+    line.textContent = words
   }
   // The one message for filters that match nothing (issue 5481). Its Clear
   // filters button is the toolbar's, so it shows only when that one does.
@@ -2790,9 +2902,12 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
     else clear.addEventListener('click', function () { clearBtn.click() })
     document.querySelector('#proj-table tbody').appendChild(noMatchRow)
   }
-  // Client groups (issue 3895): a header shows only while one of its projects
-  // does, with its count; the last visible project is marked is-last.
+  // Client groups (issue 3895): a header shows only while two or more of its
+  // projects do, with their count; the last visible one is marked is-last. A
+  // lone one is a plain row with its client's name (issue 6728). Returns true
+  // when a row changed form.
   function syncGroups() {
+    var changed = false
     var heads = document.querySelectorAll('#proj-table tbody tr.client-group')
     var internal = activeCategory() === 'internal'
     var marked = document.querySelectorAll('#proj-table tbody tr.client-member.is-last')
@@ -2803,12 +2918,23 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
       var members = document.querySelectorAll('#proj-table tbody tr.client-member[data-group="' + id + '"]')
       var shown = []
       for (var i = 0; i < members.length; i++) { if (members[i].style.display !== 'none') shown.push(members[i]) }
-      if (internal || !shown.length) { head.style.display = 'none'; continue }
+      var lone = !internal && shown.length === 1
+      for (var j = 0; j < members.length; j++) {
+        var alone = lone && members[j] === shown[0]
+        var joined = members[j].querySelector('.col-member')
+        if (joined.hidden === alone) continue
+        changed = true
+        joined.hidden = alone
+        var pair = members[j].querySelectorAll('.col-lone')
+        for (var k = 0; k < pair.length; k++) pair[k].hidden = !alone
+      }
+      if (internal || shown.length < 2) { head.style.display = 'none'; continue }
       head.style.display = ''
       var cnt = head.querySelector('.client-group-count')
-      if (cnt) cnt.textContent = shown.length + (shown.length === 1 ? ' project' : ' projects')
+      if (cnt) cnt.textContent = shown.length + ' projects'
       shown[shown.length - 1].classList.add('is-last')
     }
+    return changed
   }
   var projTable = document.getElementById('proj-table')
   if (projTable) projTable.addEventListener('vera:sorted', syncGroups)
@@ -2879,7 +3005,12 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
   function sortRowValue(row, key, idx) {
     var rowAttr = row.getAttribute('data-' + key)
     if (rowAttr !== null && rowAttr !== '') return rowAttr
-    var cell = (idx >= 0 && row.children) ? row.children[idx] : null
+    var cell = null
+    for (var c = 0, col = 0; idx >= 0 && row.children && c < row.children.length; c++) {
+      if (row.children[c].hidden) continue
+      col += row.children[c].colSpan || 1
+      if (idx < col) { cell = row.children[c]; break }
+    }
     if (!cell) return ''
     var cellSortValue = cell.getAttribute ? cell.getAttribute('data-sort-value') : null
     if (cellSortValue !== null && cellSortValue !== '') return cellSortValue
@@ -2902,6 +3033,12 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
           activeDir = preset.getAttribute('data-dir') === 'asc' ? 1 : -1
         }
       }
+      function resort() {
+        for (var h = 0; h < headers.length; h++) {
+          if (headers[h].getAttribute('data-sort-key') === activeKey) { activeDir = -activeDir; headers[h].click(); return }
+        }
+      }
+      table.addEventListener('vera:resort', resort)
       for (var i = 0; i < headers.length; i++) {
         headers[i].addEventListener('keydown', function (e) {
           if (e.target !== this || (e.key !== 'Enter' && e.key !== ' ')) return
@@ -2939,6 +3076,8 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
                 un.members.sort(function (a, b) { return sortCompare(sortRowValue(a, key, idx), sortRowValue(b, key, idx), activeDir) })
                 var hv = un.head.getAttribute('data-' + key)
                 un.value = (hv !== null && hv !== '') ? hv : sortRowValue(un.members[0], key, idx)
+                var only = un.head.style && un.head.style.display === 'none' ? un.members.filter(function (r) { return r.style.display !== 'none' }) : []
+                if (only.length === 1) un.value = sortRowValue(only[0], key, idx)
               } else {
                 un.value = sortRowValue(un.head, key, idx)
               }
@@ -2978,6 +3117,7 @@ f();if(window.ResizeObserver){var o=new ResizeObserver(f);o.observe(c);c.querySe
           }
         })
       }
+      if (table.dataset.resort) resort()
     })(tables[t])
   }
 })()
@@ -3191,6 +3331,107 @@ function runScripts(region){
 </script>
 <script>
 (function () {
+  var KEY = 'vera-kept-form', WINDOW_MS = 60000
+  var SKIP = ['hidden', 'file', 'password', 'submit', 'button', 'reset', 'image', 'fieldset']
+  function keeps(c) { return !!c.name && c.name.charAt(0) !== '_' && SKIP.indexOf(c.type) === -1 }
+  function ticks(c) { return c.type === 'checkbox' || c.type === 'radio' }
+  function all(form) { return Array.prototype.slice.call(form.elements) }
+  function named(form, name) { return all(form).filter(function (c) { return c.name === name }) }
+  function formsWith(action) {
+    return Array.prototype.filter.call(document.forms, function (f) { return (f.getAttribute('action') || '') === action })
+  }
+  function forget() { try { sessionStorage.removeItem(KEY) } catch (_) {} }
+  function take(form) {
+    if (!form || !form.getAttribute || (form.getAttribute('method') || '').toLowerCase() !== 'post') return null
+    if (form.hasAttribute('data-no-keep') || form.getAttribute('target') === '_blank') return null
+    var action = form.getAttribute('action') || ''
+    if (/^(archive|delete|deactivate|cancel|remove)/.test(action.split('?')[0].split('/').pop())) return null
+    if (form.querySelector('[onchange*="submit("]')) return null
+    var fields = []
+    all(form).forEach(function (c) {
+      if (!keeps(c) || c.matches(':disabled') || (c.type === 'radio' && !c.checked)) return
+      fields.push([c.name, named(form, c.name).indexOf(c), ticks(c) ? c.checked : c.value])
+    })
+    if (!fields.length) return null
+    var overlay = form.closest('.modal-overlay')
+    return { action: action, index: formsWith(action).indexOf(form), modal: overlay ? overlay.id : null, fields: fields }
+  }
+  // Several forms when a window's one Save was refused (issue 6716): the refused one first.
+  function record(forms) {
+    var recs = forms.map(take).filter(Boolean)
+    return recs.length ? { path: location.pathname, at: Date.now(), forms: recs } : null
+  }
+  function keep(forms) {
+    var kept = record(forms)
+    if (kept) { try { sessionStorage.setItem(KEY, JSON.stringify(kept)) } catch (_) {} }
+  }
+  function restore(kept, url) {
+    var query = new URL(url || location.href, location.href).searchParams
+    if (!kept || !kept.forms || !query.has('error') || query.has('saved')) return
+    kept.forms.forEach(function (rec, i) { fill(rec, i === 0) })
+  }
+  // Only the refused form takes the focus and shows the reason.
+  function fill(rec, refused) {
+    var form = formsWith(rec.action)[rec.index]
+    if (!form) return
+    var overlay = form.closest('.modal-overlay')
+    if ((overlay ? overlay.id : null) !== rec.modal) return
+    for (var r = form.parentElement; r; r = r.parentElement) {
+      if (r.tagName === 'DETAILS') r.open = true
+      if (overlay && r.style && r.style.viewTransitionName) r.style.viewTransitionName = ''
+    }
+    if (overlay) overlay.classList.add('open')
+    rec.fields.forEach(function (f) {
+      var c = named(form, f[0])[f[1]]
+      // Task links past the ones drawn are added with the form's own button.
+      var row = !c && form.querySelector('[data-links-template]')
+      var add = row && row.innerHTML.indexOf('name="' + f[0] + '"') >= 0 && form.querySelector('[data-link-add]')
+      for (var i = 0; add && !c && i < 20; i++) { add.click(); c = named(form, f[0])[f[1]] }
+      if (!c || !keeps(c) || c.matches(':disabled')) return
+      if (ticks(c)) c.checked = f[2]
+      else {
+        if (c.options && !Array.prototype.some.call(c.options, function (o) { return o.value === f[2] && !o.disabled })) return
+        c.value = f[2]
+      }
+      c.dispatchEvent(new Event('input', { bubbles: true }))
+      c.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    if (!refused) return
+    var first = all(form).filter(function (c) { return keeps(c) && !c.matches(':disabled') && c.offsetParent !== null })[0]
+    if (!overlay) { form.scrollIntoView({ block: 'nearest' }); return }
+    if (first) first.focus()
+    var banner = document.querySelector('.banner-error:not([data-kept-error])')
+    var body = overlay.querySelector('.modal-body')
+    if (!banner || !body) return
+    var note = document.createElement('p')
+    note.className = 'banner banner-error'
+    note.setAttribute('role', 'alert')
+    note.setAttribute('data-kept-error', '')
+    note.textContent = (banner.querySelector('span') || banner).textContent.trim()
+    body.insertBefore(note, body.firstChild)
+    // Closing the window resets its form, and the reason goes with what was typed.
+    form.addEventListener('reset', function () { note.remove() }, { once: true })
+    note.scrollIntoView({ block: 'nearest' })
+  }
+  window.veraKeepForm = { record: record, keep: keep, restore: restore }
+  var kept = null
+  try { var raw = sessionStorage.getItem(KEY); forget(); kept = raw && JSON.parse(raw) } catch (_) {}
+  if (kept && Date.now() - kept.at < WINDOW_MS && kept.path === location.pathname) {
+    var run = function () { restore(kept) }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run)
+    else run()
+  }
+  // Bubble phase, after anything that stops or handles the submit itself.
+  document.addEventListener('submit', function (e) {
+    if (!e.defaultPrevented) keep([e.target])
+  })
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('a[href^="/console/logout"]')) forget()
+  })
+})()
+</script>
+<script>
+(function () {
   var MAX = 150, KEY = 'vera-feed-rows', WINDOW_MS = 10000, MOST_NEW = 3
   var keys = null
   function name() {
@@ -3273,6 +3514,17 @@ function runScripts(region){
     setTimeout(function () { if (t && t.parentNode) t.parentNode.removeChild(t) }, 300)
   }, 4000)
 })()
+</script>
+<script>
+window.addEventListener('load', function () {
+  var params = new URLSearchParams(location.search), names = ["saved","error","invite","invitee","accepted","warn","note","skipped","done","failed","reopened","lower","missed","count","n","new","welcome"], found = false
+  for (var i = 0; i < names.length; i++) {
+    if (params.has(names[i])) { params.delete(names[i]); found = true }
+  }
+  if (!found) return
+  var rest = params.toString()
+  history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash)
+})
 </script>
 <script>
 (function () {
@@ -3458,8 +3710,11 @@ startScrollBars(window, '.table-scroll,.table-wrap,.card-row,.goal-scroll,.atl-s
 })()</script>
 <script>
 (function () {
-  if (window.__veraSendChanged) return
-  window.__veraSendChanged = true
+  // Marked on the <html> element: the privacy switch rewrites the document in
+  // the same window, dropping every listener.
+  if (document.documentElement.hasAttribute('data-send-changed-bound')) return
+  document.documentElement.setAttribute('data-send-changed-bound', '')
+  document.documentElement.classList.add('save-together-on')
   function changed(c) {
     if (c.type === 'checkbox' || c.type === 'radio') return c.checked !== c.defaultChecked
     if (c.options) {
@@ -3469,25 +3724,125 @@ startScrollBars(window, '.table-scroll,.table-wrap,.card-row,.goal-scroll,.atl-s
     }
     return c.value !== c.defaultValue
   }
-  document.addEventListener('submit', function (e) {
-    var f = e.target
-    if (!f || !f.hasAttribute || !f.hasAttribute('data-send-changed')) return
+  function controlsOf(f) {
     var skip = ['submit', 'button', 'reset', 'fieldset']
-    var controls = Array.prototype.filter.call(f.elements, function (c) { return c.name && !c.disabled && skip.indexOf(c.type) === -1 })
+    return Array.prototype.filter.call(f.elements, function (c) { return c.name && !c.disabled && skip.indexOf(c.type) === -1 })
+  }
+  function formChanged(f) {
+    return !!f.querySelector('[data-removed-name]') || controlsOf(f).some(function (c) { return c.type !== 'hidden' && changed(c) })
+  }
+  // The controls a data-send-changed form leaves out, or null when nothing changed.
+  function unchanged(f) {
+    var controls = controlsOf(f)
     var shown = {}, names = {}
     controls.forEach(function (c) { if (c.type !== 'hidden') { shown[c.name] = true; if (changed(c)) names[c.name] = true } })
     f.querySelectorAll('[data-removed-name]').forEach(function (el) { names[el.getAttribute('data-removed-name')] = true })
-    if (!Object.keys(names).length) { e.preventDefault(); e.stopImmediatePropagation(); window.location.reload(); return }
-    controls.forEach(function (c) { var w = c.getAttribute('data-send-with'); if (w && names[w]) names[c.name] = true })
+    if (!Object.keys(names).length) return null
+    // data-send-with may name several fields, split by spaces.
+    controls.forEach(function (c) { var w = c.getAttribute('data-send-with'); if (w && w.split(' ').some(function (n) { return names[n] })) names[c.name] = true })
     // A name is sent or left out whole, so a hidden field sharing a repeated
     // name (the task links) goes with the others.
-    var off = controls.filter(function (c) { return shown[c.name] && !names[c.name] && c.type !== 'checkbox' })
+    return controls.filter(function (c) { return shown[c.name] && !names[c.name] && c.type !== 'checkbox' })
+  }
+  function bodyOf(f) {
+    var off = (f.hasAttribute('data-send-changed') && unchanged(f)) || []
+    off.forEach(function (c) { c.disabled = true })
+    var body = new URLSearchParams(new FormData(f))
+    off.forEach(function (c) { c.disabled = false })
+    return body
+  }
+  // Keeps what was typed in the refused form and the ones not sent yet, as a
+  // submit would have carried it (issue 6713).
+  function keepUnsent(list) {
+    var off = []
+    list.forEach(function (f) { if (f.hasAttribute('data-send-changed')) off = off.concat(unchanged(f) || []) })
+    off.forEach(function (c) { c.disabled = true })
+    if (window.veraKeepForm) window.veraKeepForm.keep(list)
+    off.forEach(function (c) { c.disabled = false })
+  }
+  function submitNow(f) {
+    f.setAttribute('data-save-now', '')
+    f.requestSubmit()
+    f.removeAttribute('data-save-now')
+  }
+  function saveAll(box) {
+    var button = box.querySelector('[data-save-all]')
+    if (button.disabled) return
+    var forms = Array.prototype.filter.call(box.querySelectorAll('form[data-save-together]'), formChanged)
+      .sort(function (a, b) { return a.getAttribute('data-save-together') - b.getAttribute('data-save-together') })
+    if (!forms.length) { box.closest('.modal-overlay').classList.remove('open'); return }
+    if (!forms.every(function (f) { return f.reportValidity() })) return
+    button.disabled = true
+    // Where a form that saved with a warning led. The rest are still sent, and
+    // the warning is shown at the end.
+    var warned = ''
+    function next(i) {
+      var f = forms[i]
+      if (!f) { window.location.assign(warned); return }
+      if (i === forms.length - 1 && !warned) { submitNow(f); return }
+      fetch(f.getAttribute('action'), { method: 'POST', body: bodyOf(f), credentials: 'same-origin' }).then(function (r) {
+        var q = new URL(r.url, window.location.href).searchParams
+        if (q.has('error')) { keepUnsent(forms.slice(i)); window.location.assign(r.url) }
+        else if (!r.ok || (window.veraSignedOut && veraSignedOut(r))) submitNow(f)
+        else { if (q.has('warn')) warned = r.url; next(i + 1) }
+      }).catch(function () { submitNow(f) })
+    }
+    next(0)
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-save-all]')
+    if (b) saveAll(b.closest('.modal-box'))
+  })
+  // Enter in one of these forms saves the whole window, not that form alone.
+  // Registered first, so the listeners below see only what is really sent.
+  document.addEventListener('submit', function (e) {
+    var f = e.target
+    if (!f || !f.hasAttribute || !f.hasAttribute('data-save-together') || f.hasAttribute('data-save-now')) return
+    var box = f.closest('.modal-box')
+    if (!box || !box.querySelector('[data-save-all]')) return
+    e.preventDefault(); e.stopImmediatePropagation()
+    saveAll(box)
+  }, true)
+  document.addEventListener('submit', function (e) {
+    var f = e.target
+    if (!f || !f.hasAttribute || !f.hasAttribute('data-send-changed')) return
+    var off = unchanged(f)
+    if (!off) { e.preventDefault(); e.stopImmediatePropagation(); window.location.reload(); return }
     off.forEach(function (c) { c.disabled = true })
     // The browser has read the form by the time this runs.
     setTimeout(function () { off.forEach(function (c) { c.disabled = false }) }, 0)
   }, true)
-  window.addEventListener('pageshow', function (e) { if (e.persisted && document.querySelector('form[data-send-changed]')) window.location.reload() })
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return
+    if (document.querySelector('form[data-send-changed]')) window.location.reload()
+    else document.querySelectorAll('[data-save-all]').forEach(function (b) { b.disabled = false })
+  })
 })()
+</script>
+<script>
+(function () {
+  function hidden(el, form) {
+    for (var n = el; n && n !== form; n = n.parentElement) { if (getComputedStyle(n).display === 'none') return true }
+    return false
+  }
+  function apply(start) {
+    var form = start.form
+    var end = form && form.elements[start.getAttribute('data-date-range')]
+    if (!end || !end.getAttribute) return
+    if (!end.hasAttribute('data-min-base')) end.setAttribute('data-min-base', end.getAttribute('min') || '')
+    var min = end.getAttribute('data-min-base')
+    var backwardsAsSaved = start.value === start.defaultValue && end.value === end.defaultValue && end.value < start.value
+    if (start.value > min && !backwardsAsSaved && !hidden(end, form)) min = start.value
+    if (min) end.setAttribute('min', min)
+    else end.removeAttribute('min')
+  }
+  function all() { Array.prototype.forEach.call(document.querySelectorAll('[data-date-range]'), apply) }
+  document.addEventListener('input', all)
+  document.addEventListener('change', all)
+  document.addEventListener('reset', function () { setTimeout(all, 0) })
+  window.addEventListener('pageshow', all)
+  all()
+})();
 </script>
 <script>
 (function () {

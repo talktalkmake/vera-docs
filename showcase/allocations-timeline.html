@@ -544,7 +544,7 @@ summary {
   --vera-layout-pre-session-switch-box-width: 520px;
   --vera-layout-pre-session-signup-width: 34rem;
   --vera-layout-chart-min-width: 600px;
-  --vera-layout-calendar-duration-field-width: 44px;
+  --vera-layout-calendar-duration-field-width: 36px;
   --vera-layout-week-entries-note-min-width: 14rem;
   --vera-layout-week-entries-note-max-width: 18rem;
   --vera-layout-entry-table-min-width: 60rem;
@@ -557,6 +557,7 @@ summary {
   --vera-layout-visually-hidden-size: 1px;
   --vera-layout-color-swatch-size: 24px;
   --vera-layout-form-field-max-width: 480px;
+  --vera-layout-form-field-height: 30px;
   --vera-layout-form-textarea-min-height: 60px;
   --vera-layout-nav-sidebar-width: 200px;
   --vera-layout-nav-sidebar-width-open: 240px;
@@ -819,6 +820,9 @@ tr:is([id^="alloc-"], [id^="outside-"]):target td { background: var(--vera-color
 /* A card's title and its controls share one row (issue 5769); on a phone the controls wrap below. */
 .card-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); margin-bottom: var(--vera-space-md); }
 .card-head-row > h2, .card-head-row > h3 { margin: 0; border-top: 0; padding-top: 0; }
+/* Section headings that are level 2 for screen readers and keep their own look (issue 6732). */
+.inbox-section h2.inbox-head { font-size: var(--vera-font-size-md); font-weight: var(--vera-font-weight-semibold); margin: 0 0 var(--vera-space-sm); display: flex; align-items: center; gap: var(--vera-space-sm); }
+.card h2.forecast-scenario-head { font-size: var(--vera-font-size-sm); font-weight: var(--vera-font-weight-semibold); margin: 0 0 calc(var(--vera-space-xs) + var(--vera-space-2xs)); color: var(--vera-color-text-2); }
 /* Previous, the dates and Next (issue 6668). In a card's heading row the
    heading's own styles lay it out above 767px. */
 .pager-row:not(.card-head-controls) { display: flex; align-items: center; gap: var(--vera-space-lg); margin-bottom: var(--vera-space-lg); flex-wrap: wrap; }
@@ -998,6 +1002,13 @@ code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs)
 .card-row { display: flex; gap: var(--vera-space-md); overflow-x: auto; padding-bottom: var(--vera-space-xs); }
 .card-row > * { flex: 0 0 min(21.5rem, 82%); min-width: 0; box-sizing: border-box; }
 .card-row.has-more { -webkit-mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); }
+/* A row of tabs that never wraps (issue 6731): it scrolls sideways, with the
+   card row's fade while there is more to the right (_TAB_FADE_SCRIPT). */
+div.tab-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+div.tab-scroll::-webkit-scrollbar { display: none; }
+div.tab-scroll > button { flex: 0 0 auto; white-space: nowrap; }
+div.tab-scroll > button:focus-visible { outline-offset: calc(-1 * var(--vera-border-width-emphasis)); }
+div.tab-scroll.has-more { -webkit-mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); mask-image: linear-gradient(to right, var(--vera-color-text) 85%, transparent); }
 /* A table that fits on a desktop but may be wider than a phone or a tablet beside
    the sidebar (issue 2775): it scrolls inside its own box there, and keeps its
    ordinary wrapping layout everywhere it fits. */
@@ -1253,10 +1264,12 @@ table.week-entries td.entries-total-label { color: var(--vera-color-text-muted);
 table.week-entries tr.calendar-event td { background: var(--vera-color-warning-50); }
 /* layout/calendar/event-icon-size (Figma, 24); raw until #2570 */
 table.week-entries tr.calendar-event img { vertical-align: middle; }
-table.week-entries .calendar-duration { display: inline-flex; align-items: center; gap: var(--vera-space-sm); white-space: nowrap; }
-table.week-entries .calendar-duration label { display: inline-flex; align-items: center; gap: var(--vera-space-xs); margin: 0; font-weight: var(--vera-font-weight-normal); }
+table.week-entries .calendar-duration { display: inline-flex; align-items: center; gap: var(--vera-space-xs); white-space: nowrap; }
+table.week-entries .calendar-duration label { display: inline-flex; align-items: center; gap: var(--vera-space-2xs); margin: 0; font-weight: var(--vera-font-weight-normal); }
 /* layout/calendar/duration-field-width (Figma); raw until #2570 */
-table.week-entries .calendar-duration input { width: var(--vera-layout-calendar-duration-field-width); text-align: right; }
+/* No arrows on these two boxes: they take the room two digits need (issue 6703). */
+table.week-entries .calendar-duration input { width: var(--vera-layout-calendar-duration-field-width); text-align: right; appearance: textfield; -moz-appearance: textfield; }
+table.week-entries .calendar-duration input::-webkit-inner-spin-button, table.week-entries .calendar-duration input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 table.week-entries tr.calendar-event .notes-cell input { width: 100%; }
 table.week-entries tr.calendar-event select { width: 100%; max-width: 100%; box-sizing: border-box; }
 table.week-entries tr.calendar-event input { max-width: 100%; box-sizing: border-box; }
@@ -1425,6 +1438,8 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
 }
 .usage-dot { display: inline-block; width: var(--vera-layout-usage-dot-size); height: var(--vera-layout-usage-dot-size); border-radius: var(--vera-radius-full); margin-right: 6px; vertical-align: middle; }
 .usage-dot.contrib-range-dot { margin: 0 0 0 var(--vera-space-xs); }
+/* The share beside a person's hours: never under the 11px floor (issue 6729). */
+.contrib-share { font-size: var(--vera-font-size-2xs); }
 .contrib-range-key { margin-top: var(--vera-space-sm); }
 /* The first Tab on a page: off screen until it has focus (issue 6203). */
 .skip-link { position: absolute; left: var(--vera-space-md); top: var(--vera-space-md); transform: translateY(-300%); z-index: 1001; padding: var(--vera-space-sm) var(--vera-space-md); background: var(--vera-color-surface); color: var(--vera-color-brand); border-radius: var(--vera-radius-sm); }
@@ -1499,6 +1514,9 @@ td .save-btn, td .btn-primary, td .btn-secondary, td .btn-secondary-danger, td b
 /* Inside the time log card, inputs fill the card width so every field's right edge aligns. */
 .log-card .form-group input, .log-card .form-group select, .log-card .form-group textarea { max-width: none; }
 .form-actions { padding-top: 0.5rem; }
+.modal-box [data-save-all-row] { display: none; }
+.save-together-on .modal-box [data-save-all-row] { display: flex; }
+.save-together-on .modal-box [data-own-save] { display: none; }
 /* A lone save button in a modal sits bottom-right. */
 .modal-box .form-actions { display: flex; justify-content: flex-end; }
 .btn-primary { font-size: var(--vera-font-size-xs); padding: var(--vera-layout-button-padding-y) var(--vera-space-md); border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-full); background: var(--vera-color-brand); color: var(--vera-color-on-brand); cursor: pointer; }
@@ -1551,6 +1569,10 @@ button, .cat-btn, .oauth-btn, a.btn-primary, a.btn-secondary, a.btn-secondary-da
 .filter-control { box-sizing: border-box; height: var(--vera-layout-filter-height); font-size: var(--vera-font-size-sm); padding: 0 calc(var(--vera-space-sm) + var(--vera-space-2xs)); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-sm); }
 .filter-group { box-sizing: border-box; height: var(--vera-layout-filter-height); display: inline-flex; border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-sm); overflow: hidden; }
 .filter-group .cat-btn { display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+/* Controls that share a row share a height (issue 6726): one-line form fields,
+   a task link's Remove button and Clear filters. */
+.form-group input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]), .form-group select:not([multiple]), .task-link-row .btn-secondary { box-sizing: border-box; height: var(--vera-layout-form-field-height); }
+#clear-filters { box-sizing: border-box; height: var(--vera-layout-filter-height); }
 .filter-group.x-scroll { overflow-x: auto; }
 .console-layout { display: flex; min-height: 100vh; }
 /* z-index 2: the sidebar is a stacking context (sticky, and view-transition-name since issue 3910), so it must sit above the content for its Switch workspace popover to draw over positioned content such as charts (issue 3983). */
@@ -1936,7 +1958,8 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 @media (min-width: 768px) { .goal-who-table.goal-who-counted th:first-child { width: 7%; } .goal-who-table.goal-who-counted th.num { width: 28%; } .goal-who-table.goal-who-counted th.num:last-child { width: 19%; } }
 .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1200; align-items:flex-start; justify-content:center; padding:4rem 1rem; overflow-y:auto; }
 .modal-overlay.open { display:flex; }
-.modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; box-shadow:var(--vera-shadow-modal); }
+/* A window drawn inside a table cell must not take the cell's nowrap (issue 6717). */
+.modal-box { background:var(--vera-color-surface); border-radius:var(--vera-radius-lg); max-width:var(--vera-layout-modal-max-width); width:100%; white-space:normal; box-shadow:var(--vera-shadow-modal); }
 .modal-head { display:flex; align-items:center; justify-content:space-between; padding:1rem 1.25rem; border-bottom:1px solid #eee; }
 .modal-head h3 { margin:0; font-size:var(--vera-font-size-md); font-weight:var(--vera-font-weight-semibold); }
 .modal-close { background:none; border:none; font-size:var(--vera-font-size-2xl); line-height:var(--vera-line-height-none); cursor:pointer; color:var(--vera-color-text-muted); padding:0 0.25rem; }
@@ -1944,10 +1967,12 @@ button.ws-option:focus-visible { outline: 2px solid var(--vera-color-brand); out
 .modal-body { padding:1.25rem; }
 .save-btn-danger { background:var(--vera-color-danger); border-color:var(--vera-color-danger); }
 .save-btn-danger:hover { background:var(--vera-color-danger-hover); border-color:var(--vera-color-danger-hover); }
-/* Edit-modal footer (#1230): primary Save on the left, destructive action on
-   the right, so a row never needs to show two buttons. */
+/* Edit-window footer (#1230, issue 6718): Save on the right, the red action on
+   the left. row-reverse, so the markup holds Save first and Tab reaches it first. */
 .modal-actions-split { display:flex; flex-direction:row-reverse; justify-content:space-between; align-items:center; gap:1rem; padding-top:0.75rem; }
 .modal-actions-split form { display:inline; margin:0; }
+/* Both buttons are one height, whatever their classes or the cell around the window (issue 6718). */
+.modal-actions-split button { margin:0; padding:var(--vera-layout-button-padding-y) var(--vera-space-md); }
 .modal-status-action { margin-top:1rem; padding-top:0.75rem; border-top:1px solid #eee; }
 .modal-status-action form { margin:0; }
 /* Shared segmented magnitude cell (#1882) — small in-cell bars are ticked,
@@ -2243,6 +2268,7 @@ button.tl-dot::after{content:'';position:absolute;inset:calc(-1 * var(--vera-spa
 .aging-pill { display: inline-flex; align-items: center; padding: 0 var(--vera-space-sm); border-radius: var(--vera-radius-pill); font-size: var(--vera-font-size-2xs); font-weight: var(--vera-font-weight-semibold); line-height: var(--vera-line-height-relaxed); text-transform: uppercase; white-space: nowrap; background: var(--bucket-fill); color: var(--bucket-text); box-shadow: inset 0 0 0 var(--vera-border-width-default) var(--bucket-border); }
 .days-late { margin-left: var(--vera-space-xs); }
 
+.print-only { display: none; }
 /* The capacity check's paper copy (issue 5953). */
 .capacity-print { display: none; }
 /* Between 1280px and 1535px a long name is cut on Capacity, so six weeks fit without scrolling sideways (issue 6400). The name stays whole in the page. */
@@ -2269,6 +2295,11 @@ button.tl-dot::after{content:'';position:absolute;inset:calc(-1 * var(--vera-spa
   /* The turned arrow stays on its own row (issue 6415): the rule above unpins every cell. */
   .table-scroll td.col-member, .table-scroll tr.acc-member > td:first-child { position: relative !important; }
   .no-print { display: none !important; }
+  /* Controls nobody can press on paper (issue 6723). Where the page doesn't
+     say a toggle's choice in words, a .print-only line does. */
+  .filter-group, .filter-control, .link-toggle, .range-control, .sort-caret, :has(> a.cat-btn, > button.cat-btn) { display: none !important; }
+  span.print-only { display: inline !important; }
+  p.print-only { display: block !important; }
   /* The capacity grid stacks each week's hours over its percentage, so six weeks fit (issue 5862). */
   table:has(.vera-heatmap-row) :is(th, td) { padding: var(--vera-space-2xs) var(--vera-space-xs) !important; font-size: var(--vera-font-size-3xs) !important; white-space: normal !important; }
   .vera-heatmap-split { flex-direction: column !important; align-items: flex-end !important; gap: var(--vera-space-2xs) !important; }
@@ -2365,6 +2396,17 @@ document.addEventListener('focusout',function(e){mark(idOf(e),false)});})()</scr
     setTimeout(function () { if (t && t.parentNode) t.parentNode.removeChild(t) }, 300)
   }, 4000)
 })()
+</script>
+<script>
+window.addEventListener('load', function () {
+  var params = new URLSearchParams(location.search), names = ["saved","error","invite","invitee","accepted","warn","note","skipped","done","failed","reopened","lower","missed","count","n","new","welcome"], found = false
+  for (var i = 0; i < names.length; i++) {
+    if (params.has(names[i])) { params.delete(names[i]); found = true }
+  }
+  if (!found) return
+  var rest = params.toString()
+  history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash)
+})
 </script>
 <script>(function(){
 // VERA's own sideways scroll bar (issue 5970). Phones and many Macs hide the
