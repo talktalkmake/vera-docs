@@ -548,6 +548,8 @@ summary {
   --vera-layout-week-entries-note-min-width: 14rem;
   --vera-layout-week-entries-note-max-width: 18rem;
   --vera-layout-entry-table-min-width: 60rem;
+  --vera-layout-week-entries-tablet-hours-width: 4.5rem;
+  --vera-layout-week-entries-tablet-actions-width: 4.5rem;
   --vera-layout-task-table-min-width: 56rem;
   --vera-layout-proposals-cell-max-width: 16rem;
   --vera-layout-day-cell-min-width: 80px;
@@ -636,6 +638,7 @@ summary {
   --vera-layout-goal-icon-tile: 40px;
   --vera-layout-goal-icon-choice: 34px;
   --vera-layout-breakpoint-desktop-min: 900px;
+  --vera-layout-breakpoint-chart-natural-max: 1135px;
   --vera-layout-breakpoint-wide-min: 1280px;
   --vera-layout-money-squares-size: 16px;
   --vera-layout-fin-compare-name-col-width: 10rem;
@@ -761,7 +764,9 @@ details.disclosure[open] > summary .arrow { transform: rotate(90deg); }
 .sort-caret[data-dir="asc"] .arrow { transform: rotate(180deg); }
 .chart-zoom-frame { position: relative; }
 .chart-zoom-controls { display: flex; gap: 0.375rem; justify-content: flex-end; margin-bottom: 0.375rem; }
-.chart-zoom-btn { padding: 0.125rem 0.5625rem; line-height: var(--vera-line-height-snug); font-size: var(--vera-font-size-sm); }
+/* The zoom buttons are as tall as every other control in their row (issue 6667); the round ones are as wide as tall. */
+.chart-zoom-btn { box-sizing: border-box; height: var(--vera-layout-filter-height); display: inline-flex; align-items: center; justify-content: center; padding: 0 0.5625rem; line-height: var(--vera-line-height-snug); font-size: var(--vera-font-size-sm); }
+.chart-zoom-btn[data-zoom-action="out"], .chart-zoom-btn[data-zoom-action="in"] { width: var(--vera-layout-filter-height); padding: 0; }
 /* Shared "pressed" look (issue #1992) — a real click and the wheel-triggered
    flash (data-zoom-active) render identically, so there is exactly one
    pressed appearance, not a bespoke second one invented for the flash. */
@@ -791,7 +796,7 @@ details.disclosure[open] > summary .arrow { transform: rotate(90deg); }
 /* No chart ever shows a scrollbar (issue 2908): panning is by drag,
    trackpad or shift+wheel. At rest on a desktop screen the box cannot
    scroll at all; phones and tablets keep sideways scrolling (issues 2775 and 5742,
-   the latter in the 900px query below). */
+   the latter in the 1135px query below). */
 .chart-zoom-scroll { scrollbar-width: none; }
 .chart-zoom-scroll::-webkit-scrollbar { display: none; }
 @media (min-width: 768px) {
@@ -814,10 +819,24 @@ tr:is([id^="alloc-"], [id^="outside-"]):target td { background: var(--vera-color
 /* A card's title and its controls share one row (issue 5769); on a phone the controls wrap below. */
 .card-head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--vera-space-sm); margin-bottom: var(--vera-space-md); }
 .card-head-row > h2, .card-head-row > h3 { margin: 0; border-top: 0; padding-top: 0; }
+/* Previous, the dates and Next (issue 6668). In a card's heading row the
+   heading's own styles lay it out above 767px. */
+.pager-row:not(.card-head-controls) { display: flex; align-items: center; gap: var(--vera-space-lg); margin-bottom: var(--vera-space-lg); flex-wrap: wrap; }
+.pager-row > [data-pager-end] { margin-left: auto; }
+@media (max-width: 767px) {
+  .pager-row.card-head-controls { flex: 1 0 100%; }
+  .pager-row > strong { order: -1; flex: 1 0 100%; }
+  .pager-row > [data-pager="now"] { order: 1; margin-left: auto; }
+  .pager-row > [data-pager="next"] { order: 2; margin-left: auto; }
+  .pager-row:has(> [data-pager="extra"])::after { content: ""; order: 3; flex-basis: 100%; }
+  .pager-row > [data-pager="extra"] { order: 4; margin-left: 0; }
+}
 .card-head-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vera-space-md); max-width: 100%; min-width: 0; }
 .range-control { display: flex; align-items: center; gap: var(--vera-space-sm); max-width: 100%; min-width: 0; }
 .range-control > select { min-width: 0; }
-.range-control > .btn-secondary { flex: none; margin: 0; }
+.range-control > .btn-secondary { flex: none; margin: 0; display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
+/* The list and both buttons are as tall as the Rolling control beside them (issue 6665). */
+.range-control > select, .range-control > .btn-secondary { box-sizing: border-box; height: var(--vera-layout-filter-height); }
 /* Its own block, so the toggle's scroll bar sits under the toggle and not under the range. */
 .range-length { max-width: 100%; min-width: 0; }
 @media (max-width: 767px) { .range-control { flex-wrap: wrap; } .range-control > select { order: -1; flex: 1 0 100%; } }
@@ -985,22 +1004,32 @@ code { background: var(--vera-color-neutral-100); padding: var(--vera-space-2xs)
 .table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 /* Issue 5059: on a phone the proposals list keeps Name (with its prospect and type beneath), Value, deadline and Status; its phone rules are in a 767px block below. */
 .pl-sub { display: none; }
-/* Charts, zoomable or not (issues 2777 and 5742): readable on phones and tablets, scrolling inside their own box. */
-@media (max-width: 900px) {
+/* Charts, zoomable or not (issues 2777 and 5742): readable on phones and tablets, scrolling inside their own box.
+   Up to 1135px, where the box beside the sidebar reaches a chart's own 820px (issue 6662). */
+@media (max-width: 1135px) {
   .chart-phone-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
   .chart-phone-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
   .chart-zoom-scroll > svg { min-width: var(--vera-layout-chart-min-width); }
-  /* Up to 900px the chart at rest is wider than its box, so it must scroll (issue 5742). */
+  /* Up to 1135px the chart at rest is wider than its box, so it must scroll (issue 5742). */
   .chart-zoom-scroll[data-zoom-level="1"] { overflow: auto; }
   /* The Portfolio squares keep 46px a column instead (issue 5761). */
   .chart-zoom-scroll > svg.portfolio-grid { min-width: var(--portfolio-min-width); }
 }
 /* On a screen a chart keeps its own full width there, so its labels are the size they are on a desktop (issue 5842). Not in print, where the sheet can't scroll. */
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1135px) {
   .chart-phone-scroll > svg { min-width: var(--chart-natural-width, var(--vera-layout-chart-min-width)); }
   .chart-zoom-scroll > svg { min-width: var(--chart-natural-width, var(--vera-layout-chart-min-width)); }
   /* …and its 8px text is drawn at 11px, the size a desktop's stretched chart shows (issue 5867). */
   .chart-phone-scroll > svg, .chart-zoom-scroll > svg:not(.portfolio-grid) { --vera-font-size-3xs: var(--vera-font-size-2xs); --chart-pill-size: var(--vera-font-size-label); }
+}
+/* A chart with no zoom controls is never drawn wider than its own width, so at every width on a screen its 8px text is drawn at 11px (issue 6661). */
+@media screen {
+  .chart-phone-scroll > svg { --vera-font-size-3xs: var(--vera-font-size-2xs); --chart-pill-size: var(--vera-font-size-label); }
+}
+/* The billing schedule editor is never narrower than its own width: it scrolls in its box at every width (issue 6660). */
+@media screen {
+  .billing-shape-editor .chart-phone-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .billing-shape-editor .chart-phone-scroll > svg { min-width: var(--chart-natural-width); }
 }
 /* Portfolio squares (issue 5761): the tooltip over the chart and the touch panel under it. */
 .portfolio-square:focus:not(:focus-visible) { outline: none; }
@@ -1174,6 +1203,12 @@ select { max-width: 100%; }
 /* From 1280px they fit their box, which is a few pixels narrower than that (issue 6594). */
 @media (min-width: 1280px) { .table-scroll > table.pm-table, .pm-scroll > .pm-group { min-width: 100%; } }
 table.pm-table { table-layout: fixed; }
+/* A heading's tip sits level with its words, as in the LER table (issue 6678). */
+th.sortable .info-tip { vertical-align: middle; white-space: normal; margin-left: var(--vera-space-sm); }
+/* A heading with its tip takes a second line rather than being cut (issue 6677). */
+#pm-league thead th { white-space: normal; vertical-align: bottom; }
+.table-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--vera-space-sm) var(--vera-space-lg); color: var(--vera-color-text-muted); font-size: var(--vera-font-size-xs); margin-top: var(--vera-space-lg); }
+.table-foot > span + span { margin-left: auto; text-align: right; }
 .table-scroll table.pm-table td { overflow: hidden; }
 /* On a phone Grade and LER sit beside the name; the rest is a swipe away. */
 @media screen and (max-width: 767px) {
@@ -1231,6 +1266,9 @@ table.week-entries td.entries-total-hours { font-weight: var(--vera-font-weight-
 /* A table's add row (issue 3574, _tableAddRow): inputs fill their column. */
 tr.table-add-row td { vertical-align: middle; }
 tr.table-add-row input, tr.table-add-row select { width: 100%; box-sizing: border-box; margin: 0; }
+/* Every field and the button are one height, the filter rows' (issue 6666). */
+tr.table-add-row input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), tr.table-add-row select, tr.table-add-row button { box-sizing: border-box; height: var(--vera-layout-filter-height); }
+tr.table-add-row button { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding-top: 0; padding-bottom: 0; }
 /* Privacy mode (issue 2513): names are blurred, never replaced, so it is plain
    that masking is on. Form controls and tables of individual pay blur whole. */
 .privacy-blur { filter: blur(5px); user-select: none; }
@@ -1242,10 +1280,8 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
   /* Tablets and phones: five fixed columns run into each other (issue 5994). */
   .table-scroll > table.env-table { min-width: max-content; table-layout: auto; }
   .table-scroll table.env-table th, .table-scroll table.env-table td { white-space: nowrap; }
-}
-@media (max-width: 767px) {
-  /* Phones: a name and the Hours wrap so both stay on screen, and the ID waits
-     on the allocation's own page (issue 6596). The two caps fit the card. */
+  /* Phones and tablets: a name and the Hours wrap so both stay on screen, and
+     the ID waits on the allocation's own page (issues 6596 and 6670). */
   .table-scroll table.env-table td:first-child { white-space: normal; max-width: 38vw; }
   .table-scroll table.env-table.acc-table td:nth-child(3) { white-space: normal; max-width: 44vw; }
   .table-scroll table.env-table.acc-table td:nth-child(3) .magnitude-cell-value { white-space: nowrap; }
@@ -1253,6 +1289,14 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
   .table-scroll table.env-table.acc-table td:nth-child(3) .magnitude-cell-compact { flex-wrap: wrap; row-gap: 0; }
   .table-scroll table.env-table.acc-table col { width: auto !important; }
   .table-scroll table.env-table.acc-table tr > :nth-child(2) { display: none; }
+}
+/* A tablet's card is narrower than its window, beside the menu, so the phone
+   caps don't fit there. The table fits the card instead and its cells wrap
+   between words, Window too (issue 6670). */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .table-scroll > table.env-table { min-width: 100%; }
+  .table-scroll table.env-table th, .table-scroll table.env-table td { padding-left: var(--vera-space-sm); padding-right: var(--vera-space-sm); }
+  .table-scroll table.env-table td { white-space: normal; overflow-wrap: break-word; }
 }
 /* The proposals list keeps its rows one height (issue 6512): the status date
    and link stay on the second line, and Value wraps to two lines at most. */
@@ -1294,6 +1338,23 @@ html.vera-privacy .pay-table .info-tip { visibility: hidden; }
   .table-scroll table.week-entries td.entries-total-label { position: sticky; left: 0; text-align: left; background: var(--vera-color-surface); }
   .entries-total-text { display: inline-block; width: 0; }
   .entries-total-phone { display: inline; margin-left: var(--vera-space-sm); color: var(--vera-color-text); font-weight: var(--vera-font-weight-semibold); }
+}
+/* Tablets (issue 6669): the entry tables fit their card, so each Day total and
+   entry shows its hours. Project, Task and Notes wrap, Hours and Actions keep
+   one width each, and the ID is out of sight (it is on the entry's own window,
+   or in the row's title). Fixed layout keeps the day tables lined up. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .table-scroll > table.week-entries { min-width: 100%; }
+  table.week-entries col { width: auto !important; }
+  .table-scroll table.week-entries th, .table-scroll table.week-entries td { padding-left: var(--vera-space-xs); padding-right: var(--vera-space-xs); }
+  table.week-entries col:first-child { width: var(--vera-space-xs) !important; }
+  table.week-entries:has(tr.calendar-event) col:first-child { width: var(--vera-space-2xl) !important; }
+  table.week-entries.action-line col:nth-last-child(3), table.week-entries:not(.action-line) col:nth-last-child(2) { width: var(--vera-layout-week-entries-tablet-hours-width) !important; }
+  table.week-entries.action-line col:last-child { width: var(--vera-layout-week-entries-tablet-actions-width) !important; }
+  .table-scroll table.week-entries thead th:first-child, .table-scroll table.week-entries tr[data-feed-row] > td:first-child { padding-left: 0; padding-right: 0; font-size: 0; overflow: hidden; }
+  .table-scroll table.week-entries tr.calendar-event > td:first-child { padding-left: 0; padding-right: 0; }
+  table.week-entries .calendar-duration { flex-wrap: wrap; }
+  table.week-entries .entry-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 }
 /* Wage-refresh proposals table: the Occupation, Current and Proposed columns
    are wide (long occupation titles; five dollar amounts each). Let those cells
@@ -1490,6 +1551,7 @@ button, .cat-btn, .oauth-btn, a.btn-primary, a.btn-secondary, a.btn-secondary-da
 .filter-control { box-sizing: border-box; height: var(--vera-layout-filter-height); font-size: var(--vera-font-size-sm); padding: 0 calc(var(--vera-space-sm) + var(--vera-space-2xs)); border: 1px solid var(--vera-color-border); border-radius: var(--vera-radius-sm); }
 .filter-group { box-sizing: border-box; height: var(--vera-layout-filter-height); display: inline-flex; border: 1px solid var(--vera-color-brand); border-radius: var(--vera-radius-sm); overflow: hidden; }
 .filter-group .cat-btn { display: inline-flex; align-items: center; padding-top: 0; padding-bottom: 0; }
+.filter-group.x-scroll { overflow-x: auto; }
 .console-layout { display: flex; min-height: 100vh; }
 /* z-index 2: the sidebar is a stacking context (sticky, and view-transition-name since issue 3910), so it must sit above the content for its Switch workspace popover to draw over positioned content such as charts (issue 3983). */
 .console-sidebar { width: var(--vera-layout-nav-sidebar-width); flex-shrink: 0; background: transparent; border-right: none; display: flex; flex-direction: column; padding: 0 0 1rem; position: sticky; top: 0; z-index: 2; height: 100vh; overflow-y: auto; }
@@ -2332,10 +2394,10 @@ table.inbox-retros td a{white-space:nowrap}table.inbox-retros td:first-child a{w
 <th data-sort-key="month" class="sortable" tabindex="0" aria-sort="none">Month <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="revenue" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Revenue <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="cost" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Cost <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
-<th data-sort-key="profit" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Project profit <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
+<th data-sort-key="profit" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Project <span style="white-space:nowrap">profit<span class="info-tip"><button type="button" class="info-tip-btn" aria-label="About Project profit" aria-expanded="false" aria-describedby="info-tip-1"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg></button><span class="info-tip-bubble" role="tooltip" id="info-tip-1" hidden><span class="info-tip-title">Project profit</span><span class="info-tip-text">Revenue less the cost of recorded time and fixed fees.</span></span></span></span> <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="margin" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Project margin <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 <th data-sort-key="ler" class="sortable" style="text-align:right" title="Gross profit per dollar of time recorded on client projects. Company LER is on the LER tab." tabindex="0" aria-sort="none">Project LER <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
-<th data-sort-key="cm" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Contribution margin <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
+<th data-sort-key="cm" class="sortable" style="text-align:right" tabindex="0" aria-sort="none">Contribution <span style="white-space:nowrap">margin<span class="info-tip"><button type="button" class="info-tip-btn" aria-label="About Contribution margin" aria-expanded="false" aria-describedby="info-tip-2"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg></button><span class="info-tip-bubble" role="tooltip" id="info-tip-2" hidden><span class="info-tip-title">Contribution margin</span><span class="info-tip-text">Project profit, less direct pay nobody recorded on a project, goal bonuses, and QuickBooks accounts counted as cost of goods sold. Payroll taxes and benefits are left out here, so it can be higher than project profit.</span></span></span></span> <span class="sort-caret" data-dir=""><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span></th>
 </tr></thead>
 <tbody>
 <tr>
@@ -2444,7 +2506,34 @@ Pay recorded on client projects: $183,600 (85% of that pay)."><div class="magnit
 </tr>
 </tbody>
 </table></div>
-<p style="color:var(--vera-color-text-muted);font-size:var(--vera-font-size-xs);margin-top:1rem">Each hour counts on the day it was worked. Project profit is revenue less the cost of recorded time and fixed fees. Contribution margin also takes off direct pay that wasn't recorded on a project, goal bonuses, and any QuickBooks accounts counted as cost of goods sold, as on the Company P&amp;L. Pay here leaves out payroll taxes and benefits, which the cost of recorded time includes, so contribution margin can be the higher of the two. It leaves out management pay and overhead. Contribution-margin color (text and bar) bands the percentage: red below 25%, amber 25–40%, green 40% and up — deepest at the 60%+ target. The bar compares each month with the biggest one. Hover a contribution margin to see how it was worked out.</p>
+<div class="table-foot"><span>Each hour counts on the day it was worked. Management pay and overhead are left out.</span><span>Contribution margin color: red below 25%, amber 25–40%, green 40% and up — deepest at the 60%+ target</span></div><script>
+(function(){
+if(window.veraInfoTips)return;window.veraInfoTips=true;
+var open=null,pinned=false,timer=null,at=null;
+function wrapOf(t){return t&&t.closest?t.closest('.info-tip:not(.info-tip-shown)'):null}
+function popOf(b){return document.getElementById(b.getAttribute('aria-describedby'))}
+function iconOf(b){return b.querySelector('svg').getBoundingClientRect()}
+// The bubble's top left corner sits on the icon's bottom right corner. In a
+// container query some browsers measure from the container, so 0,0 is read back.
+function place(b){var p=popOf(b),r=iconOf(b),v=document.documentElement,left=r.right,top=r.bottom;p.style.left='0px';p.style.top='0px';var w=p.offsetWidth,h=p.offsetHeight,o=p.getBoundingClientRect();if(left+w>v.clientWidth)left=v.clientWidth-16-w;if(top+h>v.clientHeight)top=r.top-h;p.style.left=left-o.left+'px';p.style.top=top-o.top+'px';at=r}
+// A page can swap out an open tip (a goal's live preview does): then there is
+// no note left to close.
+function hide(){clearTimeout(timer);if(!open)return;var p=popOf(open);if(p){p.hidden=true;open.setAttribute('aria-expanded','false')}open=null;pinned=false}
+function show(b,pin){clearTimeout(timer);if(open&&open!==b)hide();open=b;pinned=pin;popOf(b).hidden=false;b.setAttribute('aria-expanded','true');place(b)}
+document.addEventListener('pointerover',function(e){if(e.pointerType!=='mouse')return;var w=wrapOf(e.target);if(!w)return;clearTimeout(timer);if(w.contains(e.relatedTarget))return;var b=w.querySelector('.info-tip-btn');if(open!==b)show(b,false)});
+document.addEventListener('pointerout',function(e){if(e.pointerType!=='mouse')return;var w=wrapOf(e.target);if(!w||w.contains(e.relatedTarget)||!open||pinned||!w.contains(open))return;clearTimeout(timer);timer=setTimeout(hide,150)});
+document.addEventListener('focusin',function(e){var w=wrapOf(e.target);if(w&&e.target!==open&&e.target.matches(':focus-visible'))show(e.target,false)});
+document.addEventListener('focusout',function(e){if(e.target===open)hide()});
+document.addEventListener('click',function(e){var w=wrapOf(e.target),b=w&&e.target.closest('.info-tip-btn');if(!b)return;if(open===b&&pinned)hide();else show(b,true)});
+document.addEventListener('pointerdown',function(e){if(open&&!open.parentNode.contains(e.target))hide()});
+// A press on the note leaves the focus on the icon.
+document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('.info-tip-bubble'))e.preventDefault()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+// Only a scroll that moves the icon: focusing one off screen scrolls first.
+document.addEventListener('scroll',function(){if(!open)return;var r=iconOf(open);if(Math.abs(r.top-at.top)>0.5||Math.abs(r.left-at.left)>0.5)hide()},true);
+window.addEventListener('resize',hide);
+})();
+</script>
 </div></div>
 <div class="rpt-panel" id="rpt-panel-estimates" style="display:none"><div class="card">
 <div class="card-head-row"><h2 style="font-size:var(--vera-font-size-md);font-weight:var(--vera-font-weight-semibold)">Estimates vs actuals</h2><div class="card-head-controls"><div style="display:inline-flex;border:1px solid var(--vera-color-brand);border-radius:var(--vera-radius-sm);overflow:hidden">
@@ -2533,7 +2622,7 @@ Pay recorded on client projects: $183,600 (85% of that pay)."><div class="magnit
 <td style="text-align:right" data-sort-value="-10"><span class="eva-left" style="color:var(--vera-color-danger-text)">10h over</span></td>
 </tr></tbody>
 </table></div></div>
-<p style="color:var(--vera-color-text-muted);font-size:var(--vera-font-size-xs);margin-top:1rem">Active allocations vs recorded hours. Allocated is the hours given to people; a project&#8217;s own hours budget is on its page. Excludes PTO/Sick/Leave. By customer rolls each project up to its client; By discipline counts each allocation and entry under the discipline of the person it belongs to (people with no discipline → Unmapped).</p>
+<p style="color:var(--vera-color-text-muted);font-size:var(--vera-font-size-xs);margin-top:1rem">Allocated hours against recorded hours. A project&#8217;s own hours budget is on its page. Time off is left out. By discipline uses the discipline of the person who did the work.</p>
 <script>
 (function(){
   var btns = document.querySelectorAll('#eva-sub-toggle .eva-sub');
@@ -2635,7 +2724,7 @@ Pay recorded on client projects: $183,600 (85% of that pay)."><div class="magnit
 <td style="text-align:right">25%</td>
 </tr></tbody>
 </table></div>
-<p style="color:var(--vera-color-text-muted);font-size:var(--vera-font-size-xs);margin-top:0.75rem">Revenue allocated by hours share across internal and vendor effort; internal cost = labor, vendor cost = liability accrual. "Better" = higher margin. Unmapped = task has no discipline assigned. Pro Bono and Internal projects are excluded from LER (no revenue by design); their hours and cost are still included.</p></div>
+<p style="color:var(--vera-color-text-muted);font-size:var(--vera-font-size-xs);margin-top:0.75rem">Revenue allocated by hours share across internal and vendor effort; internal cost = labor, vendor cost = liability accrual. "Better" = higher margin. No discipline means the task has none. Pro Bono and Internal projects are excluded from LER (no revenue by design); their hours and cost are still included.</p></div>
 <script>
 (function(){
   var btns = document.querySelectorAll('#seg-sub-toggle .seg-sub');
@@ -2741,7 +2830,8 @@ Pay recorded on client projects: $183,600 (85% of that pay)."><div class="magnit
           e.preventDefault()
           this.click()
         })
-        headers[i].addEventListener('click', function () {
+        headers[i].addEventListener('click', function (e) {
+          if (e && e.target && e.target.closest && e.target.closest('[aria-expanded], [role=tooltip]')) return
           var key = this.getAttribute('data-sort-key')
           var idx = sortColumnIndex(this)
           activeDir = (activeKey === key) ? -activeDir : 1
@@ -3163,6 +3253,9 @@ function runScripts(region){
   // Issue 5388: the link used, or else the region (Back and Forward use none).
   function refocus(region, href, fromId){
     var links = region.querySelectorAll('a[href]'), to = null;
+    // A pager button keeps focus by its id (issue 6668): Capacity's who and sort
+    // links can carry the same address as the button that was pressed.
+    if (fromId && fromId.indexOf('pager-') === 0) { to = document.getElementById(fromId); if (to && !region.contains(to)) to = null; }
     for (var i = 0; href && !to && i < links.length; i++) if (links[i].getAttribute('href') === href) to = links[i];
     if (!to && fromId) { to = document.getElementById(fromId); if (to && !region.contains(to)) to = null; }
     if (!to) { region.setAttribute('tabindex', '-1'); to = region; }
